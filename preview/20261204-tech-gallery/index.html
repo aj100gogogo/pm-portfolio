@@ -876,6 +876,11 @@ header.top{background:var(--header-bg);backdrop-filter:blur(20px);-webkit-backdr
 @media(max-width:900px){.sculpture-index{display:none}#cases .index-trigger{padding:16px 4px}#cases .index-drawer{gap:12px}.hero-title{line-height:1.25}}
 @media(max-width:600px){header.top{min-height:86px}.hero-title{font-size:clamp(27px,8vw,38px)}.case-narrative .evidence-frame{padding:12px}.hero .stage{height:clamp(230px,70vw,310px)}.stage:not([data-focus=all]) .sculpture-node.is-focused{width:65%}}
 @media(prefers-reduced-motion:reduce){.sculpture-index{transition:none}}
+
+/* Horizontal gesture, independent of vertical page scrolling. */
+.hero .stage,.hero .stage .sculpture-node{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.stage-swipe-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-family:var(--mono);color:var(--muted);font-size:10px;letter-spacing:.08em;white-space:nowrap;pointer-events:none;z-index:10}
+@media(pointer:fine){.stage-swipe-hint{display:none}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+TC:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"></head><body><div class="shell"><header class="top"><a href="#home" class="brand" aria-label="回首頁"><span class="brandmark" aria-hidden="true"></span>PM Portfolio</a><nav aria-label="主要導覽"><a href="#cases">工作案例</a><a href="#lab">實作作品</a><a href="#resume">個人簡歷</a><a href="#about">關於網站</a></nav><button type="button" class="contact-open header-contact" data-contact>聯絡與履歷 ↗</button></header><a class="skip" href="#main">跳至主要內容</a><main id="main" tabindex="-1"><section class="page world-home" id="home"><section class="hero">
   <div class="hero-top">
     <div class="hero-copy-block">
@@ -890,29 +895,30 @@ header.top{background:var(--header-bg);backdrop-filter:blur(20px);-webkit-backdr
     </div>
   </div>
 
-  <div class="stage" id="stage" data-focus="all" aria-label="整體雕塑空間互動舞台">
+  <div class="stage" id="stage" data-focus="all" aria-label="整體雕塑空間互動舞台，可左右滑動切換能力">
   <svg class="system-orbit gallery-axis" viewBox="0 0 1200 500" fill="none" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="axis-h"><stop stop-color="#111419" stop-opacity="0"/><stop offset=".2" stop-color="#111419" stop-opacity=".13"/><stop offset=".8" stop-color="#111419" stop-opacity=".13"/><stop offset="1" stop-color="#111419" stop-opacity="0"/></linearGradient><linearGradient id="axis-v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#111419" stop-opacity="0"/><stop offset=".25" stop-color="#111419" stop-opacity=".1"/><stop offset=".75" stop-color="#111419" stop-opacity=".1"/><stop offset="1" stop-color="#111419" stop-opacity="0"/></linearGradient></defs><path d="M72 260H1128" stroke="url(#axis-h)" vector-effect="non-scaling-stroke"/><path d="M600 50V450" stroke="url(#axis-v)" vector-effect="non-scaling-stroke"/></svg>
 
   <button type="button" class="sculpture-node node-understand" data-cap="understand" aria-label="聚焦 01 理解問題">
     <span class="sculpture-index" aria-hidden="true">01 · UNDERSTAND</span>
     <div class="sculpture-parallax">
-      <img class="sculpture-img" src="./assets/gallery/understand.jpg" alt="理解問題：煙燻玻璃與鈦金屬交織雕塑" />
+      <img class="sculpture-img" draggable="false" src="./assets/gallery/understand.jpg" alt="理解問題：煙燻玻璃與鈦金屬交織雕塑" />
     </div>
   </button>
 
   <button type="button" class="sculpture-node node-decide" data-cap="decide" aria-label="聚焦 02 判斷取捨">
     <span class="sculpture-index" aria-hidden="true">02 · DECIDE</span>
     <div class="sculpture-parallax">
-      <img class="sculpture-img" src="./assets/gallery/decide.jpg" alt="判斷取捨：拉絲鋁弧與懸浮煙燻球雕塑" />
+      <img class="sculpture-img" draggable="false" src="./assets/gallery/decide.jpg" alt="判斷取捨：拉絲鋁弧與懸浮煙燻球雕塑" />
     </div>
   </button>
 
   <button type="button" class="sculpture-node node-deliver" data-cap="deliver" aria-label="聚焦 03 系統交付">
     <span class="sculpture-index" aria-hidden="true">03 · DELIVER</span>
     <div class="sculpture-parallax">
-      <img class="sculpture-img" src="./assets/gallery/deliver.jpg" alt="系統交付：階梯霧面石英柱群雕塑" />
+      <img class="sculpture-img" draggable="false" src="./assets/gallery/deliver.jpg" alt="系統交付：階梯霧面石英柱群雕塑" />
     </div>
   </button>
+  <span class="stage-swipe-hint" aria-hidden="true">← 左右滑動切換 →</span>
 </div>
 
   <div class="hero-dock" role="tablist" aria-label="核心能力切換">
@@ -1060,6 +1066,41 @@ let active=0,focused=false,current='home';const origins=new Map(),positions=new 
 const base=['PRODUCT · PROJECT · PROGRAM','以邏輯理解問題，以判斷驅動行動。','從複雜資訊辨識問題，在限制中判斷路徑，讓不同專業共同推進目標。'];
 const copy=[['01 / UNDERSTAND · 理解問題','在複雜中找到關鍵','快速理解陌生領域，從資訊中辨識核心問題。',['Problem Structuring','Rapid Domain Learning','Requirements Analysis'],'#case-5'],['02 / DECIDE · 判斷取捨','看清全局，找到解法','衡量風險與取捨，不被單一方案限制。',['Prioritization','Trade-off Analysis','Decision Facilitation'],'#case-1'],['03 / DELIVER · 系統交付','讓合作成為一套系統','把跨職能共識轉成分工與可持續的流程。',['Facilitation','Stakeholder Management','Delivery Management'],'#case-2']];
 function setFocus(i,on=true){active=(i+3)%3;focused=on;stage.dataset.focus=on?caps[active]:'all';nodes.forEach((n,j)=>{n.classList.toggle('is-focused',on&&j===active);n.setAttribute('aria-pressed',String(on&&j===active))});tabs.forEach((t,j)=>t.setAttribute('aria-selected',String(on&&j===active)));const info=on?copy[active]:base;q('#hero-kicker').textContent=info[0];q('#hero-title').textContent=info[1];q('#hero-lead').textContent=info[2];q('#back-panorama').hidden=!on;q('#focus-case-link').hidden=!on;q('#focus-case-link').href=copy[active][4];q('#hero-skill').hidden=!on;q('#hero-skill').href='#skill-'+names[active];q('#hero-cases').hidden=on;q('#hero-resume').hidden=on;q('#hero-attributes').hidden=on;const k=q('#hero-keywords');k.hidden=!on;k.replaceChildren(...(on?info[3]:[]).map(v=>{const e=document.createElement('span');e.textContent=v;return e}));qa('.world-chapter').forEach((e,j)=>e.hidden=j!==active)}
+
+/* Swipe across the sculpture stage to explore capabilities, without blocking vertical scrolling. */
+let swipe=null,suppressSwipeClick=false;
+stage.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  suppressSwipeClick=false;
+  swipe={id:e.pointerId,x:e.clientX,y:e.clientY,axis:null};
+});
+stage.addEventListener('pointermove',e=>{
+  if(!swipe||swipe.id!==e.pointerId)return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  if(!swipe.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=12){
+    swipe.axis=Math.abs(dx)>Math.abs(dy)*1.25?'x':'y';
+    if(swipe.axis==='x'){try{stage.setPointerCapture(e.pointerId)}catch(_){}}
+  }
+});
+stage.addEventListener('pointerup',e=>{
+  if(!swipe||swipe.id!==e.pointerId)return;
+  const g=swipe,dx=e.clientX-g.x,dy=e.clientY-g.y;
+  swipe=null;
+  if(g.axis==='y')return;
+  const horizontal=Math.abs(dx)>=44&&Math.abs(dx)>Math.abs(dy)*1.25;
+  if(g.axis==='x'||horizontal)suppressSwipeClick=true;
+  if(horizontal){
+    const direction=dx<0?1:-1;
+    setFocus(focused?active+direction:(direction===1?0:2),true);
+  }
+});
+stage.addEventListener('pointercancel',()=>{swipe=null;suppressSwipeClick=false});
+stage.addEventListener('lostpointercapture',()=>{swipe=null});
+stage.addEventListener('click',e=>{
+  if(suppressSwipeClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppressSwipeClick=false}
+},true);
+stage.addEventListener('dragstart',e=>e.preventDefault());
+
 nodes.forEach((n,i)=>n.addEventListener('click',()=>setFocus(i,!(focused&&active===i))));tabs.forEach((n,i)=>n.addEventListener('click',()=>setFocus(i,!(focused&&active===i))));q('#back-panorama').addEventListener('click',()=>{setFocus(active,false);tabs[active].focus()});q('.hero-dock').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();setFocus(e.key==='Home'?0:e.key==='End'?2:active+(e.key==='ArrowRight'?1:-1));tabs[active].focus()});qa('[data-step]').forEach(x=>x.addEventListener('click',()=>setFocus(active+Number(x.dataset.step),focused)));q('#gallery-scroll').addEventListener('click',()=>q('#proof').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'}));
 if(!reduced.matches){stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;nodes.forEach((n,i)=>{const p=q('.sculpture-parallax',n),d=[10,18,7][i];p.style.transform='translate3d('+nx*d+'px,'+ny*d+'px,0) rotateY('+nx*7+'deg) rotateX('+(-ny*7)+'deg)'})});stage.addEventListener('pointerleave',()=>nodes.forEach(n=>q('.sculpture-parallax',n).style.transform=''))}
 qa('.index-trigger').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));document.getElementById(b.dataset.drawer).hidden=open}));
