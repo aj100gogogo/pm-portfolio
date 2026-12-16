@@ -1799,7 +1799,7 @@ footer.footer .footer-home:focus-visible{outline:2px solid var(--action);outline
 #learning .learn-stories h4{font-size:clamp(16px,2.1vw,22px);line-height:1.4;letter-spacing:-.02em;margin:0 0 5px}
 @media(max-width:760px){
  #learning .method-list li{grid-template-columns:23px minmax(0,1fr);gap:3px 7px;padding:11px 0}
- #learning .method-list .method-explain{grid-column:2}
+ #learning .method-list .method-explain{grid-column:1/-1}
  #learning .method-application-head{grid-template-columns:minmax(0,1fr)}
  #learning .method-head{gap:7px}
 }
@@ -1869,8 +1869,8 @@ footer.footer .footer-home:focus-visible{outline:2px solid var(--action);outline
 #learning .method-list{grid-template-columns:1fr}
 #learning .method-list li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;padding:13px}
 #learning .method-list li+li{border-left:0;border-top:1px solid var(--hair)}
-#learning .method-art{aspect-ratio:1;grid-row:1/3}
-#learning .method-list .method-explain{grid-column:2}
+#learning .method-art{width:100%;min-width:0;align-self:center;aspect-ratio:1;grid-column:1;grid-row:1}
+#learning .method-list .method-explain{grid-column:1/-1}
 #learning .method-shared{grid-template-columns:1fr;gap:8px}
 #about .ab-narrative-step{grid-template-columns:1fr;gap:10px;padding:16px 0}
 #about .ab-collaboration{grid-template-columns:1fr;gap:2px}
@@ -2030,12 +2030,12 @@ footer.footer .footer-home:focus-visible{outline:2px solid var(--action);outline
 </section>
 <section class="method-application" aria-labelledby="method-application-title"><div class="method-application-head"><h2 id="method-application-title">這套方法怎麼用在新領域</h2><p>換了領域，不必先把所有知識補齊。我會先找到影響當前任務的缺口，再用做得出來、能檢查的產出驗證理解。</p></div>
 <article class="learn-feature">
- <div class="learn-feature-intro"><p class="learn-type">工作經驗</p><h3>製藥 AI：從生命科學走到企業產品</h3><p>生科訓練給我的不只是產業語言，也有一個習慣：分清楚什麼已有證據、什麼只是推測，以及接下來能怎麼查證。到了製藥 AI，新的功課是理解企業客戶的工作流程，以及 AI 產品可以在哪裡幫上忙。</p></div>
+ <div class="learn-feature-intro"><p class="learn-type">工作經驗</p><h3>製藥 AI｜把客戶需求拆成研發能判斷的問題</h3><p>生科訓練給我的不只是產業語言，也有一個習慣：分清楚什麼已有證據、什麼只是推測，以及接下來能怎麼查證。到了製藥 AI，新的功課是理解企業客戶的工作流程，以及 AI 產品可以在哪裡幫上忙。</p></div>
  <dl class="learn-journey">
   <div><dt>先找缺口</dt><dd>從企業客戶的需求與使用情境切入，把不熟悉的名詞和流程放回具體場景。</dd></div>
   <div><dt>用任務驗證</dt><dd>把理解放回需求討論：哪些問題已由客戶確認？哪些只是我們對流程的假設？找出還缺的資訊與該確認的對象，再把需求交給開發團隊。</dd></div>
   <div><dt>實際工作範圍</dt><dd>參與企業需求釐清、AI 產品開發協作與版本部署追蹤。</dd></div>
- </dl><div class="learn-check-example"><h3>需求釐清怎麼做</h3><p>欄位示意，非客戶原始資料。</p><dl><div><dt>已確認</dt><dd>客戶想解決的問題與工作情境。</dd></div><div><dt>待查證</dt><dd>我們對流程的理解，哪些還沒由客戶或使用者確認。</dd></div><div><dt>下一步</dt><dd>記下要找誰確認、確認後要更新哪項需求。</dd></div></dl></div>
+ </dl><div class="learn-check-example"><h3>需求拆解示例｜AI 要幫忙到哪一步？</h3><p>以下用假設情境示範我的判斷方式。</p><dl><div><dt>客戶目標</dt><dd>希望縮短研究人員整理文獻的時間。</dd></div><div><dt>先釐清瓶頸</dt><dd>如果最耗時的是逐篇核對原文，單靠生成摘要，研究人員仍得回頭找出處。</dd></div><div><dt>交給研發前</dt><dd>我會請使用者拿一份整理結果，示範怎麼核對。若需要逐項查證，就和研發確認每筆摘要能否連回對應的原文段落。</dd></div></dl></div>
 </article>
 <section class="learn-more" aria-labelledby="learn-more-title"><h3 id="learn-more-title">另外兩種上手方式</h3><div class="learn-stories">
  <article><p class="learn-type">招募實作</p><div><h4>AI Agent：從能回答做到能驗收</h4><p>用客服場景學知識庫、回答規則和真人轉接。先定義哪種情況能答、哪種該停，再用測試集檢查行為，把發現整理成介面和流程改善提案。</p><a href="#agent">看客服助理實作 ↗</a></div></article>
