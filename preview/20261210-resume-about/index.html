@@ -1472,12 +1472,12 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #resume .resume-stats .resume-stat-scope{padding-top:12px;border-top:1px solid var(--hair)}
 #resume .role p strong{font-weight:750;color:var(--ink)}
 #resume .museum-exhibit{
- --exhibit-ink:#f5f2eb;--exhibit-muted:#d4d1ca;--exhibit-line:#ffffff30;--exhibit-light:#f4d39c;
+ --exhibit-ink:var(--ink);--exhibit-muted:#515e6c;--exhibit-line:var(--hair-strong);--exhibit-light:var(--action);
  position:relative;display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr);
  grid-template-areas:"status status" "jobs skills" "evidence evidence" "note note";
  gap:16px clamp(24px,4vw,55px);padding:clamp(20px,3vw,34px);border-radius:19px;
- background:radial-gradient(ellipse at 75% 10%,#45464a 0%,#35363a 45%,#28292c 100%);color:var(--exhibit-ink);
- box-shadow:0 13px 38px #26282d1c
+ background:linear-gradient(140deg,#f4f6f8,#faf9f6 75%);color:var(--exhibit-ink);
+ box-shadow:0 13px 38px var(--shadow);border:1px solid var(--hair)
 }
 #resume .museum-control,#resume .museum-stage{padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;min-width:0;overflow:visible}
 #resume .museum-control{grid-area:jobs}
@@ -1486,26 +1486,27 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #resume .museum-caption{opacity:1;color:var(--exhibit-muted);margin-bottom:11px;letter-spacing:.035em}
 #resume .museum-index{color:var(--exhibit-ink);letter-spacing:.065em}
 #resume .museum-jobs{gap:6px}
-#resume .museum-job,#resume .museum-skill{color:var(--exhibit-ink);background:#ffffff07;border:1px solid var(--exhibit-line);opacity:1}
+#resume .museum-job,#resume .museum-skill{color:var(--exhibit-ink);background:var(--surface-card);border:1px solid var(--exhibit-line);opacity:1}
 #resume .museum-job{min-height:40px;border-radius:7px;padding:8px 11px}
 #resume .museum-job-num{color:var(--exhibit-muted)}
-#resume .museum-job:hover,#resume .museum-skill:hover{background:#ffffff15}
-#resume .museum-job.museum-lit,#resume .museum-skill.museum-lit{color:var(--exhibit-ink);border-color:#e5bd827f;background:#e8c48e17;box-shadow:none;transform:none}
-#resume .museum-job.museum-source,#resume .museum-skill.museum-source{border-color:var(--exhibit-light);box-shadow:inset 0 0 0 1px var(--exhibit-light)}
+#resume .museum-job:hover,#resume .museum-skill:hover{background:var(--wash)}
+#resume .museum-job.museum-lit,#resume .museum-skill.museum-lit{color:var(--exhibit-ink);border-color:#8199b1;background:#e2ebf5;box-shadow:none;transform:none}
+#resume .museum-job.museum-source,#resume .museum-skill.museum-source{background:#354b62;color:#fff;border-color:#354b62;box-shadow:none;--exhibit-muted:#e6edf4;--exhibit-light:#fff}
 #resume .museum-job.museum-lit .museum-job-num{color:var(--exhibit-light)}
 #resume .museum-lightboard{gap:9px}
 #resume .museum-skill{min-height:107px;gap:5px;border-radius:9px;padding:10px 6px}
 #resume .museum-skill small{opacity:1;color:var(--exhibit-muted);line-height:1.35}
-#resume .museum-skill-light{width:12px;height:12px;background:#87858a;box-shadow:none}
-#resume .museum-skill.museum-lit .museum-skill-light{background:var(--exhibit-light);box-shadow:0 0 10px #ffd792d1,0 0 0 3px #f4d39c30}
-#resume .museum-job:focus-visible,#resume .museum-skill:focus-visible,#resume .museum-reading a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#resume .museum-skill-light{width:12px;height:12px;background:#aeb9c4;box-shadow:none}
+#resume .museum-skill.museum-lit .museum-skill-light{background:#8b652e;box-shadow:0 0 0 3px #c19b5533}
+#resume .museum-job:focus-visible,#resume .museum-skill:focus-visible,#resume .museum-reading a:focus-visible{outline:2px solid var(--action);outline-offset:2px}
 #resume .museum-readout{grid-area:status;display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr);align-items:baseline;column-gap:clamp(14px,4vw,55px);row-gap:3px;padding:0 0 10px;border-bottom:1px solid var(--exhibit-line);font-size:14px;line-height:1.5}
 #resume .museum-readout strong{color:var(--exhibit-light);font-size:13px}
-#resume .museum-reading{grid-area:evidence;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px 22px;min-height:74px;border-left:2px solid #e5bd827f;padding:7px 0 6px 13px}
+#resume .museum-reading{grid-area:evidence;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px 22px;min-height:74px;border-left:2px solid #8199b1;padding:7px 0 6px 13px}
 #resume .museum-evidence-label{font-size:11px;color:var(--exhibit-muted);letter-spacing:.06em;font-weight:650}
 #resume .museum-reading p{font-size:14px;color:var(--exhibit-ink);margin:3px 0 0;line-height:1.6}
 #resume .museum-reading a{color:var(--exhibit-light);font-size:13px;align-self:center;text-underline-offset:3px;white-space:nowrap}
 #resume .museum-reading a[hidden]{display:none}
+#resume .museum-skill.museum-source .museum-skill-light{background:#f5d69c;box-shadow:0 0 0 3px #f5d69c26}
 #resume .museum-footnote{grid-area:note;opacity:1;color:var(--exhibit-muted);margin:0;font-size:11px}
 @media(max-width:760px){
  #resume .museum-exhibit{grid-template-columns:minmax(0,1fr);grid-template-areas:"jobs" "status" "skills" "evidence" "note";gap:11px;padding:14px;margin-top:16px;border-radius:15px}
