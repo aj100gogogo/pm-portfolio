@@ -2077,7 +2077,6 @@ header.top nav a{font-size:clamp(11px,3.35vw,12px)}
 #home .hero-copy-flow .hero-phrase{display:block;word-break:normal;overflow-wrap:normal;text-wrap:wrap;line-break:strict}
 #home{--hero-signature:#846333}
 #home .hero-copy-flow .hero-keyword{display:inline;color:var(--hero-signature)}
-#home #hero-kicker.hero-focus-name,#home .hero-copy-flow .hero-focus-name{display:block;font-family:inherit;font-size:inherit;font-weight:700;line-height:inherit;letter-spacing:0;margin:0 0 3px;color:var(--action);text-transform:none}
 #home .hero-copy-flow .hero-lead{margin:10px 0 0;max-width:100%;line-height:1.75}
 #home .hero-copy-flow .focus-case-link{display:inline-block;font:inherit;font-size:13px;font-weight:650;line-height:1.5;margin-top:9px;padding:0 0 2px;border-bottom:1px solid var(--line);color:var(--action);text-decoration:none}
 #home .hero-copy-flow .focus-case-link:hover{text-decoration:underline}
@@ -2105,7 +2104,7 @@ header.top nav a{font-size:clamp(11px,3.35vw,12px)}
       <div class="hero-copy-flow">
         <div class="hero-copy-live">
           <h1 class="hero-title" id="hero-title"><span class="hero-phrase">在經歷中累積<span class="hero-keyword">判斷力</span>，</span><span class="hero-phrase">在未知中推進<span class="hero-keyword">關鍵行動</span></span></h1>
-          <p class="hero-lead" id="hero-lead"><span id="hero-kicker" class="hero-focus-name" hidden></span><span id="hero-lead-text">即使沒有既定解法，也能釐清關鍵、衡量取捨，將判斷轉化為具體行動。這套能力在不同工作中持續發展，也讓我能在新的領域做出貢獻。</span></p>
+          <p class="hero-lead" id="hero-lead"><span id="hero-lead-text">即使沒有既定解法，也能釐清關鍵、衡量取捨，將判斷轉化為具體行動。這套能力在不同工作中持續發展，也讓我能在新的領域做出貢獻。</span></p>
           <a href="#cases" class="focus-case-link" id="focus-case-link" hidden>查看代表案例 ↗</a>
         </div>
       </div>
@@ -2338,7 +2337,6 @@ function buildHeroSizer(info,on,i){
   const el=document.createElement('div');el.className='hero-copy-sizer';el.setAttribute('aria-hidden','true');el.inert=true;
   const h=document.createElement('div');h.className='hero-title';renderTitle(h,info,on);
   const p=document.createElement('p');p.className='hero-lead';
-  if(on){const name=document.createElement('span');name.className='hero-focus-name';name.textContent=info[0];p.append(name)}
   p.append(document.createTextNode(info[2]));el.append(h,p);
   if(on){const link=document.createElement('span');link.className='focus-case-link';link.textContent=caseLinks[i];el.append(link)}
   q('.hero-copy-flow').append(el);
@@ -2349,7 +2347,6 @@ function setFocus(i,on=true){
   nodes.forEach((n,j)=>{n.classList.toggle('is-focused',on&&j===active);n.setAttribute('aria-pressed',String(on&&j===active))});
   tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(on&&j===active)));
   const info=on?copy[active]:base;
-  q('#hero-kicker').textContent=info[0];q('#hero-kicker').hidden=!on;
   renderTitle(q('#hero-title'),info,on);q('#hero-lead-text').textContent=info[2];
   q('#focus-case-link').hidden=!on;q('#focus-case-link').href=copy[active][4];q('#focus-case-link').textContent=caseLinks[active];
   q('#back-panorama').hidden=!on;q('#hero-skill').hidden=!on;q('#hero-skill').href='#skill-'+names[active];
