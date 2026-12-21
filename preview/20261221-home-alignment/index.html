@@ -2116,7 +2116,11 @@ header.top nav a{font-size:clamp(11px,3.35vw,12px)}
 #home .hero .hero-dock .dock-tab[aria-pressed=true]{background:transparent;box-shadow:none}
 @media(max-width:700px){#home .hero .hero-dock{--dock-gap:2px}#home .hero .hero-dock::before{border-radius:15px}}
 @media(prefers-reduced-motion:reduce){#home .hero .hero-dock::before{transition:none!important}}
-</style></head><body><noscript><p style="margin:6rem 5% 1rem">請啟用 JavaScript 以使用作品集導覽。</p></noscript><div class="shell"><header class="top"><a href="#home" class="brand" aria-label="Hanna’s Portfolio，回首頁"><span class="brandmark" aria-hidden="true"></span>Hanna’s Portfolio</a><nav aria-label="主要導覽"><a href="#cases">工作案例</a><a href="#learning">工作方法</a><a href="#lab">個人實作</a><a href="#resume">個人簡歷</a><a href="#about">關於網站</a></nav><button type="button" class="contact-open header-contact" data-contact>聯絡與履歷 ↗</button></header><a class="skip" href="#main">跳至主要內容</a><main id="main" tabindex="-1"><section class="page world-home" id="home" data-capability="all"><section class="hero"><div class="hero-atmosphere" aria-hidden="true"></div>
+header.top .brand{gap:8px}
+.hanna-mark{display:block;flex:none}
+@media(max-width:700px){header.top .brand{gap:6px}.hanna-mark{width:21px;height:21px}}
+@media(max-width:350px){header.top .brand{font-size:13px;gap:5px}.hanna-mark{width:19px;height:19px}}
+</style></head><body><noscript><p style="margin:6rem 5% 1rem">請啟用 JavaScript 以使用作品集導覽。</p></noscript><div class="shell"><header class="top"><a href="#home" class="brand" aria-label="Hanna’s Portfolio，回首頁"><svg class="hanna-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#282f38" d="M2 4 8 1v19l-6 3Z"/><path fill="#404b59" d="M16 4 22 1v19l-6 3Z"/><path fill="#8896a5" d="M2 10 22 5l-6 8-14 3Z"/><path fill="#596779" d="M2 16 22 5l-6 8Z"/><path fill="#282f38" d="M16 13 22 5v15l-6 3Z"/></svg>Hanna’s Portfolio</a><nav aria-label="主要導覽"><a href="#cases">工作案例</a><a href="#learning">工作方法</a><a href="#lab">個人實作</a><a href="#resume">個人簡歷</a><a href="#about">關於網站</a></nav><button type="button" class="contact-open header-contact" data-contact>聯絡與履歷 ↗</button></header><a class="skip" href="#main">跳至主要內容</a><main id="main" tabindex="-1"><section class="page world-home" id="home" data-capability="all"><section class="hero"><div class="hero-atmosphere" aria-hidden="true"></div>
   <div class="hero-top">
     <div class="hero-copy-block"><p class="hero-identity"><strong>薛仲堯</strong><span>軟體產品・專案管理</span></p>
       <div class="hero-copy-flow">
