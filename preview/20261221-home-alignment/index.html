@@ -2068,8 +2068,8 @@ header.top nav a{font-size:13px}
 #home,#learning{--hero-signature:#846333}
 #home .hero-copy-flow .hero-keyword{display:inline;color:var(--hero-signature)}
 #home .hero-copy-flow .hero-lead{margin:0;max-width:100%;line-height:1.75}
-#home .hero-copy-flow .focus-case-link{grid-row:3;justify-self:start;display:inline-block;font:inherit;font-size:13px;font-weight:650;line-height:1.5;margin-top:18px;padding:0 0 2px;border-bottom:1px solid var(--line);color:var(--action);text-decoration:none}
-#home .hero-copy-flow .focus-case-link:hover{text-decoration:underline}
+#home .hero-copy-flow .focus-case-link{grid-row:3;justify-self:start;display:inline-block;font:inherit;font-size:13px;font-weight:650;line-height:1.5;margin-top:18px;padding:0 0 3px;border-bottom:0;color:var(--action);text-decoration:none}
+#home .hero-copy-flow .focus-case-link:hover{color:var(--action-hover);text-decoration:none}
 #home .hero .hero-top{justify-content:flex-start;gap:26px;min-height:0}
 #home .hero .hero-actions{margin:0;display:flex;align-items:center;gap:12px 18px;flex-wrap:nowrap;min-height:0;width:100%}
 #home .hero .hero-actions .primary{box-sizing:border-box;justify-content:center;flex:none;white-space:nowrap;text-align:center}
@@ -2331,7 +2331,7 @@ header.top .brand{gap:8px}
     </div>
 
     <div class="hero-actions"><a class="primary" id="hero-cases" href="#cases">探索工作案例 ↗</a><a class="secondary" id="hero-resume" href="#resume">個人簡歷 ↗</a><a class="primary" id="hero-skill" href="#skill-logic" hidden>查看工作方法 ↗</a>
-      <button type="button" class="secondary back-panorama" id="back-panorama" hidden>← 返回全景</button>
+      <button type="button" class="secondary back-panorama" id="back-panorama" hidden>返回全景 ←</button>
     </div>
   </div>
 
@@ -2543,7 +2543,7 @@ header.top .brand{gap:8px}
 <article class="ab-narrative-step"><div class="ab-narrative-copy"><h3>切換內容，保留閱讀位置</h3><p>選中能力後，雕塑會放大。我讓姓名、標題起點與兩個按鈕留在原位，讀者的視線可以跟著新的內容走。</p><p>手機直式把文字和操作放在雕塑上方。四種狀態共用足以容納最長內容的空間，短段落下方的留白則把案例連結和說明分開。</p><figure class="devices"><div><span><i></i><b></b></span>桌機左右並排</div><div><span><i></i><b></b></span>手機上下排列</div></figure></div>
 <figure class="ux-demo"><div class="ux-switch" role="group" aria-label="比較首頁文字區"><button type="button" aria-pressed="true">全景</button><button type="button" aria-pressed="false">多維決策力</button></div><div class="ux-view">
 <div class="ux-frame" aria-hidden="false"><b>在經歷中累積<em>判斷力</em>，<br>在未知中推進<em>關鍵行動</em></b><p>即使沒有既定解法，也能釐清關鍵、衡量取捨，將判斷轉化為具體行動。這套能力在不同工作中持續發展，也讓我能在新的領域做出貢獻。</p><div class="ux-pair"><a href="#cases">探索工作案例 ↗</a><a href="#resume">個人簡歷 ↗</a></div></div>
-<div class="ux-frame" aria-hidden="true" inert><b>看清全局，找到解法</b><p>以目標與限制比較不同方案，衡量品質、資源與時程的影響，把分析結果轉化成可供決策的建議。</p><a href="#case-2">看案例：以產能數據促成里程碑調整 ↗</a><div class="ux-pair"><a href="#skill-decision">查看工作方法 ↗</a><button type="button">← 返回全景</button></div></div>
+<div class="ux-frame" aria-hidden="true" inert><b>看清全局，找到解法</b><p>以目標與限制比較不同方案，衡量品質、資源與時程的影響，把分析結果轉化成可供決策的建議。</p><a href="#case-2">看案例：以產能數據促成里程碑調整 ↗</a><div class="ux-pair"><a href="#skill-decision">查看工作方法 ↗</a><button type="button">返回全景 ←</button></div></div>
 </div><figcaption>首頁文字區示意。切換上方選項，比較標題與按鈕的位置。</figcaption></figure></article>
 <article class="ab-narrative-step"><div class="ab-narrative-copy"><h3>設計如何持續迭代</h3><p>最初我用藍字標出能力名稱。下方選單已經標明選取項目，上方重複的藍字反而容易被當成連結。我移除了這行字，讓標題直接接上說明。</p><p>同樣的原則也用在導覽上。我把網站本身的設計選擇放在這裡，讓讀者能直接對照介面與決策。</p></div>
 <div><figure class="ui-insight"><figcaption>能力說明區的版面調整示意</figcaption><div class="compare-strip"><div><small>調整前</small><span style="color:#205bc0">多維決策力</span><b>看清全局，找到解法</b><i></i><span style="color:#205bc0">看案例 ↗</span></div><div><small>調整後</small><b>看清全局，找到解法</b><i></i><span style="color:#205bc0;margin-top:auto">看案例 ↗</span></div></div><div class="ink-key"><span>正文</span><span>操作</span><span>首頁關鍵詞</span></div></figure><dl class="ux-change"><div><dt>主標</dt><dd>兩個關鍵詞從連結藍改成深香檳金，單獨強調個人主張。</dd></div><div><dt>案例</dt><dd>原本緊跟段落的連結移到說明區底部，三項能力都在同一處提供延伸閱讀。</dd></div><div><dt>操作</dt><dd>全景拿掉重複的工作方法入口。選中能力後，同一位置改為「查看工作方法」，直接連到對應段落。</dd></div></dl></div></article></div></section>
