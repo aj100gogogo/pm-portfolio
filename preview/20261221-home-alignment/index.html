@@ -1873,7 +1873,10 @@ footer.footer .footer-home:focus-visible,.case-detail button.cv-jump:focus-visib
 
 }
 @media(max-width:700px){
-#home .hero{min-height:0;grid-template-rows:auto auto auto;align-content:start}
+.shell:has(#home:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100svh;min-height:100dvh}
+#main:has(#home:not([hidden])),#home:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr)}
+#home .hero{min-height:0;grid-template-rows:auto minmax(auto,1fr) auto;align-content:start;padding-bottom:max(clamp(28px,3.8svh,36px),env(safe-area-inset-bottom));background:var(--bg)}
+#home .hero-atmosphere::after{height:clamp(152px,28%,320px);background:linear-gradient(to bottom,transparent,var(--bg) 96%)}
 #home .hero .hero-top{min-height:250px;justify-content:flex-start;gap:9px;align-self:start}
 #home[data-capability="all"] #hero-title,#home:not([data-capability="all"]) #hero-title{font-size:clamp(27px,7.6vw,39px);line-height:1.3}
 #home .hero .hero-actions{margin-top:auto;min-height:65px;align-content:flex-start;gap:5px 11px}
@@ -2097,6 +2100,8 @@ header.top nav a{font-size:13px}
 .case-detail a.back:is(:hover,:focus-visible){color:var(--ink);text-decoration:none}
 #home .hero .hero-actions #back-panorama:is(:hover,:focus-visible){color:var(--ink);text-decoration:underline}
 footer.footer[hidden]{display:none}
+footer.footer{--gutter:clamp(22px,5.8vw,78px);width:calc(min(100%,1320px) - 2 * var(--gutter));margin-inline:auto;padding-inline:0}
+@media(max-width:760px){footer.footer{--gutter:19px}}
 footer.footer .footer-home,footer.footer .footer-home:is(:hover,:focus-visible,:active){color:var(--muted);text-decoration:none}
 @media(hover:hover) and (pointer:fine){footer.footer .footer-home:hover{color:var(--ink)}}
 .case-detail button.cv-jump:is(:hover,:focus-visible){color:var(--ink);text-decoration:none}
