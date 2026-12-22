@@ -1275,7 +1275,7 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #home .hero .primary{border-radius:999px;padding-inline:19px;background:var(--action)}
 #home .hero .stage{grid-column:2;grid-row:1;position:relative;width:100%;min-width:0;max-width:none;height:auto;aspect-ratio:1.45;min-height:270px;max-height:520px;margin:0;overflow:visible;background:transparent;isolation:isolate}
 .stage-floor{position:absolute;left:7%;right:7%;bottom:4%;height:21%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(122,144,170,.15),rgba(151,165,183,.06) 44%,transparent 72%);pointer-events:none;z-index:0;transition:opacity .5s,transform .7s}
-.stage:not([data-focus="all"]) .stage-floor{opacity:.72;transform:scale(.87)}
+.stage:not([data-focus="all"]) .stage-floor{opacity:0;transform:scale(.87)}
 #home .hero .system-orbit{inset:0;width:100%;height:100%;opacity:1;overflow:visible;transform:none;z-index:1}
 #home .hero .system-orbit stop{stop-color:#829ab4}
 #home .hero .system-orbit .orbit-end{stop-opacity:1;transition:stop-opacity .42s ease}
@@ -1283,7 +1283,7 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #home .hero .system-orbit .orbit-marks{opacity:.75;transition:opacity .32s}
 #home .hero .system-orbit .orbit-motion{transform-origin:50% 50%;transform-box:view-box;transform:rotate(-12deg);transition:transform .76s cubic-bezier(.22,1,.36,1),opacity .55s}
 #home .hero .stage:not([data-focus="all"]) .system-orbit{opacity:1;transform:none}
-#home .hero .stage:not([data-focus="all"]) .orbit-motion{transform:rotate(-6deg) scale(1.1,1.58);opacity:.46}
+#home .hero .stage:not([data-focus="all"]) .orbit-motion{transform:rotate(-6deg) scale(1.1,1.58);opacity:0}
 #home .hero .stage:not([data-focus="all"]) .orbit-end{stop-opacity:0}
 #home .hero .stage:not([data-focus="all"]) .orbit-marks{opacity:0}
 @media(prefers-reduced-motion:reduce){#home .hero .system-orbit :is(.orbit-end,.orbit-marks){transition:none}}
@@ -1299,14 +1299,16 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #home .hero .sculpture-parallax{position:absolute;inset:-2%;width:104%;height:104%;display:grid;place-items:center;pointer-events:none}
 #home .hero .sculpture-img{width:100%;height:100%;border-radius:0;mask-image:radial-gradient(closest-side,#000 53%,rgba(0,0,0,.94) 64%,rgba(0,0,0,.47) 85%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side,#000 53%,rgba(0,0,0,.94) 64%,rgba(0,0,0,.47) 85%,transparent 100%);mix-blend-mode:multiply;filter:brightness(1.13) contrast(1.035);pointer-events:none}
 #home .hero .sculpture-index{display:none}
-#home .hero .stage:not([data-focus="all"]) .sculpture-node:not(.is-focused){width:27%;opacity:.22;filter:blur(1px) saturate(.75);transform:translate(-50%,-50%);z-index:1}
-#home .hero .stage:not([data-focus="all"]) .node-understand:not(.is-focused){left:16%;top:28%}
-#home .hero .stage:not([data-focus="all"]) .node-decide:not(.is-focused){left:84%;top:25%}
-#home .hero .stage:not([data-focus="all"]) .node-deliver:not(.is-focused){left:84%;top:72%}
+#home .hero .stage:not([data-focus="all"]) .sculpture-node:not(.is-focused){width:20%;opacity:.38;filter:none;transform:translate(-50%,-50%);z-index:1}
+#home .hero .stage:not([data-focus="all"]) .node-understand:not(.is-focused){left:10%;top:28%}
+#home .hero .stage:not([data-focus="all"]) .node-decide:not(.is-focused){left:90%;top:25%}
+#home .hero .stage:not([data-focus="all"]) .node-deliver:not(.is-focused){left:90%;top:72%}
 #home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused{left:50%;top:47%;width:65%;transform:translate(-50%,-50%);opacity:1;filter:none;z-index:8}
 #home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo{opacity:1;transform:scale(1.06);box-shadow:none;background:radial-gradient(circle at 50% 49%,rgba(255,255,255,.86) 0%,rgba(235,243,252,.55) 45%,rgba(187,208,236,.23) 66%,transparent 76%)}
 #home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo:after{border-color:rgba(81,121,180,.28)}
-#home .hero .stage .ambient-field i{background:radial-gradient(ellipse 42% 58% at 50% 47%,#ffffff94,#ffffff4d 58%,#ffffff00 100%)}
+#home .hero .stage .ambient-field{display:none}
+#home .hero .stage:not([data-focus="all"]) .sculpture-img{mix-blend-mode:normal;filter:brightness(1.16) contrast(1.09)}
+#home .hero .stage:not([data-focus="all"]) .sculpture-node:not(.is-focused) .sculpture-halo{opacity:0}
 #home .hero .stage.is-dragging .sculpture-node{transition:none}
 
 
@@ -1625,7 +1627,7 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #home .hero .primary{background:var(--action);border-color:var(--action);box-shadow:0 4px 14px #205bc232}
 #home .hero .primary:hover,#home .hero .primary:focus-visible{background:var(--action-hover);border-color:var(--action-hover)}
 #home .hero .dock-tab[aria-pressed=true]{background:#f3f8ff;box-shadow:inset 0 -3px 0 var(--action),0 3px 14px #205bc226}
-#home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo{background:radial-gradient(circle closest-side at 50% 50%,#e7f1f9ed 73%,#e7f1f900 100%)}
+#home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo{background:radial-gradient(circle closest-side at 50% 50%,#fff 74%,#ffffff00 100%)}
 #home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo:after{content:none}
 #cases .index-trigger[aria-expanded=true] .row-plus{background:var(--action);color:#fff}
 .case-detail .cv-tabs button[aria-selected=true]{color:var(--action);border-color:var(--action)}
