@@ -1745,7 +1745,7 @@ footer.footer .footer-home:focus-visible{outline:2px solid var(--action);outline
 }
 
 /* Evidence and reading order: compact illustrations of decisions, not invented records. */
-#home .hero-identity{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline;font-size:13px;line-height:1.45;color:var(--ink-2);margin:0 0 9px}
+#home .hero-identity{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline;font-size:13px;line-height:1.45;color:var(--ink-2);margin:0 0 20px}
 #home .hero-identity strong{color:var(--ink);font-weight:750}
 #home .hero-identity span{border-inline-start:1px solid var(--hair-strong);padding-inline-start:10px}
 #home .hero-copy-block:has(.hero-kicker:not([hidden])) .hero-identity{display:none}
@@ -2070,14 +2070,15 @@ header.top nav a{font-size:13px}
 #home .hero-copy-flow .hero-lead{margin:0;max-width:100%;line-height:1.75}
 #home .hero-copy-flow .focus-case-link{grid-row:3;justify-self:start;display:inline-block;font:inherit;font-size:13px;font-weight:650;line-height:1.5;margin-top:18px;padding:0 0 2px;border-bottom:1px solid var(--line);color:var(--action);text-decoration:none}
 #home .hero-copy-flow .focus-case-link:hover{text-decoration:underline}
-#home .hero .hero-top{justify-content:flex-start;gap:18px;min-height:0}
+#home .hero .hero-top{justify-content:flex-start;gap:26px;min-height:0}
 #home .hero .hero-actions{margin:0;display:flex;align-items:center;gap:12px 18px;flex-wrap:nowrap;min-height:0;width:100%}
 #home .hero .hero-actions .primary{box-sizing:border-box;justify-content:center;flex:none;white-space:nowrap;text-align:center}
 #home .hero .hero-actions .secondary{appearance:none;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 0;font-family:inherit;font-size:13px;font-weight:650;color:var(--action);line-height:1.6;white-space:nowrap;box-shadow:none;min-width:68px;text-align:left}
 #home .hero .hero-actions .secondary:hover{background:transparent;color:var(--action-hover);text-decoration:underline}
 @media(max-width:700px){
   #home[data-capability] .hero-copy-flow #hero-title,#home[data-capability] .hero-copy-flow .hero-copy-sizer .hero-title{font-size:clamp(27px,7.6vw,39px);line-height:1.3}
-  #home .hero .hero-top{gap:11px}
+  #home .hero-identity{margin-bottom:16px}
+  #home .hero .hero-top{gap:20px}
   #home .hero .hero-actions{gap:8px 13px}
   #home .hero .hero-actions .primary{min-height:40px;padding:8px 19px}
   #home .hero .hero-actions .secondary{font-size:12px;min-width:64px}
