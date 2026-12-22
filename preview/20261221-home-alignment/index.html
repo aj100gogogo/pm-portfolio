@@ -2567,7 +2567,10 @@ function buildHeroSizer(info,on,i){
 }
 buildHeroSizer(base,false,0);copy.forEach((info,i)=>buildHeroSizer(info,true,i));
 const capabilityDock=q('.hero-dock');
+const heroLiveCopy=q('.hero-copy-live');
+let heroCopyMotion;
 function setFocus(i,on=true){
+  const copyChanged=focused!==on||(on&&active!==(i+3)%3);
   capabilityDock.classList.toggle('is-switching',focused && on);
   active=(i+3)%3;
   if(on)capabilityDock.dataset.selected=String(active);
@@ -2579,6 +2582,15 @@ function setFocus(i,on=true){
   q('#focus-case-link').hidden=!on;q('#focus-case-link').href=copy[active][4];q('#focus-case-link').textContent=caseLinks[active];
   q('#back-panorama').hidden=!on;q('#hero-skill').hidden=!on;q('#hero-skill').href='#skill-'+names[active];
   q('#hero-cases').hidden=on;q('#hero-resume').hidden=on;
+  if(copyChanged){
+    heroCopyMotion?.cancel();
+    if(!reduced.matches&&!q('#home').hidden&&heroLiveCopy.animate){
+      heroCopyMotion=heroLiveCopy.animate([
+        {opacity:.35,transform:'translateY(5px)'},
+        {opacity:1,transform:'none'}
+      ],{duration:280,easing:'ease-out'});
+    }
+  }
 }
 
 /* One gesture owner; no pointer-capture transfers. Touch uses implicit capture, mouse uses window listeners. */
