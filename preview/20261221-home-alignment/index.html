@@ -2567,8 +2567,8 @@ function buildHeroSizer(info,on,i){
 }
 buildHeroSizer(base,false,0);copy.forEach((info,i)=>buildHeroSizer(info,true,i));
 const capabilityDock=q('.hero-dock');
-const heroLiveCopy=q('.hero-copy-live');
-let heroCopyMotion;
+const heroMotionTargets=[q('#hero-title'),q('#hero-lead')];
+let heroCopyMotions=[];
 function setFocus(i,on=true){
   const copyChanged=focused!==on||(on&&active!==(i+3)%3);
   capabilityDock.classList.toggle('is-switching',focused && on);
@@ -2583,12 +2583,13 @@ function setFocus(i,on=true){
   q('#back-panorama').hidden=!on;q('#hero-skill').hidden=!on;q('#hero-skill').href='#skill-'+names[active];
   q('#hero-cases').hidden=on;q('#hero-resume').hidden=on;
   if(copyChanged){
-    heroCopyMotion?.cancel();
-    if(!reduced.matches&&!q('#home').hidden&&heroLiveCopy.animate){
-      heroCopyMotion=heroLiveCopy.animate([
+    heroCopyMotions.forEach(motion=>motion.cancel());
+    heroCopyMotions=[];
+    if(!reduced.matches&&!q('#home').hidden&&heroMotionTargets.every(el=>el.animate)){
+      heroCopyMotions=heroMotionTargets.map(el=>el.animate([
         {opacity:.35,transform:'translateY(5px)'},
         {opacity:1,transform:'none'}
-      ],{duration:280,easing:'ease-out'});
+      ],{duration:280,easing:'ease-out'}));
     }
   }
 }
