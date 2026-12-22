@@ -1584,6 +1584,7 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 /* Shared preview palette: warm paper, titanium, and slate reserved for actions. */
 :root{--bg:#f8fafb;--bg-soft:#edf1f4;--header-bg:rgba(248,250,251,.94);--action:#205bc0;--action-hover:#17489c;--action-soft:#e5eefb;--action-mid:#93b4e2;--graphite-deep:#292e36;--graphite-light:#444c57;--titanium-light:#e4e8ec;--panel-hover:#f0f4f8}
 #home .hero-atmosphere{background:radial-gradient(ellipse 53% 74% at 75% 45%,#eaf2fa70,transparent 100%),radial-gradient(ellipse 50% 60% at 4% 12%,#ffffffd1,transparent 100%),linear-gradient(148deg,#f8fafb 0%,#f1f5f9 58%,#f8fafb 100%)}
+#home .hero-atmosphere::after{content:"";position:absolute;inset:auto 0 0;height:clamp(100px,18vh,180px);background:linear-gradient(to bottom,transparent,var(--bg) 94%);pointer-events:none}
 #home .stage-floor{background:radial-gradient(ellipse at center,#899fb917,#899fb909 44%,transparent 72%)}
 #home .hero .sculpture-node .sculpture-halo{background:radial-gradient(circle at 48% 45%,#ffffffd9 0%,#f9faf976 43%,#e6f0fa24 65%,transparent 75%)}
 #home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo{background:radial-gradient(circle at 50% 49%,#ffffffdf 0%,#f1f3f29c 45%,#ccd5de4a 66%,transparent 76%)}
