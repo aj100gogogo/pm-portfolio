@@ -2351,12 +2351,13 @@ header.top .brand{gap:8px}
 
 }
 @media(prefers-reduced-motion:no-preference){#learning .method-view:not([hidden]){animation:methodReveal .28s ease-out}
+#learning>.method-view[data-entry],.page>[data-entry],
 #home:not([hidden]) .hero-top,#home:not([hidden]) .stage,#home:not([hidden]) .hero-dock,
 #lab:not([hidden])>.collection-intro,#lab:not([hidden]) .lab-project,
 #resume:not([hidden]) .cv-intro,#resume:not([hidden]) .cv-numbers,#resume:not([hidden]) .cv-jump-map,#resume:not([hidden]) .cv-work,#resume:not([hidden]) .cv-side,
 #about:not([hidden])>.ab-opening,#about:not([hidden])>.about-section{animation:methodReveal .32s ease-out backwards}
-#home:not([hidden]) .stage,#lab:not([hidden]) .lab-project:first-child,#resume:not([hidden]) .cv-numbers,#resume:not([hidden]) .cv-jump-map,#about:not([hidden])>.journey{animation-delay:45ms}
-#home:not([hidden]) .hero-dock,#lab:not([hidden]) .lab-project:not(:first-child),#resume:not([hidden]) .cv-work,#resume:not([hidden]) .cv-side,#about:not([hidden])>.about-section:not(.journey){animation-delay:90ms}
+.page>[data-entry="second"],#home:not([hidden]) .stage,#lab:not([hidden]) .lab-project:first-child,#resume:not([hidden]) .cv-numbers,#resume:not([hidden]) .cv-jump-map,#about:not([hidden])>.journey{animation-delay:45ms}
+#learning>.method-view[data-entry="last"],.page>[data-entry="last"],#home:not([hidden]) .hero-dock,#lab:not([hidden]) .lab-project:not(:first-child),#resume:not([hidden]) .cv-work,#resume:not([hidden]) .cv-side,#about:not([hidden])>.about-section:not(.journey){animation-delay:90ms}
 @keyframes methodReveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){#learning .method-picker :is(i,.method-object),#learning .method-picker button:before{transition:none}}
 
@@ -2898,7 +2899,20 @@ methodChoices.forEach((button,index)=>{
  chooseMethod(dest,'',true);methodChoices[dest].focus({preventScroll:true})
  });
 });
-function route(initial=false){if(!initial)positions.set(current,scrollY);let id=location.hash.slice(1)||'home';if(id==='main'){q('#main').focus();return}let resumeMap=id==='resume-map',methodAnchor=['skill-logic','skill-decision','skill-execution'].includes(id);let page=resumeMap?'resume':methodAnchor?'learning':id;if(!document.getElementById(page)?.classList.contains('page'))page='home';q('footer.footer').hidden=page==='home';qa('.page').forEach(x=>x.hidden=x.id!==page);const fromHome=!initial&&current==='home';current=page;if(methodAnchor)chooseMethod(0,fromHome?id:'');else if(page==="learning")chooseMethod(Math.max(0,methodChoices.findIndex(el=>el.tabIndex===0)));const nav=page.startsWith('case-')?'cases':(page==='agent'||page==='stock-tool')?'lab':page.startsWith('skill-')?'learning':page;qa('nav a').forEach(a=>{if(a.hash==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home'&&goHomeTop){positions.set('home',0);goHomeTop=false}requestAnimationFrame(()=>{if(resumeMap){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial)target.querySelector('h2').focus({preventScroll:true})}else if(methodAnchor){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial){target.tabIndex=-1;target.focus({preventScroll:true})}}else window.scrollTo({top:positions.get(page)||0,behavior:'instant'});if(!initial&&!resumeMap&&!methodAnchor){const heading=q('#'+page+' h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}})}
+function revealPageContent(page){
+ if(!page.matches('#learning,#cases,.case-detail')||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+ for(const block of page.children){
+  if(block.hidden||block.matches('.back,footer'))continue;
+  block.dataset.entry=block.matches('.collection-intro,.cv-heading')?'first':
+    block.matches('.method-picker,.recruit-featured,.cv-tabs')?'second':'last';
+ }
+}
+function finishPageEntry(e){
+ if(e.animationName==='methodReveal'&&e.target.hasAttribute('data-entry'))delete e.target.dataset.entry;
+}
+document.addEventListener('animationend',finishPageEntry);
+document.addEventListener('animationcancel',finishPageEntry);
+function route(initial=false){if(!initial)positions.set(current,scrollY);let id=location.hash.slice(1)||'home';if(id==='main'){q('#main').focus();return}let resumeMap=id==='resume-map',methodAnchor=['skill-logic','skill-decision','skill-execution'].includes(id);let page=resumeMap?'resume':methodAnchor?'learning':id;if(!document.getElementById(page)?.classList.contains('page'))page='home';q('footer.footer').hidden=page==='home';qa('.page').forEach(x=>x.hidden=x.id!==page);const entered=initial||current!==page;const fromHome=!initial&&current==='home';current=page;if(methodAnchor)chooseMethod(0,fromHome?id:'');else if(page==="learning")chooseMethod(Math.max(0,methodChoices.findIndex(el=>el.tabIndex===0)));if(entered)revealPageContent(document.getElementById(page));const nav=page.startsWith('case-')?'cases':(page==='agent'||page==='stock-tool')?'lab':page.startsWith('skill-')?'learning':page;qa('nav a').forEach(a=>{if(a.hash==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home'&&goHomeTop){positions.set('home',0);goHomeTop=false}requestAnimationFrame(()=>{if(resumeMap){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial)target.querySelector('h2').focus({preventScroll:true})}else if(methodAnchor){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial){target.tabIndex=-1;target.focus({preventScroll:true})}}else window.scrollTo({top:positions.get(page)||0,behavior:'instant'});if(!initial&&!resumeMap&&!methodAnchor){const heading=q('#'+page+' h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}})}
 
 const demoButtons=qa('.ux-switch button'),demoFrames=qa('.ux-frame');
 function demoState(index){
