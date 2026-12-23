@@ -2473,8 +2473,8 @@ header.top .brand{gap:8px}
 #resume .cv26 :where(h1,h2,h3,h4,p){margin:0}
 #resume .cv26 p{color:var(--ink-2);font-size:15px;line-height:1.8}
 #resume .cv-intro{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:center}
-#resume .cv-intro h1{font-size:clamp(44px,5vw,68px);letter-spacing:-.055em;line-height:1.18}
-#resume .cv-intro .cv-title{font-size:18px;margin-top:7px;color:#394f61;letter-spacing:.04em}
+#resume .cv-intro h1{font-size:clamp(54px,5.6vw,76px);letter-spacing:-.025em;line-height:1.16}
+#resume .cv-intro .cv-title{font-size:clamp(19px,1.65vw,22px);margin-top:20px;line-height:1.45;font-weight:500;color:#394f61;letter-spacing:.04em}
 #resume .cv-intro .cv-lens{font-size:21px;font-weight:600;color:var(--ink);margin-bottom:5px}
 #resume .cv-lens i{font-style:normal;color:#886739;font-weight:400;margin:0 6px}
 #resume .cv-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;background:linear-gradient(110deg,#eaf0f5,#e4ebf1 55%,#edf2f6);padding:22px 0;border-radius:18px;margin:30px 0 0;color:#465664;font-size:14px}
@@ -2485,13 +2485,15 @@ header.top .brand{gap:8px}
 #resume .cv-work{grid-area:work}
 #resume .cv26 h2{font-size:clamp(25px,2.7vw,34px);letter-spacing:-.035em;line-height:1.35;margin:0 0 18px;font-weight:700}
 #resume .cv-work article{display:grid;grid-template-columns:106px 1fr;gap:18px;padding:0 0 23px}
+#resume .cv-work article>div{align-self:baseline}
 #resume .cv-work article:last-child{padding-bottom:0}
-#resume .cv-work article>span{font:14px/26px var(--mono);color:#765c36}
+#resume .cv-work article>span{font:inherit;font-size:14px;line-height:27.55px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;text-align:right;align-self:baseline}
 #resume .cv26 h3{font-size:19px;color:#304a60;line-height:1.45;font-weight:600}
 #resume .cv-work h3,#resume .cv-work small{display:inline-block;vertical-align:baseline}
 #resume .cv-work h3{margin-right:12px;color:var(--ink);font-weight:700}
 #resume .cv-work small{font-size:14px;color:#486984;font-weight:500;line-height:1.4;border-left:1px solid #b5c5d0;padding-left:12px}
 #resume .cv-work p{margin-top:4px}
+#resume .cv-side h2{font-size:clamp(20px,2vw,25px);letter-spacing:-.02em;margin-bottom:12px}
 #resume .cv-side h2:not(:first-child){margin-top:32px}
 #resume #resume-map{grid-area:map;scroll-margin-top:100px;min-width:0}
 #resume #cv-map-head{margin-bottom:8px}
@@ -2499,7 +2501,8 @@ header.top .brand{gap:8px}
 #resume .cv26 button:focus-visible{outline:2px solid var(--action);outline-offset:2px}
 @media(max-width:680px){
 #resume .cv-intro{grid-template-columns:1fr;gap:15px}
-#resume .cv-intro .cv-title{font-size:16px;margin-top:4px}
+#resume .cv-intro h1{font-size:clamp(48px,13.5vw,60px)}
+#resume .cv-intro .cv-title{font-size:18px;margin-top:18px}
 #resume .cv-intro .cv-lens{font-size:17px}
 #resume .cv26 p{font-size:14px;line-height:1.75}
 #resume .cv-numbers{font-size:12px;margin-top:19px;line-height:1.55;padding:15px 0;border-radius:14px}
@@ -2508,13 +2511,13 @@ header.top .brand{gap:8px}
 #resume .cv-columns{margin-top:16px}
 #resume .cv-work article{grid-template-columns:minmax(0,1fr);gap:0;position:relative;padding:0 0 21px}
 #resume .cv-work article>div{display:contents}
-#resume .cv-work article>span{grid-area:date;font-size:12px;line-height:22px;text-align:right}
+#resume .cv-work article>span{grid-area:date;font-size:13px;line-height:22px;align-self:baseline}
 #resume .cv-work h3{grid-area:role;margin:0;font-size:17px;text-wrap:balance}
-#resume .cv-work small{grid-area:company;font-size:13px;line-height:22px;border:0;padding:0}
+#resume .cv-work small{grid-area:company;align-self:baseline;font-size:13px;line-height:22px;border:0;padding:0}
 #resume .cv-work article p{grid-area:detail}
 #resume .cv-work p{margin-top:3px}
 }
-#resume .cv-work article{position:relative;grid-template-columns:100px minmax(0,1fr);gap:34px;--rail:111px}
+#resume .cv-work article{position:relative;grid-template-columns:92px minmax(0,1fr);gap:42px;--rail:111px}
 #resume .cv-work article:not(:last-child)::before{content:"";position:absolute;left:var(--rail);top:13px;height:100%;width:1px;background:linear-gradient(#93aabd,#c4d0da)}
 #resume .cv-work article::after{content:"";position:absolute;top:13px;left:var(--rail);width:9px;height:9px;transform:translate(-45%,-50%);border:2px solid var(--bg);box-shadow:0 0 0 1px #91a7bb;background:#7291ab;border-radius:50%}
 #resume .cv-work article:first-of-type::after{background:#a68048;box-shadow:0 0 0 1px #bd9c66,0 0 0 5px #be985920}
@@ -2737,7 +2740,7 @@ header.top .brand{gap:8px}
 <li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">04</span><div class="cv-flow-content"><h3>將測試觀察轉化為產品改善提案</h3><p>將使用流程中的問題整理成三頁 UX 改善提案，搭配 wireframe 表達介面調整構想，並以 GitHub Project 整理後續工作。此為改善建議，未宣稱已由平台採用或上線。</p></div></li></ol><button type="button" class="cv-jump cv-return" data-case-return>查看實作成果 <span aria-hidden="true">←</span></button></div><div class="terms"><div class="tags"><span>#MaiAgent</span><span>#AgentEvaluation</span><span>#UX</span></div></div></section><section class="page inner" id="resume" hidden><div class="cv26">
 <div class="cv-intro"><div><h1>薛仲堯</h1><p class="cv-title">軟體產品與專案管理</p></div><div><p class="cv-lens">設計 <i>×</i> 技術 <i>×</i> 管理</p><p>介面設計與引擎實作的經驗，讓我在規劃專案時，能同時評估使用者需求、技術限制與團隊負荷。主持跨職能會議時，我引導各方比較方案、釐清取捨，讓決策落實到分工與交付。</p></div></div>
 <div class="cv-numbers"><div><strong>約 10 年</strong>軟體與遊戲產業經驗</div><div><strong>約 70 人</strong>最大研發專案規模</div><div><strong>2 位 PM</strong>直接管理與培育</div></div>
-<a class="cv-jump-map" href="#resume-map">查看專業能力地圖</a>
+<a class="cv-jump-map" href="#resume-map">查看專業能力地圖 <span aria-hidden="true">↓</span></a>
 <div class="cv-columns"><section class="cv-work"><h2>工作經歷</h2><article><span>2026</span><div><h3>專案經理</h3><small>網資科技</small><p>參與製藥客戶 AI 產品導入，整理 10 個 AI Agent 的驗收要點，釐清跨部門需求，推動追加項目納入後續開發。</p></div></article><article><span>2024–2025</span><div><h3>專案管理主管</h3><small>光跡遊戲</small><p>統籌約 70 人研發專案的版本規劃與跨部門交付。分析工時與目標衝突，提出擴編方案並獲採納，負責 PM 招募、分工與培育。</p></div></article><article><span>2022–2024</span><div><h3>專案管理</h3><small>雷亞遊戲</small><p>協調約 60 人的研發工作，重整約 30 名美術與編劇的量產排程，讓團隊恢復如期交付。</p></div></article><article><span>2018–2022</span><div><h3>技術美術</h3><small>雷亞遊戲</small><p>整合 Unity 介面與動效，優化素材效能，開發 Shader，並用編輯器工具簡化素材查找與替換。</p></div></article><article><span>2016–2018</span><div><h3>介面美術設計師</h3><small>唯數娛樂科技</small><p>規劃介面視覺與互動，與開發人員確認使用者體驗及引擎實作方式。</p></div></article><article><span>2015–2016</span><div><h3>2D 遊戲美術／配樂製作</h3><small>元細胞遊戲</small><p>製作遊戲美術、介面動效、品牌與宣傳素材，並負責遊戲配樂。</p></div></article></section>
 <section id="resume-map" aria-labelledby="cv-map-head"><h2 tabindex="-1" id="cv-map-head">專業能力地圖</h2>
 <p>點選職涯階段，看看哪些能力會亮起。也可以從能力反查，看看它曾用在哪些工作中。</p>
