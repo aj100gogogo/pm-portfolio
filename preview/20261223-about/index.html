@@ -2368,6 +2368,40 @@ header.top .brand{gap:8px}
 #about .about-section{margin-top:clamp(44px,6vw,76px);padding-top:0}
 #about .doc-list details+details{margin-top:10px}
 </style><meta name="robots" content="noindex,nofollow"><style id="about-editorial">
+#about .build-lead,#about .build-flow{display:grid;gap:clamp(24px,3vw,44px)}
+#about .build-lead{grid-template-columns:1fr 1fr;align-items:center;margin:24px 0 20px}
+#about .build-lead p,#about .build-step p{font-size:15px;line-height:1.8;color:var(--ink-2);margin:0}
+#about .build-lead p:first-child{font-size:clamp(20px,1.85vw,26px);line-height:1.55;letter-spacing:-.025em;color:var(--ink);font-weight:500}
+#about .build-lead span{color:#846333;font-weight:600}
+#about .build-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+#about .build-diagram{display:block;width:100%;height:auto;background:radial-gradient(ellipse at 50% 65%,#dae5ef,transparent 70%)}
+#about .build-flow h3{margin:12px 0 0;font-size:clamp(19px,1.8vw,22px);font-weight:500;color:#354f66;line-height:1.45}
+#about .build-step{margin-top:20px}
+#about .build-step h4{margin:0 0 6px;font-size:16px;line-height:1.6;font-weight:500;color:var(--ink)}
+#about .build-step h4 span{font:400 13px var(--mono,monospace);margin-right:10px;color:#846333}
+@media(min-width:961px){
+@supports(grid-template-rows:subgrid){
+#about .build-flow{grid-template-rows:auto auto auto auto;row-gap:0}
+#about .build-flow article{grid-row:span 4;display:grid;grid-template-rows:subgrid}
+}
+}
+@media(max-width:960px){
+#about .build-flow{grid-template-columns:1fr;gap:36px}
+#about .build-flow article{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;align-items:center}
+#about .build-flow h3{grid-area:1/1;margin:0;align-self:end}
+#about .build-diagram{grid-area:2/1;align-self:start}
+#about .build-step{grid-column:2;margin:0}
+#about .build-lead{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:680px){
+#about .build-lead{margin:16px 0 20px}
+#about .build-lead p:first-child{font-size:clamp(17px,5vw,21px)}
+#about .build-flow article{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+#about .build-flow h3{order:-1;align-self:start}
+#about .build-diagram{max-width:315px;align-self:center}
+#about .build-flow{gap:42px;margin-top:32px}
+}
+
 #about .doc-list .doc-drawer{overflow:hidden}
 #about .doc-list .doc-copy{display:flow-root;padding-bottom:5px}
 #about .doc-list details.doc-closing summary::after{transform:rotate(0deg)}
@@ -2614,13 +2648,49 @@ header.top .brand{gap:8px}
 <div class="ux-frame" aria-hidden="true" inert><b>看清全局，找到解法</b><p>以目標與限制比較不同方案，衡量品質、資源與時程的影響，把分析結果轉化成可供決策的建議。</p><a href="#case-2">看案例：以產能數據促成里程碑調整</a><div class="ux-pair"><a href="#skill-decision">查看工作方法 ↗</a><button type="button">返回全景 ←</button></div></div>
 </div><figcaption>首頁文字區示意。切換上方選項，比較標題與按鈕的位置。</figcaption></figure></article>
 <article class="ab-narrative-step"><div class="ab-narrative-copy"><h3>哪些字看起來可以點？</h3><p>原本的藍色能力名稱看起來像連結，下方選單也已經標明選取項目。我刪掉重複的名稱，把藍色留給操作，首頁主張則用深金色強調。</p><p>案例連結也從段落後移到說明區底部，方便讀者在同一個位置找到下一步。</p></div><figure class="ui-insight"><figcaption>能力說明區的版面調整示意</figcaption><div class="compare-strip"><div><small>調整前</small><span style="color:#205bc0">多維決策力</span><b>看清全局，找到解法</b><i></i><span style="color:#205bc0">看案例</span></div><div><small>調整後</small><b>看清全局，找到解法</b><i></i><span style="color:#205bc0;margin-top:auto">看案例</span></div></div><div class="ink-key"><span>正文</span><span>操作</span><span>首頁關鍵詞</span></div></figure></article></section>
-<section class="about-section folio-ai"><div class="ab-story-heading"><h2>我與 AI 的協作</h2><p>整理「工作方法」時，我請 AI 刪掉兩段內容。篇幅縮短了，為什麼還要再改一次標題？</p></div>
-<ol class="review-path" aria-label="工作方法頁的修正過程">
-<li><strong>找出重複內容</strong><p>每段單獨看都合理，連起來讀，卻要先看過案例和能力分類，才讀得到跨域學習。</p></li>
-<li><strong>決定刪除範圍</strong><p>案例已有獨立頁面，簡歷也有能力地圖。我請 AI 移除這兩段，保留團隊協作的做法。</p></li>
-<li><strong>再看標題</strong><p>「從思考走進工作現場」仍讓人猜不出內容。我把主題直接寫出來，搭配它要解決的問題。</p></li>
-<li><strong>只讀標題驗收</strong><p>略過內文，看到「團隊協作」和「推動跨職能合作」，就能判斷這一段是否值得細讀。</p></li></ol>
-<details class="review-roles"><summary>查看各階段的協作分工</summary><table class="ownership"><thead><tr><th scope="col">階段</th><th scope="col">我的決定</th><th scope="col">AI 協助</th></tr></thead><tbody><tr><th scope="row">定位</th><td>以求職為目標，優先呈現工作判斷與成果。</td><td>整理經歷，提出不同的敘事方向。</td></tr><tr><th scope="row">架構</th><td>保留直接查找與能力探索兩條路徑。</td><td>整理分類，製作可切換的原型。</td></tr><tr><th scope="row">設計</th><td>移除重複的能力名稱，固定切換時的按鈕位置。</td><td>實作版面、動態和手機直式配置。</td></tr><tr><th scope="row">驗收</th><td>比對各版的閱讀順序、用色和操作，決定保留哪些改動。</td><td>檢查連結與版面，依回饋修正。</td></tr></tbody></table></details></section><section class="about-section about-documents"><h2>產品開發實錄</h2><p class="intro" style="margin-top:10px">依網站實際製作歷程整理，從選擇產品形式、定義功能，到檢查設計調整。展開摘要，或前往 Google 文件閱讀完整內容。</p><div class="doc-list"><details><summary><span class="doc-title">產品決策提案</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">方案比較、投入順序、成效驗證</p><p>為什麼保留履歷，另外投入時間製作互動網站？</p><div class="doc-excerpt" aria-label="產品決策提案摘要"><div><strong>閱讀需求</strong><p>招募者需要核對經歷，主管則需要知道我如何做出建議、誰負責最後決策。</p></div><div><strong>方案取捨</strong><p>比較 PDF、Notion 與互動網站的閱讀路徑、維護成本和介面控制。</p></div><div><strong>決策</strong><p>優先完成簡歷和案例的直接入口，再加入能力探索。以查找時間和判斷正確性檢驗成效。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/10owRgmKcoheNeTcH_U15rh7W_2y9Bew3eCA8d0hfuJE/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟產品決策提案">開啟完整 Google 文件 ↗</a></div></div></div></details><details><summary><span class="doc-title">功能需求規格</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">狀態切換、操作規則、驗收條件</p><p>以首頁為例，說明讀者如何從三項能力進入對應案例與工作方法。</p><div class="doc-excerpt" aria-label="功能需求規格摘要"><div><strong>狀態</strong><p>全景和三種特寫共用操作列。重按選取項目回到全景，選取其他能力則直接切換。</p></div><div><strong>互動</strong><p>定義滑動方向、手勢門檻、鍵盤與焦點回復，處理滑動後誤觸。</p></div><div><strong>驗收</strong><p>核對六個目的地，檢查不同裝置的換行、垂直捲動與主次按鈕位置。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/13CaLw9DFypRucEinF05QnSw2d7kiDIwoYbEFVJEpU0o/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟功能需求規格">開啟完整 Google 文件 ↗</a></div></div></div></details><details><summary><span class="doc-title">設計迭代與驗收紀錄</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">介面前後對照、視覺層級、驗收證據</p><p>追溯首頁從資訊重複、切換位移到固定操作位置的過程。</p><div class="doc-excerpt" aria-label="設計迭代與驗收紀錄摘要"><div><strong>發現問題</strong><p>重複的藍色名稱容易被誤認為連結，段落長度也會影響操作位置。</p></div><div><strong>調整</strong><p>移除重複名稱，將案例連結固定在說明區末行，保留選單的選取狀態。</p></div><div><strong>驗證範圍</strong><p>列出對齊版本的桌面量測值，並將後續改動、手機與初次讀者測試分開記錄。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/1N_H8JxO1DZWJKJlCQZWflnMzGA-occ7qt6-KFheU070/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟設計迭代與驗收紀錄">開啟完整 Google 文件 ↗</a></div></div></div></details></div></section></section></main><footer class="footer" hidden><button class="footer-top" type="button">回到頂部 <span aria-hidden="true">↑</span></button></footer></div><dialog id="contact-dialog" aria-labelledby="contact-title"><form method="dialog"><button class="dialog-close" aria-label="關閉">×</button></form><h2 id="contact-title">聯絡與履歷</h2><div class="contact-options"><div><span>LinkedIn</span><button type="button" disabled>個人頁面（待補）</button></div><div><span>正式履歷</span><button type="button" disabled>下載履歷（待補）</button></div></div></dialog><script>
+<section class="about-section folio-ai" aria-labelledby="build-title">
+<h2 id="build-title">網站製作歷程</h2>
+<div class="build-lead"><p>我把<span>帶領研發團隊的方法</span>，<br>用在與 AI 一起做網站的過程中。</p><p>每一輪，我先決定要驗證什麼，再請 AI 做出可操作的版本。從原型到完稿，我比較不同方案、訂出共用規則，也決定哪些細節值得再改一次。</p></div>
+<div class="build-flow"><article><svg class="build-diagram" viewBox="0 0 340 164" aria-hidden="true" focusable="false">
+<defs><linearGradient id="journey0" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4edf5"/></linearGradient></defs>
+<g transform="translate(70 22)">
+<rect x="0" y="3" width="218" height="119" rx="8" fill="#a2b1c0" opacity=".45"/>
+<rect width="218" height="119" rx="8" fill="url(#journey0)" stroke="#b4c3ce"/>
+<path d="M1 19H217" stroke="#ced9e2"/><path d="M12 10h22m95 0h13m7 0h13m7 0h13m7 0h15" stroke="#91a1b1" stroke-width="3" stroke-linecap="round"/>
+<path d="M16 48h43m-43 11h52" stroke="#a2b4c3" stroke-width="6"/><path d="M61 48h21M70 59h21" stroke="#a2b4c3" stroke-width="6"/>
+<path d="M16 72h72m-72 6h53" stroke="#a9b9c8" stroke-width="2"/>
+<rect x="16" y="89" width="36" height="10" rx="5" fill="#c0ced9"/><path d="M60 94h22" stroke="#a2b4c3" stroke-width="2"/>
+<circle cx="124" cy="66" r="17" fill="#eff4f8" stroke="#93a8ba" stroke-dasharray="3 3"/><circle cx="155.45" cy="58.86" r="17" fill="#eff4f8" stroke="#93a8ba" stroke-dasharray="3 3"/><circle cx="186.9" cy="66" r="17" fill="#eff4f8" stroke="#93a8ba" stroke-dasharray="3 3"/>
+<path d="M111 96h24m7 0h24m7 0h24" stroke="#a9b9c8" stroke-width="4" stroke-linecap="round"/></g>
+<g fill="#fff" stroke="#859eb2" stroke-width="1.4"><path d="M53 81H68M53 54v54M37 54h16m-16 54h16M37 81h16" fill="none"/><rect x="16" y="47" width="21" height="14" rx="3"/><rect x="16" y="74" width="21" height="14" rx="3"/><rect x="16" y="101" width="21" height="14" rx="3"/><circle cx="69" cy="81" r="3" fill="#967742"/></g>
+</svg><h3>規劃與原型</h3><div class="build-step"><h4><span aria-hidden="true">01</span>選擇呈現媒介</h4><p>跨職能經歷很難在一頁履歷裡說清楚。我選擇互動網頁，讓讀者依興趣逐層探索，再和 AI 比較實作方案，決定用 GitHub Pages 發布。</p></div><div class="build-step"><h4><span aria-hidden="true">02</span>先驗證閱讀路徑</h4><p>我以解決問題的能力為主軸，串起工作案例與職涯經歷。範圍確定後，我請 AI 用暫代內容建出原型，先走一遍讀者會怎麼找資料。</p></div></article>
+<article><svg class="build-diagram" viewBox="0 0 340 164" aria-hidden="true" focusable="false">
+<defs><linearGradient id="journey1" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4edf5"/></linearGradient></defs>
+<g transform="translate(36 22)">
+<rect x="0" y="3" width="218" height="119" rx="8" fill="#a2b1c0" opacity=".45"/>
+<rect width="218" height="119" rx="8" fill="url(#journey1)" stroke="#b4c3ce"/>
+<path d="M1 19H217" stroke="#ced9e2"/><path d="M12 10h22m95 0h13m7 0h13m7 0h13m7 0h15" stroke="#91a1b1" stroke-width="3" stroke-linecap="round"/>
+<path d="M16 48h43m-43 11h52" stroke="#3d4e61" stroke-width="6"/><path d="M61 48h21M70 59h21" stroke="#98733f" stroke-width="6"/>
+<path d="M16 72h72m-72 6h53" stroke="#a9b9c8" stroke-width="2"/>
+<rect x="16" y="89" width="36" height="10" rx="5" fill="#205bc0"/><path d="M60 94h22" stroke="#3d4e61" stroke-width="2"/>
+<clipPath id="journey1clip124_0"><circle cx="124" cy="66" r="17"/></clipPath><image x="107" y="49" width="34" height="34" href="../../assets/gallery/understand.jpg" clip-path="url(#journey1clip124_0)" /><clipPath id="journey1clip124_1"><circle cx="155.45" cy="58.86" r="17"/></clipPath><image x="138.45" y="41.86" width="34" height="34" href="../../assets/gallery/decide.jpg" clip-path="url(#journey1clip124_1)" /><clipPath id="journey1clip124_2"><circle cx="186.9" cy="66" r="17"/></clipPath><image x="169.9" y="49" width="34" height="34" href="../../assets/gallery/deliver.jpg" clip-path="url(#journey1clip124_2)" />
+<path d="M111 96h24m7 0h24m7 0h24" stroke="#a9b9c8" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(232 42)"><rect width="84" height="84" rx="8" fill="white" stroke="#bdcbd6"/><circle cx="17" cy="17" r="7" fill="#3d4e61"/><circle cx="41" cy="17" r="7" fill="#205bc0"/><circle cx="65" cy="17" r="7" fill="#98733f"/><rect x="11" y="34" width="61" height="17" rx="9" fill="#205bc0"/><path d="M26 42h31" stroke="#fff" stroke-width="3"/><path d="M13 65h40" stroke="#205bc0" stroke-width="3"/><path d="M13 71h40" stroke="#b7c4d1"/></g>
+</svg><h3>設計與迭代</h3><div class="build-step"><h4><span aria-hidden="true">03</span>用同一份內容比較設計</h4><p>我保留暫代文字，請 AI 做出不同版本，逐一比較主視覺、版面和閱讀順序。先定下全站風格，再逐頁調整圖文與動態。</p></div><div class="build-step"><h4><span aria-hidden="true">04</span>從細節建立共用規則</h4><p>首頁的藍字容易讓人以為可以點擊。我把藍色留給操作，深金色用來強調主張，再請 AI 把按鈕、連結與用色規則套到各頁。</p></div></article>
+<article><svg class="build-diagram" viewBox="0 0 340 164" aria-hidden="true" focusable="false">
+<defs><linearGradient id="journey2" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4edf5"/></linearGradient></defs>
+<g transform="translate(22 22)">
+<rect x="0" y="3" width="218" height="119" rx="8" fill="#a2b1c0" opacity=".45"/>
+<rect width="218" height="119" rx="8" fill="url(#journey2)" stroke="#b4c3ce"/>
+<path d="M1 19H217" stroke="#ced9e2"/><path d="M12 10h22m95 0h13m7 0h13m7 0h13m7 0h15" stroke="#91a1b1" stroke-width="3" stroke-linecap="round"/>
+<path d="M16 48h43m-43 11h52" stroke="#3d4e61" stroke-width="6"/><path d="M61 48h21M70 59h21" stroke="#98733f" stroke-width="6"/>
+<path d="M16 72h72m-72 6h53" stroke="#a9b9c8" stroke-width="2"/>
+<rect x="16" y="89" width="36" height="10" rx="5" fill="#205bc0"/><path d="M60 94h22" stroke="#3d4e61" stroke-width="2"/>
+<clipPath id="journey2clip124_0"><circle cx="124" cy="66" r="17"/></clipPath><image x="107" y="49" width="34" height="34" href="../../assets/gallery/understand.jpg" clip-path="url(#journey2clip124_0)" /><clipPath id="journey2clip124_1"><circle cx="155.45" cy="58.86" r="17"/></clipPath><image x="138.45" y="41.86" width="34" height="34" href="../../assets/gallery/decide.jpg" clip-path="url(#journey2clip124_1)" /><clipPath id="journey2clip124_2"><circle cx="186.9" cy="66" r="17"/></clipPath><image x="169.9" y="49" width="34" height="34" href="../../assets/gallery/deliver.jpg" clip-path="url(#journey2clip124_2)" />
+<path d="M111 96h24m7 0h24m7 0h24" stroke="#a9b9c8" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(229 31)"><rect width="65" height="121" rx="10" stroke="#627485" stroke-width="3" fill="url(#journey2)"/><path d="M25 6h15" stroke="#627485" stroke-width="3" stroke-linecap="round"/><path d="M9 23h40M9 31h46" stroke="#435567" stroke-width="4"/><path d="M9 42h44M9 47h33" stroke="#a9b9c8" stroke-width="2"/><rect x="9" y="54" width="27" height="8" rx="4" fill="#205bc0"/><clipPath id="journey2clip16_0"><circle cx="16" cy="87" r="9"/></clipPath><image x="7" y="78" width="18" height="18" href="../../assets/gallery/understand.jpg" clip-path="url(#journey2clip16_0)" /><clipPath id="journey2clip16_1"><circle cx="32.650000000000006" cy="83.22" r="9"/></clipPath><image x="23.650000000000006" y="74.22" width="18" height="18" href="../../assets/gallery/decide.jpg" clip-path="url(#journey2clip16_1)" /><clipPath id="journey2clip16_2"><circle cx="49.300000000000004" cy="87" r="9"/></clipPath><image x="40.300000000000004" y="78" width="18" height="18" href="../../assets/gallery/deliver.jpg" clip-path="url(#journey2clip16_2)" /><path d="M10 106h45" stroke="#a9b9c8" stroke-width="4"/></g>
+</svg><h3>完稿與驗收</h3><div class="build-step"><h4><span aria-hidden="true">05</span>分區核對正式內容</h4><p>每完成一區，我就把暫代內容換成實際經歷。AI 協助整理文字，我逐項核對事實，尤其區分我提出的建議、主管的決策和團隊成果。</p></div><div class="build-step"><h4><span aria-hidden="true">06</span>回到讀者的使用情境</h4><p>最後，我會請 AI 協助檢查手機與桌機版面，再從頭讀一次。只看標題能找到重點嗎？哪些地方讀起來費力，或多花了一次點擊？</p></div></article></div>
+</section><section class="about-section about-documents"><h2>產品開發實錄</h2><p class="intro" style="margin-top:10px">依網站實際製作歷程整理，從選擇產品形式、定義功能，到檢查設計調整。展開摘要，或前往 Google 文件閱讀完整內容。</p><div class="doc-list"><details><summary><span class="doc-title">產品決策提案</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">方案比較、投入順序、成效驗證</p><p>為什麼保留履歷，另外投入時間製作互動網站？</p><div class="doc-excerpt" aria-label="產品決策提案摘要"><div><strong>閱讀需求</strong><p>招募者需要核對經歷，主管則需要知道我如何做出建議、誰負責最後決策。</p></div><div><strong>方案取捨</strong><p>比較 PDF、Notion 與互動網站的閱讀路徑、維護成本和介面控制。</p></div><div><strong>決策</strong><p>優先完成簡歷和案例的直接入口，再加入能力探索。以查找時間和判斷正確性檢驗成效。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/10owRgmKcoheNeTcH_U15rh7W_2y9Bew3eCA8d0hfuJE/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟產品決策提案">開啟完整 Google 文件 ↗</a></div></div></div></details><details><summary><span class="doc-title">功能需求規格</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">狀態切換、操作規則、驗收條件</p><p>以首頁為例，說明讀者如何從三項能力進入對應案例與工作方法。</p><div class="doc-excerpt" aria-label="功能需求規格摘要"><div><strong>狀態</strong><p>全景和三種特寫共用操作列。重按選取項目回到全景，選取其他能力則直接切換。</p></div><div><strong>互動</strong><p>定義滑動方向、手勢門檻、鍵盤與焦點回復，處理滑動後誤觸。</p></div><div><strong>驗收</strong><p>核對六個目的地，檢查不同裝置的換行、垂直捲動與主次按鈕位置。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/13CaLw9DFypRucEinF05QnSw2d7kiDIwoYbEFVJEpU0o/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟功能需求規格">開啟完整 Google 文件 ↗</a></div></div></div></details><details><summary><span class="doc-title">設計迭代與驗收紀錄</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">介面前後對照、視覺層級、驗收證據</p><p>追溯首頁從資訊重複、切換位移到固定操作位置的過程。</p><div class="doc-excerpt" aria-label="設計迭代與驗收紀錄摘要"><div><strong>發現問題</strong><p>重複的藍色名稱容易被誤認為連結，段落長度也會影響操作位置。</p></div><div><strong>調整</strong><p>移除重複名稱，將案例連結固定在說明區末行，保留選單的選取狀態。</p></div><div><strong>驗證範圍</strong><p>列出對齊版本的桌面量測值，並將後續改動、手機與初次讀者測試分開記錄。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/1N_H8JxO1DZWJKJlCQZWflnMzGA-occ7qt6-KFheU070/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟設計迭代與驗收紀錄">開啟完整 Google 文件 ↗</a></div></div></div></details></div></section></section></main><footer class="footer" hidden><button class="footer-top" type="button">回到頂部 <span aria-hidden="true">↑</span></button></footer></div><dialog id="contact-dialog" aria-labelledby="contact-title"><form method="dialog"><button class="dialog-close" aria-label="關閉">×</button></form><h2 id="contact-title">聯絡與履歷</h2><div class="contact-options"><div><span>LinkedIn</span><button type="button" disabled>個人頁面（待補）</button></div><div><span>正式履歷</span><button type="button" disabled>下載履歷（待補）</button></div></div></dialog><script>
 
 (()=>{const q=(s,p=document)=>p.querySelector(s),qa=(s,p=document)=>[...p.querySelectorAll(s)],stage=q('#stage'),nodes=qa('.sculpture-node',stage),tabs=qa('.dock-tab'),names=['logic','decision','execution'],caps=['understand','decide','deliver'],reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let active=0,focused=false,current='home',goHomeTop=false;const positions=new Map();
