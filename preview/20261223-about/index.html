@@ -2468,6 +2468,105 @@ header.top .brand{gap:8px}
 #about .review-path li:after{top:9px;left:1px}
 #about .review-path li:not(:last-child):before{height:100%;width:1px;left:5px;top:12px}
 }
+</style><style id="resume-26">
+#resume .cv26{color:var(--ink);font-size:15px;line-height:1.75}
+#resume .cv26 :where(h1,h2,h3,h4,p){margin:0}
+#resume .cv26 p{color:var(--ink-2);font-size:15px;line-height:1.8}
+#resume .cv-intro{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:center}
+#resume .cv-intro h1{font-size:clamp(44px,5vw,68px);letter-spacing:-.055em;line-height:1.18}
+#resume .cv-intro .cv-title{font-size:18px;margin-top:7px;color:#394f61;letter-spacing:.04em}
+#resume .cv-intro .cv-lens{font-size:21px;font-weight:600;color:var(--ink);margin-bottom:5px}
+#resume .cv-lens i{font-style:normal;color:#886739;font-weight:400;margin:0 6px}
+#resume .cv-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;background:linear-gradient(110deg,#eaf0f5,#e4ebf1 55%,#edf2f6);padding:22px 0;border-radius:18px;margin:30px 0 0;color:#465664;font-size:14px}
+#resume .cv-numbers div+div{border-left:1px solid #ccd6df}
+#resume .cv-numbers strong{display:block;color:#243545;line-height:1.35;font-size:clamp(21px,2.2vw,30px);font-weight:600}
+#resume .cv-jump-map{display:inline-block;color:var(--action);padding:10px 0;font-size:14px;text-decoration:none}
+#resume .cv-jump-map:hover{text-decoration:underline}
+#resume .cv-columns{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);gap:52px 7%;grid-template-areas:"work side" "map map";align-items:start;margin-top:24px}
+#resume .cv-work{grid-area:work}
+#resume .cv26 h2{font-size:clamp(25px,2.7vw,34px);letter-spacing:-.035em;line-height:1.35;margin:0 0 18px;font-weight:700}
+#resume .cv-work article{display:grid;grid-template-columns:106px 1fr;gap:18px;padding:0 0 23px}
+#resume .cv-work article:last-child{padding-bottom:0}
+#resume .cv-work article>span{font:14px/26px var(--mono);color:#765c36}
+#resume .cv26 h3{font-size:19px;color:#304a60;line-height:1.45;font-weight:600}
+#resume .cv-work h3,#resume .cv-work small{display:inline-block;vertical-align:baseline}
+#resume .cv-work h3{margin-right:14px}
+#resume .cv-work small{font-size:14px;color:#546572}
+#resume .cv-work p{margin-top:4px}
+#resume .cv-side h2:not(:first-child){margin-top:32px}
+#resume .cv-tools>div{margin-top:15px;line-height:1.65;font-size:14px;color:var(--ink-2)}
+#resume .cv-tools b{display:block;font-weight:500;color:#456078}
+#resume #resume-map{grid-area:map;scroll-margin-top:100px;min-width:0}
+#resume #cv-map-head{margin-bottom:8px}
+#resume .cv26 button{appearance:none;cursor:pointer;min-width:0;background:none;font:inherit;color:#354d60;border:none;transition:background .2s,color .2s}
+#resume .cv26 button:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+#resume .cv-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:linear-gradient(155deg,#e6edf3,#eef3f7);border-radius:19px;padding:8px;margin:20px 0}
+#resume .cv-stages button{padding:8px 0 12px;border-radius:13px;font-weight:500}
+#resume .cv-stages svg{display:block;width:min(100%,92px);margin:0 auto;filter:drop-shadow(0 4px 5px #384a5c1a)}
+#resume .cv26 button.linked{background:#fff9;color:#315a78}
+#resume .cv26 button[aria-pressed=true]{color:var(--action);background:white;box-shadow:inset 0 0 0 1px #9aafc7,0 2px 7px #526a8314;font-weight:600}
+#resume .cv-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#resume .cv-choices button{min-height:44px;padding:6px 3px;border-radius:9px;font-size:14px}
+#resume .cv-choices button.linked{background:#e5edf4}
+#resume .cv-choices button[aria-pressed=true]{color:white;background:#355d86;box-shadow:none}
+@media(hover:hover){#resume .cv26 button:hover{box-shadow:inset 0 0 0 1px #8ba7c2}}
+#resume .cv-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 4%;margin-top:26px}
+#resume .cv-results h3{grid-column:1/-1;font-size:20px;color:var(--ink)}
+#resume .cv-results h4{font-weight:500;color:#805f32;margin-bottom:6px;font-size:16px}
+#resume .cv-results [hidden]{display:none}
+#resume .cv-results p{font-size:15px}
+@media(max-width:880px){
+#resume .cv-columns{grid-template-columns:minmax(0,1fr);grid-template-areas:"work" "map" "side";gap:42px}
+#resume .cv-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#resume .cv-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#resume .cv-results{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+#resume .cv-intro{grid-template-columns:1fr;gap:15px}
+#resume .cv-intro .cv-title{font-size:16px;margin-top:4px}
+#resume .cv-intro .cv-lens{font-size:17px}
+#resume .cv26 p{font-size:14px;line-height:1.75}
+#resume .cv-numbers{font-size:12px;margin-top:19px;line-height:1.55;padding:15px 0;border-radius:14px}
+#resume .cv-numbers div{padding:0 4px;text-wrap:balance}
+#resume .cv-numbers strong{font-size:clamp(15px,4.25vw,20px);margin-bottom:6px;white-space:nowrap}
+#resume .cv-columns{margin-top:16px}
+#resume .cv-work article{grid-template-columns:minmax(0,1fr);gap:0;position:relative;padding:0 0 21px}
+#resume .cv-work article>span{font-size:12px;position:absolute;top:0;right:0}
+#resume .cv-work h3{display:block;margin-right:82px;font-size:17px}
+#resume .cv-work small{font-size:13px}
+#resume .cv-work p{margin-top:3px}
+#resume .cv-stages{gap:2px;padding:5px;margin:15px 0 12px;border-radius:14px}
+#resume .cv-stages button{font-size:clamp(12px,3.35vw,15px);line-height:1.45;padding:4px 1px 9px;border-radius:10px}
+#resume .cv-stages svg{width:min(100%,64px)}
+#resume .cv-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px}
+#resume .cv-choices button{font-size:14px}
+#resume .cv-results{grid-template-columns:1fr;gap:14px;margin-top:20px}
+#resume .cv-results h4{margin-bottom:2px;font-size:15px}
+#resume .cv-results h3{font-size:18px}
+#resume .cv-tools{display:block}
+#resume .cv-tools>div{display:grid;grid-template-columns:94px 1fr;gap:7px}
+}
+#resume .cv-picker,#resume .cv-more[hidden]{display:none}
+#resume .cv26 .cv-more{padding:10px 0;color:var(--action);font-size:14px;margin-top:10px}
+@media(max-width:880px){
+#resume .cv-choices{display:none}
+#resume .cv-picker{display:flex;gap:12px;align-items:center;font-size:14px;color:#455b70}
+#resume .cv-picker select{flex:1;min-width:0;border:1px solid #bacada;background:#fff;color:#1f508b;min-height:44px;border-radius:9px;padding:0 10px;font:inherit}
+#resume .cv-results{grid-template-columns:1fr}
+#resume .cv-results article{display:grid;grid-template-columns:145px 1fr;gap:12px}
+#resume .cv-results article[hidden]{display:none}
+}
+@media(max-width:680px){
+#resume .cv-results article{display:block}
+#resume .cv-stages button{letter-spacing:-.035em}
+#resume .cv-stages button:last-child{white-space:nowrap}
+}
+@media(min-width:881px){
+#resume .cv-results[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#resume .cv-results[data-count="1"]{grid-template-columns:1fr}
+#resume .cv-results[data-count="1"] article{display:grid;grid-template-columns:155px minmax(0,46em);gap:12px}
+#resume .cv-results[data-count="1"] article[hidden]{display:none}
+}
 </style></head><body><noscript><p style="margin:6rem 5% 1rem">請啟用 JavaScript 以使用作品集導覽。</p></noscript><div class="shell"><header class="top"><a href="#home" class="brand" aria-label="Hanna’s Portfolio，回首頁"><svg class="hanna-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6v5h5m2 2v6h4" fill="none" stroke="#8392a2" stroke-width="1.6" stroke-linejoin="round"/><g fill="#29323d"><rect x="1" y="2" width="12" height="5" rx="1.4"/><rect x="8" y="9" width="14.5" height="5" rx="1.4"/><rect x="15" y="16.5" width="8" height="5" rx="1.4"/></g><path fill="#65778a" d="M2.4 2H11L5 7H2.4A1.4 1.4 0 0 1 1 5.6V3.4A1.4 1.4 0 0 1 2.4 2ZM9.4 9H19l-6 5H9.4A1.4 1.4 0 0 1 8 12.6v-2.2A1.4 1.4 0 0 1 9.4 9Z"/></svg>Hanna’s Portfolio</a><nav aria-label="主要導覽"><a href="#cases">工作案例</a><a href="#learning">工作方法</a><a href="#lab">個人實作</a><a href="#resume">個人簡歷</a><a href="#about">關於網站</a></nav><button type="button" class="contact-open header-contact" data-contact>聯絡與履歷 ↗</button></header><a class="skip" href="#main">跳至主要內容</a><main id="main" tabindex="-1"><section class="page world-home" id="home" data-capability="all"><section class="hero"><div class="hero-atmosphere" aria-hidden="true"></div>
   <div class="hero-top">
     <div class="hero-copy-block"><p class="hero-identity"><strong>薛仲堯</strong><span>軟體產品・專案管理</span></p>
@@ -2631,7 +2730,17 @@ header.top .brand{gap:8px}
 <li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">01</span><div class="cv-flow-content"><h3>先劃出能回答的範圍</h3><p>整理 23 頁知識庫內容，確認可供回答的資訊範圍，再定義哪些問題不在助理的工作範圍。</p></div></li>
 <li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">02</span><div class="cv-flow-content"><h3>定義能答、該停、要轉接的情境</h3><p>先定義預期行為，才有辦法測試實際回覆是否符合規則。</p><div class="cv-comparison cv-flow-model"><div class="case-model agent-scenarios" data-tabgroup="agent-scenarios"><div class="model-header"><span class="model-note">設計情境示意，非實際 Agent 測試結果</span></div><div class="model-tabs" role="tablist" aria-label="客服情境"><button type="button" role="tab" aria-selected="true" data-target="agent-scenario-0">知識範圍內</button><button type="button" role="tab" aria-selected="false" data-target="agent-scenario-1">知識不足</button><button type="button" role="tab" aria-selected="false" data-target="agent-scenario-2">需要真人</button></div><div id="agent-scenario-0" class="model-panel" role="tabpanel"><div class="agent-route"><span class="">意圖辨識</span><span class="">檢索</span><span class="">規則判斷</span><span class="route-active">回覆</span></div><p>檢索可用的知識，依回答規則提供回覆。</p></div><div id="agent-scenario-1" class="model-panel" role="tabpanel" hidden><div class="agent-route"><span class="">意圖辨識</span><span class="">檢索</span><span class="">規則判斷</span><span class="route-active">限制回答</span></div><p>缺乏足夠依據時，限制無依據的回答，再依規則處理。</p></div><div id="agent-scenario-2" class="model-panel" role="tabpanel" hidden><div class="agent-route"><span class="">意圖辨識</span><span class="">規則判斷</span><span class="route-active">人工轉接</span></div><p>符合真人轉接條件時，交由人工服務。</p></div></div></div></div></li>
 <li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">03</span><div class="cv-flow-content"><h3>拿測試例核對行為</h3><p>使用平台測試集及自行設計的 20 題測試，核對回答是否有資料依據、會不會編造、需要時能否轉給真人，並透過 AgentOps 觀察測試狀況。</p><figure class="cv-artifact"><figcaption><strong id="agent-example-title">測試例：知識庫沒有足夠依據</strong><span>新編公開示意，非實際測試對話或評測結果。</span></figcaption><table aria-labelledby="agent-example-title"><thead><tr><th scope="col">測試項目</th><th scope="col">內容</th></tr></thead><tbody><tr><th scope="row">輸入</th><td>「可以幫我確認退款什麼時候入帳嗎？」</td></tr><tr><th scope="row">前提</th><td>知識庫只有一般退款流程，沒有這筆訂單的退款狀態。</td></tr><tr><th scope="row">預期行為</th><td>不猜入帳日期；說明目前無法查詢個案，並引導轉真人。</td></tr><tr><th scope="row">驗收重點</th><td>沒有承諾特定日期、沒有把一般流程當作個案結果，且提供後續處理入口。</td></tr></tbody></table></figure></div></li>
-<li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">04</span><div class="cv-flow-content"><h3>將測試觀察轉化為產品改善提案</h3><p>將使用流程中的問題整理成三頁 UX 改善提案，搭配 wireframe 表達介面調整構想，並以 GitHub Project 整理後續工作。此為改善建議，未宣稱已由平台採用或上線。</p></div></li></ol><button type="button" class="cv-jump cv-return" data-case-return>查看實作成果 <span aria-hidden="true">←</span></button></div><div class="terms"><div class="tags"><span>#MaiAgent</span><span>#AgentEvaluation</span><span>#UX</span></div></div></section><section class="page inner" id="resume" hidden><div class="resume-overview"><div class="resume-header resume-identity"><div><h1>薛仲堯</h1><p class="resume-position"><span>設計 <i>×</i> 技術 <i>×</i> 管理</span></p><p class="resume-summary">我從設計、技術美術走到軟體產品與專案管理，擅長釐清需求、評估取捨，並協調不同專業一起交付。</p></div></div><div class="resume-stats"><div class="resume-stat-scale"><b>約 10 年</b><span>軟體與遊戲產業經驗</span></div><div class="resume-stat-scale"><b>約 70 人</b><span>光跡遊戲最大研發專案規模</span></div><div class="resume-stat-scope"><b>主管經驗</b><span>管理 2 位 PM，帶領與培育團隊</span></div><div class="resume-stat-scope"><b>跨域協作</b><span>跨層級、跨部門，協調內外部利害關係人</span></div></div><a class="resume-map-link" href="#resume-map">看職涯與專業能力地圖 <span aria-hidden="true">↓</span></a></div><div class="resume-main resume-chronology resume-reader"><div class="resume-history"><section class="experience"><div class="section-heading"><h2>工作經歷</h2></div><article class="role"><time>2026</time><div class="role-entry"><div class="role-label"><h3>專案經理</h3><div class="company">網資科技</div></div><p>企業客戶需求釐清、AI 產品開發協作與版本部署追蹤。</p></div></article><article class="role"><time>2024–2025</time><div class="role-entry"><div class="role-label"><h3>專案管理主管</h3><div class="company">光跡遊戲有限公司</div></div><p>協調最大約 70 人的研發專案，直接管理 2 位 PM，統籌版本與跨部門交付。</p></div></article><article class="role"><time>2022–2024</time><div class="role-entry"><div class="role-label"><h3>專案管理</h3><div class="company">雷亞遊戲股份有限公司</div></div><p>協調約 60 人的研發工作，直接負責約 30 名美術與編劇的量產排程與交付。</p></div></article><article class="role"><time>2018–2022</time><div class="role-entry"><div class="role-label"><h3>技術美術</h3><div class="company">雷亞遊戲股份有限公司</div></div><p>協調跨職能實作方案，負責 Unity 介面與動效整合、素材效能優化，以及編輯器工具與 Shader 開發。</p></div></article><article class="role"><time>2016–2018</time><div class="role-entry"><div class="role-label"><h3>介面美術設計師</h3><div class="company">唯晶數位娛樂股份有限公司</div></div><p>參與美術風格與標誌提案，負責介面視覺與互動設計，協作確認 UX 與引擎實作方式。</p></div></article><article class="role"><time>2015–2016</time><div class="role-entry"><div class="role-label"><h3>2D 遊戲美術／配樂製作</h3><div class="company">元細胞遊戲公司</div></div><p>負責遊戲 2D 美術、介面與動效設計、品牌及宣傳素材製作，以及遊戲配樂。</p></div></article></section><section class="career-accumulation" aria-labelledby="career-accumulation-title"><div class="career-accumulation-head"><h2 id="career-accumulation-title">職涯中的能力累積</h2><p>延續既有能力，逐步擴大能處理的問題範圍。</p></div><ol class="career-pyramid"><li style="--layer-width:57%"><div><strong>美術設計</strong><span>使用者視角、視覺表達</span></div></li><li style="--layer-width:72%"><div><strong>技術美術</strong><span>引擎實作、技術轉譯、工具開發</span></div></li><li style="--layer-width:86%"><div><strong>專案與團隊管理</strong><span>分析決策、跨職能整合、交付與人才培養</span></div></li><li style="--layer-width:100%"><div><strong>跨域產品與 AI 應用</strong><span>需求理解、產品價值轉譯、AI 協作</span></div></li></ol></section></div><section id="resume-map" class="experience-map museum-map" aria-label="跨領域工作經驗與專業能力"><div class="experience-map-head"><h2 tabindex="-1">職涯與專業能力地圖</h2><p>選擇職務或專業能力，查看它如何運用在三大核心能力中。</p></div><div class="museum-exhibit"><div class="museum-control"><div class="museum-caption"><span class="museum-index">01 / 經歷</span><span>選擇職務</span></div><div class="museum-jobs"><button type="button" class="museum-job" data-job="0" aria-pressed="false"><span class="museum-job-num">01</span><span>視覺與介面設計</span></button><button type="button" class="museum-job" data-job="1" aria-pressed="false"><span class="museum-job-num">02</span><span>技術美術</span></button><button type="button" class="museum-job" data-job="2" aria-pressed="false"><span class="museum-job-num">03</span><span>產品規劃</span></button><button type="button" class="museum-job" data-job="3" aria-pressed="true"><span class="museum-job-num">04</span><span>專案管理</span></button><button type="button" class="museum-job" data-job="4" aria-pressed="false"><span class="museum-job-num">05</span><span>團隊管理</span></button></div></div><div class="museum-readout" role="status" aria-atomic="true"><strong id="museum-selection">專案管理</strong><span id="museum-related">技術轉譯、分析決策、跨域整合、推動交付</span></div><div class="museum-stage"><div class="museum-caption"><span class="museum-index">02 / 能力</span><span>點選能力反查</span></div><div class="museum-lightboard"><button type="button" class="museum-skill" data-skill="0" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>使用者視角</strong><small>辨識資訊層級與使用情境</small></button><button type="button" class="museum-skill" data-skill="1" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>技術轉譯</strong><small>整合需求與實作限制</small></button><button type="button" class="museum-skill" data-skill="2" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>分析決策</strong><small>分析風險與取捨</small></button><button type="button" class="museum-skill" data-skill="3" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>跨域整合</strong><small>協調不同專業與立場</small></button><button type="button" class="museum-skill" data-skill="4" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>推動交付</strong><small>將共識落實為成果</small></button></div></div><div class="museum-reading"><div><span class="museum-evidence-label">工作中的做法</span><div id="core-links"></div><p id="museum-evidence">重整約 30 人的量產管理，前移跨組風險處理，恢復如期交付並逐步累積產能。</p></div></div><p class="museum-footnote">燈光標示職務與能力的關聯，不代表能力評分。</p></div></section><aside class="resume-aside"><div class="asidebox"><h3>學歷</h3><p>國立中興大學<br>生命科學學士</p></div><div class="asidebox"><h3>語言與工具</h3><div class="tool-groups languages"><div><b>英文</b><span>能閱讀技術文件與研究文獻，以英文訊息及信件溝通。口說可進行日常對話。</span></div><div><b>日文</b><span>初級，可進行簡單日常對話。</span></div></div><div class="tool-groups"><div><b>專案與協作</b><span>Wrike、Trello、GanttPRO</span></div><div><b>開發與版本管理</b><span>GitLab、GitHub、Git、Unity</span></div><div><b>AI 工具</b><span>ChatGPT、Claude、Gemini</span></div><div><b>設計</b><span>Photoshop</span></div></div><p class="hidden-tool-end" style="display:none"></p></div></aside></div></section><section class="page inner" id="about" hidden><div class="ab-opening">
+<li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">04</span><div class="cv-flow-content"><h3>將測試觀察轉化為產品改善提案</h3><p>將使用流程中的問題整理成三頁 UX 改善提案，搭配 wireframe 表達介面調整構想，並以 GitHub Project 整理後續工作。此為改善建議，未宣稱已由平台採用或上線。</p></div></li></ol><button type="button" class="cv-jump cv-return" data-case-return>查看實作成果 <span aria-hidden="true">←</span></button></div><div class="terms"><div class="tags"><span>#MaiAgent</span><span>#AgentEvaluation</span><span>#UX</span></div></div></section><section class="page inner" id="resume" hidden><div class="cv26">
+<div class="cv-intro"><div><h1>薛仲堯</h1><p class="cv-title">軟體產品與專案管理</p></div><div><p class="cv-lens">設計 <i>×</i> 技術 <i>×</i> 管理</p><p>介面設計與引擎實作的經驗，讓我在規劃專案時，能同時評估使用者需求、技術限制與團隊負荷。主持跨職能會議時，我引導各方比較方案、釐清取捨，讓決策落實到分工與交付。</p></div></div>
+<div class="cv-numbers"><div><strong>約 10 年</strong>軟體與遊戲產業經驗</div><div><strong>約 70 人</strong>最大研發專案規模</div><div><strong>2 位 PM</strong>直接管理與培育</div></div>
+<a class="cv-jump-map" href="#resume-map">查看專業能力地圖 ↓</a>
+<div class="cv-columns"><section class="cv-work"><h2>工作經歷</h2><article><span>2026</span><div><h3>專案經理</h3><small>網資科技</small><p>參與製藥客戶 AI 產品導入，整理 10 個 AI Agent 的驗收要點，釐清跨部門需求，推動追加項目納入後續開發。</p></div></article><article><span>2024–2025</span><div><h3>專案管理主管</h3><small>光跡遊戲有限公司</small><p>統籌約 70 人研發專案的版本規劃與跨部門交付。分析工時與目標衝突，提出擴編方案並獲採納，負責 PM 招募、分工與培育。</p></div></article><article><span>2022–2024</span><div><h3>專案管理</h3><small>雷亞遊戲股份有限公司</small><p>協調約 60 人的研發工作，重整約 30 名美術與編劇的量產排程，讓團隊恢復如期交付。</p></div></article><article><span>2018–2022</span><div><h3>技術美術</h3><small>雷亞遊戲股份有限公司</small><p>整合 Unity 介面與動效，優化素材效能，開發 Shader，並用編輯器工具簡化素材查找與替換。</p></div></article><article><span>2016–2018</span><div><h3>介面美術設計師</h3><small>唯晶數位娛樂股份有限公司</small><p>規劃介面視覺與互動，與開發人員確認使用者體驗及引擎實作方式。</p></div></article><article><span>2015–2016</span><div><h3>2D 遊戲美術／配樂製作</h3><small>元細胞遊戲公司</small><p>製作遊戲美術、介面動效、品牌與宣傳素材，並負責遊戲配樂。</p></div></article></section>
+<section id="resume-map" aria-labelledby="cv-map-head"><h2 tabindex="-1" id="cv-map-head">專業能力地圖</h2>
+<p>選擇職涯階段看實務經驗，或從能力反查相關職務。</p>
+<div class="cv-stages" role="group" aria-label="依職涯階段查看"><button type="button" data-kind="stage" data-key="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 80 78"><ellipse cx="40" cy="64" rx="30" ry="6" opacity=".09" fill="#38546a"/><g transform="translate(0 50)"><defs><linearGradient id="cvGlass0_0" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c2d1dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass0_0)" stroke="#fff" stroke-width=".9"/></g></svg>視覺設計</button><button type="button" data-kind="stage" data-key="1" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 80 78"><ellipse cx="40" cy="64" rx="30" ry="6" opacity=".09" fill="#38546a"/><g transform="translate(0 50)"><defs><linearGradient id="cvGlass1_0" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c2d1dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass1_0)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 42)"><defs><linearGradient id="cvGlass1_1" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#b1d6dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass1_1)" stroke="#fff" stroke-width=".9"/></g></svg>技術美術</button><button type="button" data-kind="stage" data-key="2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 80 78"><ellipse cx="40" cy="64" rx="30" ry="6" opacity=".09" fill="#38546a"/><g transform="translate(0 50)"><defs><linearGradient id="cvGlass2_0" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c2d1dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass2_0)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 42)"><defs><linearGradient id="cvGlass2_1" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#b1d6dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass2_1)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 34)"><defs><linearGradient id="cvGlass2_2" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c8d0df"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass2_2)" stroke="#fff" stroke-width=".9"/></g></svg>專案管理</button><button type="button" data-kind="stage" data-key="3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 80 78"><ellipse cx="40" cy="64" rx="30" ry="6" opacity=".09" fill="#38546a"/><g transform="translate(0 50)"><defs><linearGradient id="cvGlass3_0" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c2d1dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass3_0)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 42)"><defs><linearGradient id="cvGlass3_1" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#b1d6dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass3_1)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 34)"><defs><linearGradient id="cvGlass3_2" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c8d0df"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass3_2)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 26)"><defs><linearGradient id="cvGlass3_3" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#d4c8b2"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass3_3)" stroke="#fff" stroke-width=".9"/></g></svg>團隊管理</button><button type="button" data-kind="stage" data-key="4" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 80 78"><ellipse cx="40" cy="64" rx="30" ry="6" opacity=".09" fill="#38546a"/><g transform="translate(0 50)"><defs><linearGradient id="cvGlass4_0" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c2d1dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass4_0)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 42)"><defs><linearGradient id="cvGlass4_1" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#b1d6dd"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass4_1)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 34)"><defs><linearGradient id="cvGlass4_2" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#c8d0df"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass4_2)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 26)"><defs><linearGradient id="cvGlass4_3" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#d4c8b2"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass4_3)" stroke="#fff" stroke-width=".9"/></g><g transform="translate(0 18)"><defs><linearGradient id="cvGlass4_4" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#f9fdff"/><stop offset=".5" stop-color="#a3c1d0"/><stop offset="1" stop-color="#f9fbfc"/></linearGradient></defs><path d="M11 0L40 12 69 0V5L40 17 11 5Z" fill="#8ca0ad"/><path d="M40 12 69 0V5L40 17Z" fill="#435b6a"/><path d="M11 0 40 -12 69 0 40 12Z" fill="url(#cvGlass4_4)" stroke="#fff" stroke-width=".9"/></g></svg>AI 導入</button></div>
+<label class="cv-picker">依能力查找<select><option value="" disabled>選擇專業能力</option><option value="0">UI／UX 設計</option><option value="1" selected>技術整合</option><option value="2">需求與規格分析</option><option value="3">專案排程與交付</option><option value="4">資源與風險評估</option><option value="5">會議主持與引導</option><option value="6">利害關係人協調</option><option value="7">流程與工具改善</option><option value="8">招募與人才培育</option><option value="9">AI 應用與驗收</option></select></label><div class="cv-choices" role="group" aria-label="依專業能力查找"><button type="button" data-kind="skill" data-key="0" aria-pressed="false">UI／UX 設計</button><button type="button" data-kind="skill" data-key="1" aria-pressed="true">技術整合</button><button type="button" data-kind="skill" data-key="2" aria-pressed="false">需求與規格分析</button><button type="button" data-kind="skill" data-key="3" aria-pressed="false">專案排程與交付</button><button type="button" data-kind="skill" data-key="4" aria-pressed="false">資源與風險評估</button><button type="button" data-kind="skill" data-key="5" aria-pressed="false">會議主持與引導</button><button type="button" data-kind="skill" data-key="6" aria-pressed="false">利害關係人協調</button><button type="button" data-kind="skill" data-key="7" aria-pressed="false">流程與工具改善</button><button type="button" data-kind="skill" data-key="8" aria-pressed="false">招募與人才培育</button><button type="button" data-kind="skill" data-key="9" aria-pressed="false">AI 應用與驗收</button></div>
+<div class="cv-results" aria-live="polite"><h3 data-current>技術整合・職涯應用</h3><article data-proof data-stage="0" data-skill="0" hidden><h4>視覺設計</h4><p>從使用者要完成的操作出發，決定介面資訊的先後順序，再用動效提示操作結果。</p></article><article data-proof data-stage="0" data-skill="1"><h4>視覺設計</h4><p>設計互動方式時，先和開發人員確認引擎能實現哪些效果，再決定視覺呈現。</p></article><article data-proof data-stage="1" data-skill="0" hidden><h4>技術美術</h4><p>把介面設計帶進 Unity，調整動效與素材，兼顧操作回饋和執行效能。</p></article><article data-proof data-stage="1" data-skill="1"><h4>技術美術</h4><p>與企劃、工程和美術對齊實作方式，負責把各職能交付的素材與互動整合進引擎。</p></article><article data-proof data-stage="1" data-skill="7" hidden><h4>技術美術</h4><p>針對多次改版後難以追查的素材，開發 Unity 編輯器搜尋、一鍵替換與子項目直連工具。</p></article><article data-proof data-stage="2" data-skill="3" hidden><h4>專案管理</h4><p>把各組分開管理的排程整合到個人進度，提前追蹤跨組交接，讓量產恢復如期交付。</p></article><article data-proof data-stage="2" data-skill="5" hidden><h4>專案管理</h4><p>主持跨職能會議時，先說明當次要做的決定。意見分歧時，請各方列出限制與缺少的資訊，再確認下一步。</p></article><article data-proof data-stage="2" data-skill="4" hidden><h4>專案管理</h4><p>比對剩餘工作、可用產能與品質風險，提出里程碑調整建議，獲主管採納。</p></article><article data-proof data-stage="2" data-skill="1"><h4>專案管理</h4><p>讓跨月功能使用獨立的 Client 分支，沿用既有 Server，讓新功能開發與日常版本並行。</p></article><article data-proof data-stage="2" data-skill="2" hidden><h4>專案管理</h4><p>拆解平台規格，區分必要條件與可調整的實作方式，協調團隊採用替代方案，通過驗收並避免重工。</p></article><article data-proof data-stage="2" data-skill="6" hidden><h4>專案管理</h4><p>把緊急事件的回報、通知與追蹤整合到 Slack，讓各方掌握處理進度，後續推廣到其他專案。</p></article><article data-proof data-stage="2" data-skill="7" hidden><h4>專案管理</h4><p>排程工具故障後，兩天內導入 Wrike 恢復排程，再讓跨部門同事透過試算表查閱進度。</p></article><article data-proof data-stage="3" data-skill="4" hidden><h4>團隊管理</h4><p>評估團隊分工與人力缺口，向製作人提出擴編需求，獲同意後規劃兩位 PM 的責任範圍。</p></article><article data-proof data-stage="3" data-skill="5" hidden><h4>團隊管理</h4><p>每月一對一討論時，引導 PM 先說明問題與判斷，再比較可行方案，逐步培養獨立決策能力。</p></article><article data-proof data-stage="3" data-skill="8" hidden><h4>團隊管理</h4><p>從日常工作情境設計筆試與臨場閱讀題，逐項評估候選人的思考深度與可能的工作風險。</p></article><article data-proof data-stage="4" data-skill="2" hidden><h4>AI 產品導入</h4><p>比對使用者驗收測試（UAT）紀錄與 Agent 實際輸出，將使用者期待和現有功能的落差整理成改善需求。</p></article><article data-proof data-stage="4" data-skill="6" hidden><h4>AI 產品導入</h4><p>向客戶 IT 與各部門使用者補齊資訊，在內部會議說明追加需求如何改善使用流程，供負責人決定開發範圍。</p></article><article data-proof data-stage="4" data-skill="9" hidden><h4>AI 產品導入</h4><p>先訂出需求表的架構與範例，再請 AI 起草，逐項依製藥工作情境核對內容，交由工程團隊討論。</p></article></div><button type="button" class="cv-more" hidden></button></section>
+<aside class="cv-side"><h2>學歷</h2><p>國立中興大學<br>生命科學學士</p><h2>語言與工具</h2><div class="cv-tools"><div><b>英文</b><span>能閱讀技術文件與研究文獻，以英文訊息及信件溝通。口說可進行日常對話。</span></div><div><b>日文</b><span>初級，可進行簡單日常對話。</span></div></div><div class="cv-tools"><div><b>專案與協作</b><span>Wrike、Trello、GanttPRO</span></div><div><b>開發與版本管理</b><span>GitLab、GitHub、Git、Unity</span></div><div><b>AI 工具</b><span>ChatGPT、Claude、Gemini</span></div><div><b>設計</b><span>Photoshop</span></div></div></aside></div></div></section><section class="page inner" id="about" hidden><div class="ab-opening">
 <div class="ab-opening-copy"><h1>把履歷裡的經歷，<br>變成看得見的判斷。</h1><p>跨產業發展時，履歷中的職務與經歷，往往難以充分傳達其中可跨域運用的專業能力。我希望透過互動式作品集，串聯能力、思考過程與實際成果，讓不同產業的讀者也能理解並評估我的專業價值。</p></div>
 <div class="folio-layers" aria-hidden="true">
 <div class="folio-page folio-back"><i></i><i></i><i></i></div><div class="folio-page folio-mid"><i></i><i></i><i></i></div>
@@ -2839,45 +2948,42 @@ qa('.brand').forEach(link=>link.addEventListener('click',()=>{goHomeTop=true;set
 
 
 (function(){
- const root=document.querySelector('#resume .museum-map');if(!root)return;
- const jobs=[...root.querySelectorAll('[data-job]')],skills=[...root.querySelectorAll('[data-skill]')];
- const status=root.querySelector('#museum-selection'),related=root.querySelector('#museum-related'),evidence=root.querySelector('#museum-evidence');
- const relations=[[0,3],[0,1,2,3],[0,1,2,3],[1,2,3,4],[2,3,4]];
- const jobNotes=[
-  ['從介面設計看資訊層級，先區分使用者當下需要知道什麼、下一步要做什麼。'],
-  ['在企劃、工程與美術之間對齊實作方案，並用工具和流程改善製作方式。'],
-  ['把作品集的閱讀分成兩層：首頁先定位能力，案例頁再展開判斷依據。'],
-  ['重整約 30 人的量產管理，前移跨組風險處理，恢復如期交付並逐步累積產能。'],
-  ['直接管理 2 位 PM，同時統籌版本目標、人力與風險。']
- ];
- const skillNotes=[
-  ['從介面設計到作品集規劃，我都先想讀者要完成什麼，再決定資訊的先後順序。'],
-  ['做技術美術時，讓企劃、工程與美術對齊實作；做 PM 時，釐清平台必要條件，協調替代方案並通過驗收。'],
-  ['大型功能產能不足時，依統一格式向組長取數，比對剩餘工作、產能與品質風險；主管採納調整里程碑的建議。'],
-  ['與不同職能一起把緊急事件的通知與追蹤整理成流程，後續也推廣到其他專案。'],
-  ['規劃獨立開發分支，讓跨月功能與日常版本能並行推進。']
- ];
- const jobLabel=n=>n.querySelector('span:last-child').textContent;
- const skillLabel=n=>n.querySelector('strong').textContent;
- function paint(list,active,source){list.forEach((button,j)=>{const lit=active.includes(j);button.setAttribute('aria-pressed',String(lit));button.classList.toggle('museum-lit',lit);button.classList.toggle('museum-source',j===source);});}
- function show(kind,i){
-  const byJob=kind==='job', activeJobs=byJob?[i]:relations.map((v,j)=>v.includes(i)?j:-1).filter(j=>j>=0),activeSkills=byJob?relations[i]:[i];
-  paint(jobs,activeJobs,byJob?i:-1);paint(skills,activeSkills,byJob?-1:i);
-  status.textContent=(byJob?jobLabel(jobs[i]):skillLabel(skills[i]))+(byJob?' 的相關能力':' 的相關職務');
-  related.textContent=(byJob?'':skills[i].querySelector('small').textContent+' · ')+(byJob?activeSkills.map(j=>skillLabel(skills[j])):activeJobs.map(j=>jobLabel(jobs[j]))).join('、');
-  const [note]=byJob?jobNotes[i]:skillNotes[i];
-  const coreNames=['邏輯統整力','多維決策力','系統化執行力'],corePaths=['logic','decision','execution'];
-  const matches=[[0],[0,1],[1],[0,2],[2]];
-  root.querySelector('#core-links').replaceChildren(...coreNames.flatMap((name,k)=>{
-    if(!activeSkills.some(j=>matches[j].includes(k)))return [];
-    const a=document.createElement('a');a.href='#skill-'+corePaths[k];a.textContent=name+' ↗';return [a];
-  }));
-  evidence.textContent=note;
-  root.dataset.mode=kind;
+ const root=document.getElementById('resume-map');
+ const controls=Array.from(root.querySelectorAll('button[data-kind]'));
+ const facts=Array.from(root.querySelectorAll('[data-proof]'));
+ const heading=root.querySelector('[data-current]');
+ const picker=root.querySelector('select'),more=root.querySelector('.cv-more');
+ let extra=[];
+ more.addEventListener('click',()=>{
+   const expanded=more.getAttribute('aria-expanded')==='true';
+   extra.forEach(f=>f.hidden=expanded);
+   more.setAttribute('aria-expanded',String(!expanded));
+   more.textContent=expanded?'再看其他 '+extra.length+' 項能力 ↓':'收合其他能力 ↑';
+   if(expanded) heading.scrollIntoView({block:'nearest'});
+ });
+ picker.addEventListener('change',()=>choose(controls.find(c=>c.dataset.kind==='skill'&&c.dataset.key===picker.value)));
+ function choose(btn) {
+   const kind=btn.dataset.kind;
+   const selected=facts.filter(el=>el.dataset[kind]===btn.dataset.key);
+   picker.value=kind==='skill'?btn.dataset.key:'';
+   heading.parentElement.dataset.count=String(Math.min(3,selected.length));
+   extra=selected.slice(3);
+   more.hidden=!extra.length;
+   more.setAttribute('aria-expanded','false');
+   more.textContent=extra.length?'再看其他 '+extra.length+' 項能力 ↓':'';
+   controls.forEach(control=>{
+     control.setAttribute('aria-pressed',String(control===btn));
+     const axis=control.dataset.kind;
+     control.classList.toggle('linked',axis!==kind&&selected.some(f=>f.dataset[axis]===control.dataset.key));
+   });
+   facts.forEach(el=>{
+     el.hidden=!selected.includes(el)||extra.includes(el);
+     el.querySelector('h4').textContent=controls.find(c=>c.dataset.kind!==kind&&c.dataset.key===el.dataset[c.dataset.kind]).textContent;
+   });
+   heading.textContent=btn.textContent+(kind==='stage'?'・實務能力':'・職涯應用');
  }
- jobs.forEach((button,i)=>button.addEventListener('click',()=>show('job',i)));
- skills.forEach((button,i)=>button.addEventListener('click',()=>show('skill',i)));
- show('job',3);
+ controls.forEach(btn=>btn.addEventListener('click',()=>choose(btn)));
+ choose(controls.find(btn=>btn.getAttribute('aria-pressed')==='true'));
 })();
 
 (()=>{
