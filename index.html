@@ -911,14 +911,14 @@ main p,.case-narrative .narrative-section p:not(.judgment),.bio p{max-width:58ch
 #about .doc-list{margin-top:24px}
 #about .doc-list details{padding:18px 8px;border-bottom:1px solid var(--hair);transition:background-color .18s}
 #about .doc-list details:hover,#about .doc-list details[open]{background:var(--surface)}
-#about .doc-list summary{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;gap:5px 12px;align-items:center;font-weight:600;cursor:pointer;line-height:1.5}
-#about .doc-list summary::before{font-family:var(--mono);font-size:12px;grid-row:1/3}
-#about .doc-list summary::after{content:"+";font-family:var(--mono);font-size:20px;line-height:1;justify-self:center;transition:transform .22s}
-#about .doc-list details[open] summary::after{content:"+";transform:rotate(45deg)}
-#about .doc-list summary span{grid-column:2;grid-row:2}
-#about .doc-list details>p{margin-top:12px;margin-left:42px}
+#about .doc-list summary{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;grid-template-rows:auto;gap:0 12px;align-items:center;font-weight:600;cursor:pointer;line-height:1.5}
+#about .doc-list summary::before{font-family:var(--mono);font-size:13px;grid-area:1/1;line-height:1;font-weight:400}
+#about .doc-list summary::after{grid-area:1/3;content:"";width:16px;height:16px;justify-self:center;background:linear-gradient(currentColor,currentColor) center/14px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 14px no-repeat;transform-origin:center;transform:rotate(0deg);transition:transform .36s cubic-bezier(.4,0,.2,1)}
+#about .doc-list details[open] summary::after{content:"";transform:rotate(45deg)}
+#about .doc-list summary .doc-title{grid-area:1/2;min-width:0;color:inherit;font:inherit}
+#about .doc-list .doc-copy>p{margin-top:12px;margin-left:42px}
 #about .doc-preview-pending{display:block;width:max-content;margin:15px 0 2px 42px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--hair)}
-@media(max-width:760px){#about .about-intro{padding-bottom:25px}#about .about-section{margin-top:28px;padding-top:28px}#about .about-context{margin-top:0}#about .thinking-path article{grid-template-columns:1fr;gap:10px;padding:18px 2px}#about .thinking-num{font-size:20px}#about .thinking-path h3{font-size:17px}#about .doc-list details>p,#about .doc-preview-pending{margin-left:0}}
+@media(max-width:760px){#about .about-intro{padding-bottom:25px}#about .about-section{margin-top:28px;padding-top:28px}#about .about-context{margin-top:0}#about .thinking-path article{grid-template-columns:1fr;gap:10px;padding:18px 2px}#about .thinking-num{font-size:20px}#about .thinking-path h3{font-size:17px}#about .doc-list .doc-copy>p,#about .doc-preview-pending{margin-left:0}}
 @media(max-width:640px){#about .about-intro h1{font-size:clamp(27px,7.7vw,38px)}}
 @media(prefers-reduced-motion:reduce){#about .doc-list details,#about .doc-list summary::after,#about .thinking-path article{transition:none}}
 
@@ -1234,7 +1234,7 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #about .thinking-path p{font-size:14px;line-height:1.85}
 #about .decision-node span{font-size:11px;font-weight:700;color:var(--ink)}
 #about .decision-node p{font-size:13px;line-height:1.75}
-#about .doc-list summary{font-size:16px;font-weight:700;line-height:1.5}
+#about .doc-list summary{font-size:16px;font-weight:500;line-height:1.5}
 #about .doc-list summary span{font-size:12px;font-weight:400}
 #about .doc-excerpt strong{font-size:13px;font-weight:700}
 @media(max-width:900px){#cases .index-trigger{grid-template-columns:66px minmax(0,1fr) 22px;gap:7px 12px}#cases .row-outcome{grid-column:2;grid-row:2}#cases .row-plus{grid-column:3;grid-row:1}#about .thinking-num{font-size:28px}.gallery-detail .case-layout>.case-copy h1{font-size:clamp(27px,5.5vw,38px)}}
@@ -1390,7 +1390,7 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 
 
 /* About: cohesive site palette and continuous product thinking */
-#about .about-intro{gap:clamp(24px,4vw,55px);padding:32px 0 38px}#about .about-intro h1{color:var(--ink)}#about .about-title-unit{color:var(--ink-2)}#about .translation-art{background:radial-gradient(ellipse at 50% 40%,#fff,#edf0f3 70%,#e5e8eb);border:1px solid var(--hair);box-shadow:0 18px 35px var(--shadow);border-radius:26px}#about .art-source span{background:#fff;border-color:var(--hair);box-shadow:0 5px 12px var(--shadow)}#about .art-screen{box-shadow:10px 16px 28px #30343a20}#about .about-context{border-top:0;padding-top:12px}#about .about-flow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,55px);align-items:start}#about .about-flow article{padding:0;border:0}#about .about-flow h2{font-size:clamp(20px,2.5vw,26px);margin:0 0 10px}#about .about-statement{font-size:clamp(19px,2.2vw,27px);line-height:1.45;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:0 0 12px}#about .about-statement em{font-style:normal;color:var(--ink-2)}#about .about-flow p{font-size:14px;line-height:1.75;color:var(--muted)}#about .about-response{border-left:1px solid var(--hair);padding-left:clamp(18px,3vw,40px)!important}#about .about-reader{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--hair)}#about .about-reader b{white-space:nowrap;font-size:13px;color:var(--ink)}#about .about-reader span{font-size:13px;color:var(--muted)}#about .about-process{margin-top:28px;padding-top:34px}#about .about-process>h2{font-size:clamp(25px,3vw,35px)}#about .process-lead{margin-top:7px}#about .decision-stream{display:block;position:relative;margin-top:18px;padding-left:0}#about .decision-stream:before{content:'';display:block;position:absolute;top:19px;bottom:25px;left:19px;width:1px;background:var(--hair-strong);z-index:0}#about .decision-stage,#about .decision-stage:nth-child(2),#about .decision-stage:nth-child(3),#about .decision-stage:nth-child(4){display:grid;grid-template-columns:40px minmax(0,1fr);gap:clamp(13px,2vw,25px);background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0}#about .stage-rail{display:flex;align-items:flex-start;justify-content:center;position:relative;z-index:1;padding-top:16px}#about .stage-rail span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--hair-strong);font-size:12px;color:var(--ink);font-weight:700}#about .stage-rail i{display:none}#about .stage-body{padding:17px 0 18px;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:transparent;box-shadow:none}#about .decision-stage:last-child .stage-body{border-bottom:0}#about .stage-body small{font-size:12px;color:var(--muted);margin:0 0 5px}#about .stage-body h3{font-size:clamp(18px,2vw,23px);line-height:1.4;margin:0 0 7px;color:var(--ink)}#about .stage-body p{font-size:14px;line-height:1.75;margin:0;color:var(--ink-2)}#about .stage-body strong{display:inline-block;font-size:12px;line-height:1.6;font-weight:650;color:var(--ink);padding:5px 10px;background:var(--bg-soft);border-radius:5px;margin-top:9px}#about .implementation-note{background:var(--bg-soft);border:0;border-left:2px solid var(--hair-strong);border-radius:0 9px 9px 0;padding:18px 22px;margin-top:14px}#about .implementation-note h3{font-size:18px;margin:0 0 5px}#about .implementation-note p{line-height:1.75;font-size:14px}#about .about-documents{margin-top:30px;padding-top:32px}#about .doc-list{margin-top:16px;border-top:1px solid var(--hair)}#about .doc-list details{padding:0;border-bottom:1px solid var(--hair)}#about .doc-list summary{padding:15px 7px;min-height:62px;background:transparent}#about .doc-list details:hover summary,#about .doc-list details[open] summary{background:var(--bg-soft)}#about .doc-excerpt{background:var(--bg-soft);border-radius:8px}@media(max-width:760px){#about .about-intro{padding:24px 0 25px}#about .about-flow{grid-template-columns:1fr;gap:20px}#about .about-response{padding-left:0!important;border-left:0;border-top:1px solid var(--hair);padding-top:20px!important}#about .about-process{margin-top:22px;padding-top:26px}#about .decision-stage{gap:12px}#about .stage-body{padding:14px 0}#about .stage-rail{padding-top:13px}#about .implementation-note{padding:15px 17px}}
+#about .about-intro{gap:clamp(24px,4vw,55px);padding:32px 0 38px}#about .about-intro h1{color:var(--ink)}#about .about-title-unit{color:var(--ink-2)}#about .translation-art{background:radial-gradient(ellipse at 50% 40%,#fff,#edf0f3 70%,#e5e8eb);border:1px solid var(--hair);box-shadow:0 18px 35px var(--shadow);border-radius:26px}#about .art-source span{background:#fff;border-color:var(--hair);box-shadow:0 5px 12px var(--shadow)}#about .art-screen{box-shadow:10px 16px 28px #30343a20}#about .about-context{border-top:0;padding-top:12px}#about .about-flow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,55px);align-items:start}#about .about-flow article{padding:0;border:0}#about .about-flow h2{font-size:clamp(20px,2.5vw,26px);margin:0 0 10px}#about .about-statement{font-size:clamp(19px,2.2vw,27px);line-height:1.45;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:0 0 12px}#about .about-statement em{font-style:normal;color:var(--ink-2)}#about .about-flow p{font-size:14px;line-height:1.75;color:var(--muted)}#about .about-response{border-left:1px solid var(--hair);padding-left:clamp(18px,3vw,40px)!important}#about .about-reader{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--hair)}#about .about-reader b{white-space:nowrap;font-size:13px;color:var(--ink)}#about .about-reader span{font-size:13px;color:var(--muted)}#about .about-process{margin-top:28px;padding-top:34px}#about .about-process>h2{font-size:clamp(25px,3vw,35px)}#about .process-lead{margin-top:7px}#about .decision-stream{display:block;position:relative;margin-top:18px;padding-left:0}#about .decision-stream:before{content:'';display:block;position:absolute;top:19px;bottom:25px;left:19px;width:1px;background:var(--hair-strong);z-index:0}#about .decision-stage,#about .decision-stage:nth-child(2),#about .decision-stage:nth-child(3),#about .decision-stage:nth-child(4){display:grid;grid-template-columns:40px minmax(0,1fr);gap:clamp(13px,2vw,25px);background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0}#about .stage-rail{display:flex;align-items:flex-start;justify-content:center;position:relative;z-index:1;padding-top:16px}#about .stage-rail span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--hair-strong);font-size:12px;color:var(--ink);font-weight:700}#about .stage-rail i{display:none}#about .stage-body{padding:17px 0 18px;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:transparent;box-shadow:none}#about .decision-stage:last-child .stage-body{border-bottom:0}#about .stage-body small{font-size:12px;color:var(--muted);margin:0 0 5px}#about .stage-body h3{font-size:clamp(18px,2vw,23px);line-height:1.4;margin:0 0 7px;color:var(--ink)}#about .stage-body p{font-size:14px;line-height:1.75;margin:0;color:var(--ink-2)}#about .stage-body strong{display:inline-block;font-size:12px;line-height:1.6;font-weight:650;color:var(--ink);padding:5px 10px;background:var(--bg-soft);border-radius:5px;margin-top:9px}#about .implementation-note{background:var(--bg-soft);border:0;border-left:2px solid var(--hair-strong);border-radius:0 9px 9px 0;padding:18px 22px;margin-top:14px}#about .implementation-note h3{font-size:18px;margin:0 0 5px}#about .implementation-note p{line-height:1.75;font-size:14px}#about .about-documents{margin-top:30px;padding-top:32px}#about .doc-list{margin-top:16px;border-top:1px solid var(--hair)}#about .doc-list details{padding:0;border-bottom:1px solid var(--hair)}#about .doc-list summary{padding:15px 7px;min-height:62px;background:transparent}#about .doc-excerpt{background:var(--bg-soft);border-radius:8px}@media(max-width:760px){#about .about-intro{padding:24px 0 25px}#about .about-flow{grid-template-columns:1fr;gap:20px}#about .about-response{padding-left:0!important;border-left:0;border-top:1px solid var(--hair);padding-top:20px!important}#about .about-process{margin-top:22px;padding-top:26px}#about .decision-stage{gap:12px}#about .stage-body{padding:14px 0}#about .stage-rail{padding-top:13px}#about .implementation-note{padding:15px 17px}}
 
 /* About concise narrative: remove redundant reader panel, compress process */
 #about .about-purpose{max-width:820px;display:grid;grid-template-columns:minmax(210px,.9fr) minmax(0,1.1fr);column-gap:clamp(20px,4vw,60px);align-items:start}#about .about-purpose h2{grid-column:1/-1;font-size:clamp(21px,2.5vw,27px);margin:0 0 12px}#about .about-purpose .about-statement{font-size:clamp(20px,2.4vw,28px);line-height:1.45;margin:0;color:var(--ink);font-weight:700}#about .about-purpose .about-statement em{font-style:normal;color:var(--ink-2)}#about .about-purpose>p:last-child{font-size:14px;line-height:1.8;color:var(--muted);margin:0}#about .about-process{margin-top:22px;padding-top:28px}#about .decision-stream{margin-top:13px}#about .decision-stream:before{top:14px;bottom:16px;left:17px}#about .decision-stage{grid-template-columns:36px minmax(0,1fr);gap:15px}#about .stage-rail{padding-top:12px}#about .stage-rail span{width:34px;height:34px}#about .stage-body{padding:12px 0 13px}#about .stage-body h3{font-size:clamp(17px,1.8vw,21px);margin-bottom:4px}#about .stage-body p{font-size:13px;line-height:1.75;max-width:760px}#about .process-lead{font-size:14px;line-height:1.7}@media(max-width:760px){#about .about-purpose{display:block}#about .about-purpose h2{margin-bottom:10px}#about .about-purpose .about-statement{margin-bottom:10px}#about .about-process{margin-top:20px;padding-top:24px}#about .stage-body{padding:11px 0 13px}}
@@ -1927,8 +1927,7 @@ footer.footer .footer-top:focus-visible,.case-detail button.cv-jump:focus-visibl
 #about .ux-change dt{font-weight:700}
 #about .ux-change dd{margin:0;color:var(--ink-2)}
 #about .record-links{display:flex;gap:10px 20px;flex-wrap:wrap;margin:12px 12px 0 42px}
-#about .record-links a{font-size:14px;color:var(--action);font-weight:650;text-underline-offset:4px}
-#about .record-links a:hover{text-decoration:underline}
+
 @media(max-width:650px){#about .record-links{margin-left:5px}#about .ux-frame b{font-size:clamp(16px,4.8vw,20px)}}
 
 #learning .translation-method{margin-top:clamp(20px,3vw,32px);padding:clamp(14px,2.4vw,26px) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -1965,7 +1964,7 @@ header.top nav a{font-size:13px}
 #lab .lab-project h2{margin:0;font-size:clamp(21px,2.3vw,29px);line-height:1.35;letter-spacing:-.025em}
 #lab .lab-project p{margin:0;line-height:1.75;text-wrap:pretty}
 
-#lab .lab-project .inline-link{display:inline-flex;align-items:center;align-self:start;margin:0;padding:0;text-underline-offset:4px}
+:is(#lab .lab-project,#about .record-links) .inline-link{display:inline-flex;align-items:center;align-self:start;margin:0;padding:0;text-underline-offset:4px}
 @media(max-width:650px){#cases .recruit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#cases .recruit-feature{min-height:98px}#cases .recruit-roles{gap:6px}#cases .recruit-roles button{font-size:12px;padding:6px 9px}#lab .lab-projects{grid-template-columns:1fr;row-gap:36px}header.top nav{justify-content:space-between;gap:4px 5px}header.top nav a{font-size:clamp(12px,3.35vw,13px);padding-inline:0;letter-spacing:0}}
 
 #cases .case-category-filter{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 27px}
@@ -2040,9 +2039,13 @@ header.top nav a{font-size:13px}
 #resume .career-pyramid strong{font-size:14px;line-height:1.5;color:var(--ink)}
 #resume .career-pyramid span{font-size:12px;line-height:1.55;color:var(--ink-2)}
 #about .about-documents .doc-list details[open]{background:transparent}
-#about .about-documents .doc-list details[open] summary{background:linear-gradient(105deg,#e6edf5,#f4f6f9);border-radius:7px 7px 0 0}
-#about .doc-list details[open]>p{padding:0 13px}
-#about .doc-list details[open]>.keywords{color:var(--action);font-weight:600}
+#about .about-documents .doc-list summary{position:relative;isolation:isolate;border-radius:7px 7px 0 0;-webkit-tap-highlight-color:transparent}
+#about .doc-list summary .doc-title::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;border-radius:7px 7px 0 0;background:linear-gradient(105deg,#e6edf5,#f4f6f9);opacity:0;transition:opacity .36s cubic-bezier(.4,0,.2,1)}
+@media(hover:hover) and (pointer:fine){#about .doc-list summary:hover .doc-title::before{opacity:.4}}
+#about .doc-list details[open]:not(.doc-closing) summary .doc-title::before{opacity:1}
+#about .doc-list summary .doc-title{transition:color .36s cubic-bezier(.4,0,.2,1)}
+#about .doc-list details[open] .doc-copy>p{padding:0 13px}
+#about .doc-list details[open] .doc-copy>.keywords{color:var(--action);font-weight:600}
 #about .doc-list .doc-excerpt{background:#fff;border:1px solid var(--hair);border-left:3px solid #9eafc2;border-radius:0 8px 8px 0;margin:14px 12px 18px;padding:0 14px}
 #about .doc-excerpt>div{padding:12px 0}
 #about .doc-excerpt>div+div{margin-top:0;border-top:1px solid var(--hair)}
@@ -2053,7 +2056,7 @@ header.top nav a{font-size:13px}
 .case-detail .cv-panel>.cv-jump::after{content:"";position:absolute;inset:auto 4px 4px;border-bottom:1px solid var(--line)}
 
 .case-detail .cv-heading{margin-top:18px}
-@media(max-width:650px){#resume .career-pyramid li:first-child{min-width:61%}#resume .career-pyramid span{font-size:11.5px}#about .doc-list .doc-excerpt{margin-left:4px;margin-right:4px}#about .doc-list details[open]>p{padding:0 5px}}
+@media(max-width:650px){#resume .career-pyramid li:first-child{min-width:61%}#resume .career-pyramid span{font-size:11.5px}#about .doc-list .doc-excerpt{margin-left:4px;margin-right:4px}#about .doc-list details[open] .doc-copy>p{padding:0 5px}}
 
 /* 思考、協作、專業成果的連續敘事 */
 #learning .workplace-method,#learning .workplace-method+.method-application{margin-top:clamp(30px,4vw,48px)}
@@ -2088,8 +2091,8 @@ header.top nav a{font-size:13px}
 #home,#learning{--hero-signature:#846333}
 #home .hero-copy-flow .hero-keyword{display:inline;color:var(--hero-signature)}
 #home .hero-copy-flow .hero-lead{margin:0;max-width:100%;line-height:1.75}
-#home .hero-copy-flow .focus-case-link{grid-row:3;justify-self:start;display:inline-block;font:inherit;font-size:13px;font-weight:650;line-height:1.5;margin-top:18px;padding:0 0 3px;border-bottom:0;color:var(--action);text-decoration:none}
-#home .hero-copy-flow .focus-case-link:hover{color:var(--action-hover);text-decoration:none}
+#home .hero-copy-flow .focus-case-link,#resume .cv-jump-map{grid-row:3;justify-self:start;display:inline-block;font:inherit;font-size:13px;font-weight:650;line-height:1.5;margin-top:18px;padding:0 0 3px;border-bottom:0;color:var(--action);text-decoration:none}
+#home .hero-copy-flow .focus-case-link:hover,#resume .cv-jump-map:hover{color:var(--action-hover);text-decoration:none}
 #home .hero .hero-top{justify-content:flex-start;gap:26px;min-height:0}
 #home .hero .hero-actions{margin:0;display:flex;align-items:center;gap:12px 18px;flex-wrap:nowrap;min-height:0;width:100%}
 #home .hero .hero-actions .primary{box-sizing:border-box;justify-content:center;flex:none;white-space:nowrap;text-align:center}
@@ -2113,7 +2116,7 @@ footer.footer .footer-top,footer.footer .footer-top:is(:hover,:focus-visible,:ac
   #home .hero .hero-actions{gap:8px 13px}
   #home .hero .hero-actions .primary{min-height:40px;padding:8px 19px}
   #home .hero .hero-actions .secondary,.case-detail a.back{font-size:12px;min-width:64px}
-  #home .hero-copy-flow .focus-case-link{font-size:12px;margin-top:14px}
+  #home .hero-copy-flow .focus-case-link,#resume .cv-jump-map{font-size:12px;margin-top:14px}
 }
 
 /* 能力說明集中於工作方法，保留原有深連結 */
@@ -2321,8 +2324,8 @@ header.top .brand{gap:8px}
 #learning .method-proof svg{width:26px;height:26px;align-self:start;color:var(--muted)}
 #learning .method-view .method-proof h3{margin:0 0 5px;font-size:17px;line-height:26px}
 #learning .method-view .method-proof p{font-size:14px;max-width:47em}
-#lab .lab-project .inline-link,#learning .method-proof a{font-size:14px;line-height:1.5;min-height:44px;justify-self:start;text-decoration:none;color:var(--action)}
-#lab .lab-project .inline-link:hover{text-decoration:underline;text-underline-offset:4px}
+:is(#lab .lab-project,#about .record-links) .inline-link,#learning .method-proof a{font-size:14px;line-height:1.5;min-height:44px;justify-self:start;text-decoration:none;color:var(--action)}
+:is(#lab .lab-project,#about .record-links) .inline-link:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){
 #learning .method-view .method-proof{grid-template-columns:24px minmax(0,1fr);gap:2px 10px}
 #learning .method-proof svg{width:23px}
@@ -2348,9 +2351,13 @@ header.top .brand{gap:8px}
 
 }
 @media(prefers-reduced-motion:no-preference){#learning .method-view:not([hidden]){animation:methodReveal .28s ease-out}
-#home:not([hidden]) .hero-top,#home:not([hidden]) .stage,#home:not([hidden]) .hero-dock{animation:methodReveal .32s ease-out backwards}
-#home:not([hidden]) .stage{animation-delay:45ms}
-#home:not([hidden]) .hero-dock{animation-delay:90ms}
+#learning>.method-view[data-entry],.page>[data-entry],.case-detail>.cv-panel,
+#home:not([hidden]) .hero-top,#home:not([hidden]) .stage,#home:not([hidden]) .hero-dock,
+#lab:not([hidden])>.collection-intro,#lab:not([hidden]) .lab-project,
+#resume:not([hidden]) .cv-intro,#resume:not([hidden]) .cv-numbers,#resume:not([hidden]) .cv-jump-map,#resume:not([hidden]) .cv-work,#resume:not([hidden]) .cv-side,
+#about:not([hidden])>.ab-opening,#about:not([hidden])>.about-section{animation:methodReveal .32s ease-out backwards}
+.page>[data-entry="second"],#home:not([hidden]) .stage,#lab:not([hidden]) .lab-project:first-child,#resume:not([hidden]) .cv-numbers,#resume:not([hidden]) .cv-jump-map,#about:not([hidden])>.journey{animation-delay:45ms}
+#learning>.method-view[data-entry="last"],.page>[data-entry="last"],#home:not([hidden]) .hero-dock,#lab:not([hidden]) .lab-project:not(:first-child),#resume:not([hidden]) .cv-work,#resume:not([hidden]) .cv-side,#about:not([hidden])>.about-section:not(.journey){animation-delay:90ms}
 @keyframes methodReveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){#learning .method-picker :is(i,.method-object),#learning .method-picker button:before{transition:none}}
 
@@ -2364,6 +2371,213 @@ header.top .brand{gap:8px}
 #about .review-roles,#about .doc-list,#about .doc-list details,#about .doc-excerpt>div+div{border:0}
 #about .about-section{margin-top:clamp(44px,6vw,76px);padding-top:0}
 #about .doc-list details+details{margin-top:10px}
+</style><style id="about-editorial">
+#about .journey p{font-size:15px;line-height:1.8;color:var(--ink-2);margin:0}
+#about .journey .ux-frame p{font-size:13px;line-height:1.7}
+#about .build-lead,#about .phase-pair,#about .design-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:center}
+#about .build-lead{margin-top:0}
+#about .build-lead p:first-child{font-size:clamp(20px,1.85vw,26px);line-height:1.55;letter-spacing:-.025em;color:var(--ink);font-weight:500}
+#about .build-lead span{color:#846333;font-weight:600}
+#about .phase{margin:clamp(42px,5vw,64px) 0 0}
+#about .journey .phase h2{margin-bottom:16px}
+#about .phase h3{font-size:17px;font-weight:500;color:var(--ink);line-height:1.5;margin:0 0 7px}
+#about .phase-pair p+p{margin-top:12px}
+#about .phase>p{max-width:48em}
+#about .path-study{background:linear-gradient(#e8eff5,transparent);padding:24px 6% 10px;border-radius:18px}
+#about .path-study>div+div{margin-top:21px}
+#about .path-study .folio-route{padding-top:0;margin:0}
+#about .design-pair{align-items:start;margin-top:26px}
+#about .design-pair article{min-width:0;display:grid;grid-template-rows:auto 1fr auto}
+#about .design-pair article>p{margin-bottom:16px}
+#about .design-pair .ui-insight{padding-top:26px}
+#about .design-pair .compare-strip{margin:20px 0}
+#about .build-diagram{width:100%;max-width:416px;height:auto;justify-self:center;background:radial-gradient(ellipse at 50% 65%,#dae5ef,transparent 70%)}
+@media(min-width:801px){
+@supports(grid-template-rows:subgrid){
+#about .design-pair{grid-template-rows:auto auto auto;row-gap:0}
+#about .design-pair article{grid-row:span 3;grid-template-rows:subgrid;align-self:stretch;align-items:start}
+}}
+@media(max-width:800px){
+#about .build-lead,#about .phase-pair,#about .design-pair{grid-template-columns:minmax(0,1fr);gap:18px}
+#about .build-lead{gap:10px}
+#about .build-lead p:first-child{font-size:clamp(17px,5vw,21px)}
+#about .design-pair{gap:30px;margin-top:22px}
+#about .path-study{padding:18px 14px 0}
+#about .path-study>div+div{margin-top:14px}
+#about .build-diagram{max-width:315px}
+}
+#about .doc-list .doc-drawer{overflow:hidden}
+#about .doc-list .doc-copy{display:flow-root;padding-bottom:5px}
+#about .doc-list details.doc-closing summary::after{transform:rotate(0deg)}
+#about .doc-list details.doc-closing .doc-drawer{pointer-events:none}
+
+#about .ab-opening{align-items:center;padding:0;gap:4%}
+#about .ab-opening p{margin-top:18px;max-width:31em;font-size:16px}
+#about .folio-layers{position:relative;width:100%;aspect-ratio:1.85;isolation:isolate;background:radial-gradient(ellipse at 50% 65%,#d6e2ecaa,transparent 69%);perspective:1150px}
+#about .folio-page{position:absolute;width:71%;height:68%;left:7%;top:26%;border-radius:6%/11%;border:1px solid #ffffffed;box-shadow:0 2px 1px #6d859a77,0 13px 23px #3a516423,inset 0 -3px 5px #a5b5c255;transform:rotateY(-18deg) rotateX(10deg) rotateZ(-4deg);background:linear-gradient(130deg,#fff,#dfebf2aa 75%,#fff);overflow:hidden}
+#about .folio-back{left:23%;top:4%;background:linear-gradient(135deg,#f7fbff,#acbdca 60%,#f0f4f7)}
+#about .folio-mid{left:15%;top:15%;background:linear-gradient(125deg,#e8f2f7,#ffffffec 54%,#cad8e2)}
+#about .folio-page>i{display:block;width:32%;height:2.1%;margin:4% 7%;background:#70879b55;border-radius:3px}
+#about .folio-front{background:linear-gradient(145deg,#fff,#eef4f8 55%,#f9fcff)}
+#about .folio-bar{height:19%;display:flex;align-items:center;padding-left:6%;gap:2%;border-bottom:1px solid #8899aa30}
+#about .folio-bar i{width:2%;aspect-ratio:1;border-radius:50%;background:#97a9b8}
+#about .folio-bar i:first-child{background:#a68b5d}
+#about .folio-objects{display:flex;height:81%;align-items:center;justify-content:space-evenly}
+#about .folio-objects img{width:28%;height:auto;border-radius:50%;mix-blend-mode:multiply}
+#about .about-section{border:0;margin-top:clamp(54px,6.5vw,88px);padding:0}
+#about .about-section h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;line-height:1.3;margin:0}
+#about .ab-story-heading{align-items:start;grid-template-columns:1fr 1fr;gap:5%;margin-bottom:25px}
+#about .folio-map{display:grid;grid-template-columns:1fr 1fr;gap:5%;background:linear-gradient(#e8eff5,transparent);border-radius:22px 22px 0 0;padding:clamp(22px,3vw,38px) 3% 8px}
+#about .folio-map article{display:flex;flex-direction:column}
+#about .folio-map h3,#about .ab-narrative-copy h3{font-size:clamp(19px,1.8vw,22px);font-weight:500;color:#354f66;margin:0 0 8px;line-height:1.45}
+#about .folio-route a,#about .review-roles summary,#about .ux-frame a{font-weight:400}
+#about .doc-list details[open] .doc-copy>.keywords{font-weight:400;color:var(--muted)}
+#about .doc-excerpt strong{font-weight:500;color:#486581}
+#about .doc-list details[open]:not(.doc-closing) summary .doc-title{color:#304d69}
+#about .about-section .ab-narrative-step+.ab-narrative-step{margin-top:clamp(42px,5vw,66px)}
+#about .folio-map p,#about .ab-narrative-copy p,#about .review-path p,#about .ab-story-heading p{font-size:15px;line-height:1.8;color:var(--ink-2);margin:0}
+#about .ab-narrative-copy p+p{margin-top:12px}
+#about .folio-route{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px}
+#about .folio-route a{color:var(--action);font-size:14px;text-decoration:none}
+#about .folio-route a:hover{text-decoration:underline}
+#about .folio-route i{height:1px;background:#9aabba;flex:1;max-width:90px;position:relative}
+#about .folio-route i:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border:solid #8195a6;border-width:1px 1px 0 0;transform:rotate(45deg)}
+#about .ab-narrative-step{padding:0;border:0;gap:5%;margin-top:32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#about .ux-demo,#about .ui-insight{background:linear-gradient(#e7eef4,#f3f6f9 80%,transparent);border-radius:18px;margin:0;padding:16px clamp(14px,2vw,26px);min-width:0}
+#about .ux-view{background:none;padding:18px 0 0}
+#about .ux-frame .ux-pair{grid-row:4}
+#about .ux-frame b{min-height:2.76em}
+#about .ux-switch button{min-height:44px}
+#about .compare-strip>div{min-width:0;flex:1}
+#about .review-path li:nth-child(3):after,#about .review-path li:last-child:after{background:#937344}
+#about .review-path strong{font-size:17px;font-weight:500;color:#354f66}
+#about .review-path p{margin-top:7px}
+#about .review-roles{margin-top:22px}
+#about .about-documents h2{margin-bottom:14px}
+@media(max-width:800px){
+#about .ab-opening,#about .ab-story-heading,#about .folio-map,#about .ab-narrative-step{grid-template-columns:minmax(0,1fr);gap:15px}
+#about .ab-opening h1{font-size:clamp(26px,8vw,42px)}
+#about .ab-opening p{font-size:15px;margin-top:12px}
+#about .folio-layers{max-width:400px;margin:auto}
+#about .ab-story-heading{gap:10px;margin-bottom:18px}
+#about .folio-map{padding:20px 16px 0;gap:36px}
+#about .folio-route{gap:8px;padding-top:10px}
+#about .folio-route a{font-size:13px;padding:6px 0}
+#about .ab-narrative-step{margin-top:24px}
+#about .ux-study article+article{margin-top:36px}
+#about .compare-strip{gap:6px}
+#about .compare-strip>div{padding:9px;font-size:12px}
+#about .review-path{grid-template-columns:1fr}
+#about .review-path li{padding:0 0 20px 23px}
+#about .review-path li:after{top:9px;left:1px}
+#about .review-path li:not(:last-child):before{height:100%;width:1px;left:5px;top:12px}
+}
+</style><style id="resume-26">
+#resume .cv26{color:var(--ink);font-size:15px;line-height:1.75}
+#resume .cv26 :where(h1,h2,h3,h4,p){margin:0}
+#resume .cv26 p{color:var(--ink-2);font-size:15px;line-height:1.8}
+#resume .cv-intro{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:center}
+#resume .cv-intro h1{margin-bottom:0;font-size:clamp(54px,5.6vw,76px);letter-spacing:-.025em;line-height:1.16}
+#resume .cv-intro .cv-title{font-size:clamp(19px,1.65vw,22px);margin-top:12px;line-height:1.45;font-weight:500;color:#394f61;letter-spacing:.04em}
+#resume .cv-intro .cv-lens{font-size:21px;font-weight:600;color:var(--ink);margin-bottom:5px}
+#resume .cv-lens i{font-style:normal;color:#886739;font-weight:400;margin:0 6px}
+#resume .cv-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;background:linear-gradient(110deg,#eaf0f5,#e4ebf1 55%,#edf2f6);padding:22px 0;border-radius:18px;margin:30px 0 0;color:#465664;font-size:14px}
+#resume .cv-numbers div+div{border-left:1px solid #ccd6df}
+#resume .cv-numbers strong{display:block;color:#243545;line-height:1.35;font-size:clamp(21px,2.2vw,30px);font-weight:600}
+#resume .cv-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#resume .cv-columns{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);gap:52px 7%;grid-template-areas:"work side" "map map";align-items:start;margin-top:42px}
+#resume .cv-work{grid-area:work}
+#resume .cv26 h2{font-size:clamp(25px,2.7vw,34px);letter-spacing:-.035em;line-height:1.35;margin:0 0 18px;font-weight:700}
+#resume .cv-work article{display:grid;grid-template-columns:106px 1fr;gap:18px;padding:0 0 23px}
+#resume .cv-work article>div{align-self:baseline}
+#resume .cv-work article:last-child{padding-bottom:0}
+#resume .cv-work article>span{font:inherit;font-size:14px;line-height:27.55px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;text-align:right;align-self:baseline}
+#resume .cv26 h3{font-size:19px;color:#304a60;line-height:1.45;font-weight:600}
+#resume .cv-work h3,#resume .cv-work small{display:inline-block;vertical-align:baseline}
+#resume .cv-work h3{margin-right:12px;color:var(--ink);font-weight:700}
+#resume .cv-work small{font-size:14px;color:#486984;font-weight:500;line-height:1.4;border-left:1px solid #b5c5d0;padding-left:12px}
+#resume .cv-work p{margin-top:4px}
+#resume .cv-side h2{font-size:clamp(20px,2vw,25px);letter-spacing:-.02em;margin-bottom:12px}
+#resume .cv-side h2:not(:first-child){margin-top:32px}
+#resume #resume-map{grid-area:map;scroll-margin-top:100px;min-width:0}
+#resume #cv-map-head{margin-bottom:8px}
+#resume .cv26 button{appearance:none;cursor:pointer;min-width:0;background:none;font:inherit;color:#354d60;border:none;transition:background .2s,color .2s}
+#resume .cv26 button:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+@media(max-width:680px){
+#resume .cv-intro{grid-template-columns:1fr;gap:22px}
+#resume .cv-intro h1{font-size:clamp(48px,13.5vw,60px)}
+#resume .cv-intro .cv-title{font-size:18px;margin-top:8px}
+#resume .cv-intro .cv-lens{font-size:17px}
+#resume .cv26 p{font-size:14px;line-height:1.75}
+#resume .cv-numbers{font-size:12px;margin-top:19px;line-height:1.55;padding:15px 0;border-radius:14px}
+#resume .cv-numbers div{padding:0 4px;text-wrap:balance}
+#resume .cv-numbers strong{font-size:clamp(15px,4.25vw,20px);margin-bottom:6px;white-space:nowrap}
+#resume .cv-columns{margin-top:34px}
+#resume .cv-work article{grid-template-columns:minmax(0,1fr);gap:0;position:relative;padding:0 0 21px}
+#resume .cv-work article>div{display:contents}
+#resume .cv-work article>span{grid-area:date;font-size:13px;line-height:22px;align-self:baseline}
+#resume .cv-work h3{grid-area:role;margin:0;font-size:17px;text-wrap:balance}
+#resume .cv-work small{grid-area:company;align-self:baseline;font-size:13px;line-height:22px;border:0;padding:0}
+#resume .cv-work article p{grid-area:detail}
+#resume .cv-work p{margin-top:3px}
+}
+#resume .cv-work article{position:relative;grid-template-columns:92px minmax(0,1fr);gap:42px;--rail:111px}
+#resume .cv-work article:not(:last-child)::before{content:"";position:absolute;left:var(--rail);top:13px;height:100%;width:1px;background:linear-gradient(#93aabd,#c4d0da)}
+#resume .cv-work article::after{content:"";position:absolute;top:13px;left:var(--rail);width:9px;height:9px;transform:translate(-45%,-50%);border:2px solid var(--bg);box-shadow:0 0 0 1px #91a7bb;background:#7291ab;border-radius:50%}
+#resume .cv-work article:first-of-type::after{background:#a68048;box-shadow:0 0 0 1px #bd9c66,0 0 0 5px #be985920}
+#resume .cv-work article>span{color:#556b7f}
+#resume .cv-work article:first-of-type>span{color:#805c2b}
+#resume .cv-explore{margin-top:22px;max-width:800px}
+#resume .cv-exhibit{--job:30%;--skill:38%;--space:32%;position:relative;padding:20px 4% 18px;border-radius:24px;background:radial-gradient(ellipse at 14% 36%,#fbfcfe90,transparent 52%),linear-gradient(130deg,#dfe9f1,#edf3f8 48%,#e3ebf2);box-shadow:inset 0 1px 2px #fff,inset 0 -1px 1px #a7bbcf3d}
+#resume .cv-captions{display:flex;justify-content:space-between;color:#536b80;font-size:13px;margin-bottom:8px;letter-spacing:.08em}
+#resume .cv-captions span:first-child{width:var(--job);text-align:center}
+#resume .cv-captions span:last-child{width:var(--skill);padding-left:17px}
+#resume .cv-circuit{display:grid;grid-template-columns:var(--job) var(--space) var(--skill);min-height:460px;position:relative}
+#resume .cv-stages,#resume .cv-choices{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));position:relative;z-index:1}
+#resume .cv-choices{grid-column:3;grid-template-rows:repeat(10,minmax(0,1fr))}
+#resume .cv-fibers{position:absolute;left:var(--job);top:0;width:var(--space);height:100%;overflow:visible;pointer-events:none}
+#resume .cv-fibers path{fill:none;stroke:#a27d41;stroke-width:1.65;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 1px 2px #d7ae6660)}
+#resume .cv-circuit button{display:flex;position:relative;width:100%;align-items:center;justify-content:flex-start;text-align:left;font-size:15px;line-height:1.35;padding:0 0 0 17px;border-radius:12px;transition:color .26s,background-color .26s,box-shadow .26s}
+#resume .cv-stages button{padding:0 9px 0 3px;gap:6px;margin:5px 0;font-weight:500}
+#resume .cv-stages svg{width:39%;max-width:68px;flex:none;filter:drop-shadow(1px 4px 3px #324a6128);transition:transform .32s,filter .32s}
+#resume .cv-circuit button::after{content:"";position:absolute;top:50%;left:0;width:10px;height:10px;border-radius:50%;background:#9badbc;box-shadow:inset 0 1px 3px #59708577,0 1px 1px #fff;transform:translate(-50%,-50%);transition:box-shadow .3s,background-color .3s}
+#resume .cv-stages button::after{left:100%}
+#resume .cv-circuit button.linked{background:linear-gradient(90deg,#fff9,transparent);color:#264763;font-weight:600}
+#resume .cv-stages button.linked{background:linear-gradient(90deg,transparent,#fff9)}
+#resume .cv-circuit button.linked::after{background:#fce6ae;box-shadow:inset 0 0 0 1.5px #bb8e48,0 0 0 4px #d4ad5d30,0 0 12px #e0ba6c}
+#resume .cv-circuit button[aria-pressed=true]{background:linear-gradient(120deg,#416583,#284360);color:#fff;font-weight:600;box-shadow:0 4px 12px #23426127,inset 0 1px #fff5}
+#resume .cv-circuit button[aria-pressed=true]::after{background:#fff7de;box-shadow:0 0 0 3px #c1944d,0 0 12px #dcb36b}
+#resume .cv-stages button.linked svg,#resume .cv-stages button[aria-pressed=true] svg{transform:translateY(-3px) scale(1.07);filter:drop-shadow(0 4px 6px #375e7b40)}
+@media(hover:hover){#resume .cv-circuit button:not([aria-pressed=true]):hover{background-color:#ffffff91;color:#215da3}#resume .cv-stages button:hover svg{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){
+#resume .cv-fibers path{animation:cvWire .32s ease-out}
+#resume .cv-fibers[data-source="skill"] path{animation-name:cvWireBack}
+@keyframes cvWire{from{clip-path:inset(-5px 100% -5px 0)}to{clip-path:inset(-5px 0 -5px 0)}}
+@keyframes cvWireBack{from{clip-path:inset(-5px 0 -5px 100%)}to{clip-path:inset(-5px 0 -5px 0)}}
+#resume .cv-circuit button.linked::after{animation:cvGlow .38s ease-out}
+@keyframes cvGlow{from{transform:translate(-50%,-50%) scale(.7)}60%{transform:translate(-50%,-50%) scale(1.4)}}
+}
+@media(max-width:1060px){
+
+#resume .cv-exhibit{--job:30%;--space:32%;--skill:38%}
+#resume .cv-stages button{justify-content:center}
+}
+@media(max-width:880px){
+#resume .cv-columns{grid-template-columns:minmax(0,1fr);grid-template-areas:"work" "map" "side";gap:42px}
+}
+@media(max-width:680px){
+#resume .cv-work article{--rail:6px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"role role" "company date" "detail detail";gap:0;padding:0 0 22px 24px}
+#resume .cv-work article:last-child{padding-bottom:0}
+#resume .cv-explore{margin-top:13px}
+#resume .cv-exhibit{--job:29%;--space:22%;--skill:49%;padding:13px 12px 8px;border-radius:18px}
+#resume .cv-circuit{min-height:440px}
+#resume .cv-circuit button{font-size:clamp(12px,3.65vw,15px);letter-spacing:-.025em}
+#resume .cv-stages button{flex-direction:column;gap:0;padding:0;margin:4px 0}
+#resume .cv-stages svg{width:51px}
+#resume .cv-choices button{padding-left:12px}
+#resume .cv-captions{font-size:12px;margin-bottom:4px}
+#resume .cv-captions span:last-child{padding-left:12px}
+}
 </style></head><body><noscript><p style="margin:6rem 5% 1rem">請啟用 JavaScript 以使用作品集導覽。</p></noscript><div class="shell"><header class="top"><a href="#home" class="brand" aria-label="Hanna’s Portfolio，回首頁"><svg class="hanna-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6v5h5m2 2v6h4" fill="none" stroke="#8392a2" stroke-width="1.6" stroke-linejoin="round"/><g fill="#29323d"><rect x="1" y="2" width="12" height="5" rx="1.4"/><rect x="8" y="9" width="14.5" height="5" rx="1.4"/><rect x="15" y="16.5" width="8" height="5" rx="1.4"/></g><path fill="#65778a" d="M2.4 2H11L5 7H2.4A1.4 1.4 0 0 1 1 5.6V3.4A1.4 1.4 0 0 1 2.4 2ZM9.4 9H19l-6 5H9.4A1.4 1.4 0 0 1 8 12.6v-2.2A1.4 1.4 0 0 1 9.4 9Z"/></svg>Hanna’s Portfolio</a><nav aria-label="主要導覽"><a href="#cases">工作案例</a><a href="#learning">工作方法</a><a href="#lab">個人實作</a><a href="#resume">個人簡歷</a><a href="#about">關於網站</a></nav><button type="button" class="contact-open header-contact" data-contact>聯絡與履歷 ↗</button></header><a class="skip" href="#main">跳至主要內容</a><main id="main" tabindex="-1"><section class="page world-home" id="home" data-capability="all"><section class="hero"><div class="hero-atmosphere" aria-hidden="true"></div>
   <div class="hero-top">
     <div class="hero-copy-block"><p class="hero-identity"><strong>薛仲堯</strong><span>軟體產品・專案管理</span></p>
@@ -2527,80 +2741,55 @@ header.top .brand{gap:8px}
 <li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">01</span><div class="cv-flow-content"><h3>先劃出能回答的範圍</h3><p>整理 23 頁知識庫內容，確認可供回答的資訊範圍，再定義哪些問題不在助理的工作範圍。</p></div></li>
 <li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">02</span><div class="cv-flow-content"><h3>定義能答、該停、要轉接的情境</h3><p>先定義預期行為，才有辦法測試實際回覆是否符合規則。</p><div class="cv-comparison cv-flow-model"><div class="case-model agent-scenarios" data-tabgroup="agent-scenarios"><div class="model-header"><span class="model-note">設計情境示意，非實際 Agent 測試結果</span></div><div class="model-tabs" role="tablist" aria-label="客服情境"><button type="button" role="tab" aria-selected="true" data-target="agent-scenario-0">知識範圍內</button><button type="button" role="tab" aria-selected="false" data-target="agent-scenario-1">知識不足</button><button type="button" role="tab" aria-selected="false" data-target="agent-scenario-2">需要真人</button></div><div id="agent-scenario-0" class="model-panel" role="tabpanel"><div class="agent-route"><span class="">意圖辨識</span><span class="">檢索</span><span class="">規則判斷</span><span class="route-active">回覆</span></div><p>檢索可用的知識，依回答規則提供回覆。</p></div><div id="agent-scenario-1" class="model-panel" role="tabpanel" hidden><div class="agent-route"><span class="">意圖辨識</span><span class="">檢索</span><span class="">規則判斷</span><span class="route-active">限制回答</span></div><p>缺乏足夠依據時，限制無依據的回答，再依規則處理。</p></div><div id="agent-scenario-2" class="model-panel" role="tabpanel" hidden><div class="agent-route"><span class="">意圖辨識</span><span class="">規則判斷</span><span class="route-active">人工轉接</span></div><p>符合真人轉接條件時，交由人工服務。</p></div></div></div></div></li>
 <li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">03</span><div class="cv-flow-content"><h3>拿測試例核對行為</h3><p>使用平台測試集及自行設計的 20 題測試，核對回答是否有資料依據、會不會編造、需要時能否轉給真人，並透過 AgentOps 觀察測試狀況。</p><figure class="cv-artifact"><figcaption><strong id="agent-example-title">測試例：知識庫沒有足夠依據</strong><span>新編公開示意，非實際測試對話或評測結果。</span></figcaption><table aria-labelledby="agent-example-title"><thead><tr><th scope="col">測試項目</th><th scope="col">內容</th></tr></thead><tbody><tr><th scope="row">輸入</th><td>「可以幫我確認退款什麼時候入帳嗎？」</td></tr><tr><th scope="row">前提</th><td>知識庫只有一般退款流程，沒有這筆訂單的退款狀態。</td></tr><tr><th scope="row">預期行為</th><td>不猜入帳日期；說明目前無法查詢個案，並引導轉真人。</td></tr><tr><th scope="row">驗收重點</th><td>沒有承諾特定日期、沒有把一般流程當作個案結果，且提供後續處理入口。</td></tr></tbody></table></figure></div></li>
-<li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">04</span><div class="cv-flow-content"><h3>將測試觀察轉化為產品改善提案</h3><p>將使用流程中的問題整理成三頁 UX 改善提案，搭配 wireframe 表達介面調整構想，並以 GitHub Project 整理後續工作。此為改善建議，未宣稱已由平台採用或上線。</p></div></li></ol><button type="button" class="cv-jump cv-return" data-case-return>查看實作成果 <span aria-hidden="true">←</span></button></div><div class="terms"><div class="tags"><span>#MaiAgent</span><span>#AgentEvaluation</span><span>#UX</span></div></div></section><section class="page inner" id="resume" hidden><div class="resume-overview"><div class="resume-header resume-identity"><div><h1>薛仲堯</h1><p class="resume-position"><span>設計 <i>×</i> 技術 <i>×</i> 管理</span></p><p class="resume-summary">我從設計、技術美術走到軟體產品與專案管理，擅長釐清需求、評估取捨，並協調不同專業一起交付。</p></div></div><div class="resume-stats"><div class="resume-stat-scale"><b>約 10 年</b><span>軟體與遊戲產業經驗</span></div><div class="resume-stat-scale"><b>約 70 人</b><span>光跡遊戲最大研發專案規模</span></div><div class="resume-stat-scope"><b>主管經驗</b><span>管理 2 位 PM，帶領與培育團隊</span></div><div class="resume-stat-scope"><b>跨域協作</b><span>跨層級、跨部門，協調內外部利害關係人</span></div></div><a class="resume-map-link" href="#resume-map">看職涯與專業能力地圖 <span aria-hidden="true">↓</span></a></div><div class="resume-main resume-chronology resume-reader"><div class="resume-history"><section class="experience"><div class="section-heading"><h2>工作經歷</h2></div><article class="role"><time>2026</time><div class="role-entry"><div class="role-label"><h3>專案經理</h3><div class="company">網資科技</div></div><p>企業客戶需求釐清、AI 產品開發協作與版本部署追蹤。</p></div></article><article class="role"><time>2024–2025</time><div class="role-entry"><div class="role-label"><h3>專案管理主管</h3><div class="company">光跡遊戲有限公司</div></div><p>協調最大約 70 人的研發專案，直接管理 2 位 PM，統籌版本與跨部門交付。</p></div></article><article class="role"><time>2022–2024</time><div class="role-entry"><div class="role-label"><h3>專案管理</h3><div class="company">雷亞遊戲股份有限公司</div></div><p>協調約 60 人的研發工作，直接負責約 30 名美術與編劇的量產排程與交付。</p></div></article><article class="role"><time>2018–2022</time><div class="role-entry"><div class="role-label"><h3>技術美術</h3><div class="company">雷亞遊戲股份有限公司</div></div><p>協調跨職能實作方案，負責 Unity 介面與動效整合、素材效能優化，以及編輯器工具與 Shader 開發。</p></div></article><article class="role"><time>2016–2018</time><div class="role-entry"><div class="role-label"><h3>介面美術設計師</h3><div class="company">唯晶數位娛樂股份有限公司</div></div><p>參與美術風格與標誌提案，負責介面視覺與互動設計，協作確認 UX 與引擎實作方式。</p></div></article><article class="role"><time>2015–2016</time><div class="role-entry"><div class="role-label"><h3>2D 遊戲美術／配樂製作</h3><div class="company">元細胞遊戲公司</div></div><p>負責遊戲 2D 美術、介面與動效設計、品牌及宣傳素材製作，以及遊戲配樂。</p></div></article></section><section class="career-accumulation" aria-labelledby="career-accumulation-title"><div class="career-accumulation-head"><h2 id="career-accumulation-title">職涯中的能力累積</h2><p>延續既有能力，逐步擴大能處理的問題範圍。</p></div><ol class="career-pyramid"><li style="--layer-width:57%"><div><strong>美術設計</strong><span>使用者視角、視覺表達</span></div></li><li style="--layer-width:72%"><div><strong>技術美術</strong><span>引擎實作、技術轉譯、工具開發</span></div></li><li style="--layer-width:86%"><div><strong>專案與團隊管理</strong><span>分析決策、跨職能整合、交付與人才培養</span></div></li><li style="--layer-width:100%"><div><strong>跨域產品與 AI 應用</strong><span>需求理解、產品價值轉譯、AI 協作</span></div></li></ol></section></div><section id="resume-map" class="experience-map museum-map" aria-label="跨領域工作經驗與專業能力"><div class="experience-map-head"><h2 tabindex="-1">職涯與專業能力地圖</h2><p>選擇職務或專業能力，查看它如何運用在三大核心能力中。</p></div><div class="museum-exhibit"><div class="museum-control"><div class="museum-caption"><span class="museum-index">01 / 經歷</span><span>選擇職務</span></div><div class="museum-jobs"><button type="button" class="museum-job" data-job="0" aria-pressed="false"><span class="museum-job-num">01</span><span>視覺與介面設計</span></button><button type="button" class="museum-job" data-job="1" aria-pressed="false"><span class="museum-job-num">02</span><span>技術美術</span></button><button type="button" class="museum-job" data-job="2" aria-pressed="false"><span class="museum-job-num">03</span><span>產品規劃</span></button><button type="button" class="museum-job" data-job="3" aria-pressed="true"><span class="museum-job-num">04</span><span>專案管理</span></button><button type="button" class="museum-job" data-job="4" aria-pressed="false"><span class="museum-job-num">05</span><span>團隊管理</span></button></div></div><div class="museum-readout" role="status" aria-atomic="true"><strong id="museum-selection">專案管理</strong><span id="museum-related">技術轉譯、分析決策、跨域整合、推動交付</span></div><div class="museum-stage"><div class="museum-caption"><span class="museum-index">02 / 能力</span><span>點選能力反查</span></div><div class="museum-lightboard"><button type="button" class="museum-skill" data-skill="0" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>使用者視角</strong><small>辨識資訊層級與使用情境</small></button><button type="button" class="museum-skill" data-skill="1" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>技術轉譯</strong><small>整合需求與實作限制</small></button><button type="button" class="museum-skill" data-skill="2" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>分析決策</strong><small>分析風險與取捨</small></button><button type="button" class="museum-skill" data-skill="3" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>跨域整合</strong><small>協調不同專業與立場</small></button><button type="button" class="museum-skill" data-skill="4" aria-pressed="false"><span class="museum-skill-light" aria-hidden="true"></span><strong>推動交付</strong><small>將共識落實為成果</small></button></div></div><div class="museum-reading"><div><span class="museum-evidence-label">工作中的做法</span><div id="core-links"></div><p id="museum-evidence">重整約 30 人的量產管理，前移跨組風險處理，恢復如期交付並逐步累積產能。</p></div></div><p class="museum-footnote">燈光標示職務與能力的關聯，不代表能力評分。</p></div></section><aside class="resume-aside"><div class="asidebox"><h3>學歷</h3><p>國立中興大學<br>生命科學學士</p></div><div class="asidebox"><h3>語言與工具</h3><div class="tool-groups languages"><div><b>英文</b><span>能閱讀技術文件與研究文獻，以英文訊息及信件溝通。口說可進行日常對話。</span></div><div><b>日文</b><span>初級，可進行簡單日常對話。</span></div></div><div class="tool-groups"><div><b>專案與協作</b><span>Wrike、Trello、GanttPRO</span></div><div><b>開發與版本管理</b><span>GitLab、GitHub、Git、Unity</span></div><div><b>AI 工具</b><span>ChatGPT、Claude、Gemini</span></div><div><b>設計</b><span>Photoshop</span></div></div><p class="hidden-tool-end" style="display:none"></p></div></aside></div></section><section class="page inner" id="about" hidden><div class="ab-opening">
-  <div class="ab-opening-copy"><h1>把履歷裡的經歷，<br>變成看得見的判斷。</h1><p>我把每段工作拆成兩個問題。當時有哪些選擇？我根據什麼，決定推進哪一個？</p></div>
-  <figure class="ab-art ab-editorial">
-<svg viewBox="0 0 640 386" role="img" aria-labelledby="ab-illustration-title" xmlns="http://www.w3.org/2000/svg">
-<title id="ab-illustration-title">散落的職涯資料先被梳理，再連到簡歷與工作案例兩條閱讀路徑</title>
-<defs>
- <linearGradient id="ab-panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6edf4"/></linearGradient>
- <linearGradient id="ab-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1e9f1"/><stop offset=".52" stop-color="#9db0c4"/><stop offset="1" stop-color="#748da8"/></linearGradient>
- <linearGradient id="ab-ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5885b7"/><stop offset="1" stop-color="#254971"/></linearGradient>
- <linearGradient id="ab-ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4c5ec"/><stop offset=".55" stop-color="#5c92d3"/><stop offset="1" stop-color="#215bc0"/></linearGradient>
- <linearGradient id="ab-cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#ead8bf"/></linearGradient>
- <radialGradient id="ab-ambient"><stop stop-color="#deeaf7" stop-opacity=".94"/><stop offset="1" stop-color="#f5f8fc" stop-opacity="0"/></radialGradient>
- <filter id="ab-blur" x="-25%" width="160%" y="-50%" height="210%"><feGaussianBlur stdDeviation="12"/></filter>
- <filter id="ab-sheet-shadow" x="-22%" width="155%" y="-22%" height="175%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#4b6380" flood-opacity=".18"/></filter>
-</defs>
-<ellipse cx="343" cy="182" rx="292" ry="177" fill="url(#ab-ambient)"/>
-<g fill="none" stroke="#a7b9cd" opacity=".4"><path d="M47 241 286 139 596 228M58 253 311 356 592 254" stroke-dasharray="3 6"/><path d="M54 188c35-34 100-69 186-90M463 95c53 16 95 41 125 70" stroke-dasharray="1 7"/></g>
-<ellipse cx="322" cy="320" rx="243" ry="32" fill="#7389a3" opacity=".17" filter="url(#ab-blur)"/>
-<path d="M64 259 317 174 568 246v15l-256 91L64 274Z" fill="url(#ab-metal)" stroke="#9bafc2"/>
-<path d="M64 259 317 174l251 72-256 90Z" fill="url(#ab-panel)" stroke="#b6c7d7" stroke-width="1.25"/>
-<path d="m70 258 241 75 250-87M312 337v13" fill="none" stroke="#fff" stroke-opacity=".73"/>
-<g filter="url(#ab-sheet-shadow)">
- <path d="m100 160 101-35 90 27-97 37z" fill="#9fb0c4" opacity=".25" transform="translate(0 65)"/>
- <path d="m98 192 99-35 92 28-97 36z" fill="url(#ab-cream)" stroke="#c9b9a2"/>
- <path d="m98 192 94 29 97-36v8l-97 35-94-28z" fill="#d8c6af" stroke="#c9b9a2"/>
- <path d="m102 166 99-34 93 27-99 36z" fill="url(#ab-panel)" stroke="#abbdd0"/>
- <path d="m102 166 93 29 99-36v8l-99 36-93-29z" fill="#a7bacd" stroke="#abbdd0"/>
- <path d="m110 142 92-33 84 25-92 34z" fill="#fcfdff" stroke="#9cafc3"/>
- <path d="m130 143 54 16m-38-23 53 16m-36-22 42 12m-23-18 19 6" fill="none" stroke="#8ba6c0" stroke-width="2.1" stroke-linecap="round"/>
- <path d="m214 125 23-8 22 6-23 9z" fill="url(#ab-ribbon)" opacity=".8"/>
-</g>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m224 220 38 12 54-19" stroke="#fff" stroke-width="8" opacity=".89"/><path d="m224 220 38 12 54-19" stroke="url(#ab-ribbon)" stroke-width="4"/><path d="m321 223 63-22 44 14m-107 8v29l40 12 64-22" stroke="#fff" stroke-width="9"/><path d="m321 223 63-22 44 14m-107 8v29l40 12 64-22" stroke="url(#ab-ribbon)" stroke-width="4"/></g>
-<circle cx="324" cy="228" r="8" fill="#fff" stroke="#76a3d4" stroke-width="2"/><circle cx="324" cy="228" r="3" fill="#205bc0"/>
-<g filter="url(#ab-sheet-shadow)">
- <g transform="matrix(.88,-.20,0,.93,291,103)">
-  <rect x="0" y="0" width="111" height="113" rx="11" fill="url(#ab-ink)" stroke="#315b84"/>
-  <rect x="7" y="7" width="97" height="99" rx="8" fill="none" stroke="#c5d8ee" opacity=".52"/>
-  <path d="M23 33h36m-36 12h25" stroke="#e3edf9" stroke-width="3" stroke-linecap="round"/>
-  <g fill="#9ebcdc" opacity=".52"><rect x="22" y="62" width="18" height="24" rx="3"/><rect x="47" y="57" width="18" height="29" rx="3"/><rect x="72" y="50" width="18" height="36" rx="3"/></g><path d="m25 73 25-7 25-14 14-5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
- </g>
- <g transform="matrix(.94,.24,0,.94,442,114)">
-  <rect width="101" height="83" rx="8" fill="url(#ab-panel)" stroke="#9caec2"/>
-  <circle cx="23" cy="26" r="8" fill="#97b9e4"/>
-  <path d="M39 21h41m-41 10h27m-49 18h62m-62 11h47" stroke="#7c95af" stroke-width="2.5" stroke-linecap="round"/>
- </g>
- <g transform="matrix(.91,.22,0,.9,416,225)">
-  <rect width="116" height="75" rx="8" fill="url(#ab-panel)" stroke="#8ea7c4"/>
-  <g stroke="#3d76b9" stroke-width="2.1" fill="none"><circle cx="24" cy="25" r="8"/><path d="m20 25 3 3 5-6m12 4h52m-73 23h76"/></g><path d="M19 58h54" stroke="#a1b5cc" stroke-width="2" stroke-linecap="round"/>
- </g>
-</g>
-<g fill="#7b99bc"><circle cx="73" cy="209" r="2"/><circle cx="277" cy="88" r="2.5"/><circle cx="577" cy="194" r="2.5"/></g><g stroke="#708fb0" stroke-width="1.2" stroke-linecap="round" opacity=".62"><path d="M114 105h14m-7-7v14M556 89h15m-7.5-7v14"/></g>
-</svg><figcaption>把經歷梳理成讀者能快查、也能深入驗證的兩條路。</figcaption>
-</figure>
-</div>
-<section class="about-section ab-story" aria-labelledby="ab-story-title"><div class="ab-story-heading"><h2 id="ab-story-title">從問題到產品</h2><p>招募者要快速核對經歷，用人主管想追問決策依據。這兩種閱讀需求，決定了網站的入口和案例結構。</p></div><div class="ab-continuum"><article class="ab-narrative-step"><div class="ab-narrative-copy"><span class="ab-index">01</span><h3>先找到對的內容</h3><p>我把設計、技術與管理經歷整理成三種解題能力。讀者也可以跳過能力探索，直接從五類工作情境找到案例。</p><p class="ab-avoid">避免把不同閱讀任務塞在同一頁，逼讀者從頭看完。</p></div><a class="ab-sheet ab-home-sheet" href="#home" aria-label="看首頁的能力導覽">
-        <div class="ab-sheet-bar" aria-hidden="true"><i></i><i></i><i></i><span>看首頁 ↗</span></div>
-        <div class="ab-home-excerpt" aria-hidden="true"><div class="ab-art-triptych"><img src="./assets/gallery/understand.jpg" alt="" width="1024" height="1024" loading="lazy"><img src="./assets/gallery/decide.jpg" alt="" width="1024" height="1024" loading="lazy"><img src="./assets/gallery/deliver.jpg" alt="" width="1024" height="1024" loading="lazy"></div><div class="ab-dock"><span>邏輯統整力</span><span>多維決策力</span><span>系統化執行力</span></div></div>
-      </a></article><article class="ab-narrative-step"><div class="ab-narrative-copy"><span class="ab-index">02</span><h3>再讓判斷有證據</h3><p>案例先交代困境、取捨與結果，再展開決策依據；例如產能不足時，分開我的數據分析、建議與主管拍板的決策。</p><p class="ab-avoid">避免堆疊標籤、混淆個人與團隊成果，或讓示意圖被當成原始數據。</p></div><a class="ab-sheet ab-case-sheet" href="#case-2" aria-label="看工作案例：用產能數據促成里程碑決策">
-        <div class="ab-sheet-bar" aria-hidden="true"><i></i><i></i><i></i><span>看工作案例 ↗</span></div>
-        <div class="ab-case-excerpt" aria-hidden="true"><strong>用產能數據<br>促成里程碑決策</strong><dl><div><dt>困境</dt><dd>剩餘工作與產能不匹配</dd></div><div><dt>分析</dt><dd>比較產能、時程與品質</dd></div><div><dt>結果</dt><dd>主管採納調整建議</dd></div></dl></div>
-      </a></article><article class="ab-narrative-step"><div class="ab-narrative-copy"><span class="ab-index">03</span><h3>讓探索加分，不變成門檻</h3><p>互動必須有用途：從能力直接找到代表案例，不必懂操作也能閱讀；只想核對職涯與關鍵字，可以直接進入簡歷。手機上的重要資訊也應直接可見。</p></div><div class="ab-validation"><h4>我怎麼判斷好不好？</h4><div><span>✓</span> 不操作也能找到簡歷</div><div><span>✓</span> 從能力直達實際案例</div><div><span>✓</span> 分辨我的做法與最終結果</div><p>這三條成立，再評估視覺與互動是否值得保留。</p></div></article></div></section>
-<section class="about-section ux-study" aria-labelledby="ux-study-title">
-<div class="ab-story-heading"><h2 id="ux-study-title">從產品到體驗</h2><p>首頁要同時服務兩種讀者。想快速核對經歷的人可以直接看簡歷，想了解工作方式的人則能選一項能力，沿著說明找到實際案例。</p></div>
-<div class="ab-continuum">
-<article class="ab-narrative-step"><div class="ab-narrative-copy"><h3>切換內容，保留閱讀位置</h3><p>選中能力後，雕塑會放大。我讓姓名、標題起點與兩個按鈕留在原位，讀者的視線可以跟著新的內容走。</p><p>手機直式把文字和操作放在雕塑上方。四種狀態共用足以容納最長內容的空間，短段落下方的留白則把案例連結和說明分開。</p><figure class="devices"><div><span><i></i><b></b></span>桌機左右並排</div><div><span><i></i><b></b></span>手機上下排列</div></figure></div>
-<figure class="ux-demo"><div class="ux-switch" role="group" aria-label="比較首頁文字區"><button type="button" aria-pressed="true">全景</button><button type="button" aria-pressed="false">多維決策力</button></div><div class="ux-view">
+<li class="cv-flow-step"><span class="cv-flow-num" aria-hidden="true">04</span><div class="cv-flow-content"><h3>將測試觀察轉化為產品改善提案</h3><p>將使用流程中的問題整理成三頁 UX 改善提案，搭配 wireframe 表達介面調整構想，並以 GitHub Project 整理後續工作。此為改善建議，未宣稱已由平台採用或上線。</p></div></li></ol><button type="button" class="cv-jump cv-return" data-case-return>查看實作成果 <span aria-hidden="true">←</span></button></div><div class="terms"><div class="tags"><span>#MaiAgent</span><span>#AgentEvaluation</span><span>#UX</span></div></div></section><section class="page inner" id="resume" hidden><div class="cv26">
+<div class="cv-intro"><div><h1>薛仲堯</h1><p class="cv-title">軟體產品與專案管理</p></div><div><p class="cv-lens">設計 <i>×</i> 技術 <i>×</i> 管理</p><p>介面設計與引擎實作的經驗，讓我在規劃專案時，能同時評估使用者需求、技術限制與團隊負荷。主持跨職能會議時，我引導各方比較方案、釐清取捨，讓決策落實到分工與交付。</p></div></div>
+<div class="cv-numbers"><div><strong>約 10 年</strong>軟體與<br>遊戲產業</div><div><strong>約 70 人</strong>最大研發<br>專案規模</div><div><strong>2 位 PM</strong>直接管理<br>與培育</div></div>
+<a class="cv-jump-map" href="#resume-map">查看專業能力地圖 <span aria-hidden="true">↓</span></a>
+<div class="cv-columns"><section class="cv-work"><h2>工作經歷</h2><article><span>2026</span><div><h3>專案經理</h3><small>網資科技</small><p>參與製藥客戶 AI 產品導入，整理 10 個 AI Agent 的驗收要點，釐清跨部門需求，推動追加項目納入後續開發。</p></div></article><article><span>2024–2025</span><div><h3>專案管理主管</h3><small>光跡遊戲</small><p>統籌約 70 人研發專案的版本規劃與跨部門交付。分析工時與目標衝突，提出擴編方案並獲採納，負責 PM 招募、分工與培育。</p></div></article><article><span>2022–2024</span><div><h3>專案管理</h3><small>雷亞遊戲</small><p>協調約 60 人的研發工作，重整約 30 名美術與編劇的量產排程，讓團隊恢復如期交付。</p></div></article><article><span>2018–2022</span><div><h3>技術美術</h3><small>雷亞遊戲</small><p>整合 Unity 介面與動效，優化素材效能，開發 Shader，並用編輯器工具簡化素材查找與替換。</p></div></article><article><span>2016–2018</span><div><h3>介面美術設計師</h3><small>唯數娛樂科技</small><p>規劃介面視覺與互動，與開發人員確認使用者體驗及引擎實作方式。</p></div></article><article><span>2015–2016</span><div><h3>2D 遊戲美術／配樂製作</h3><small>元細胞遊戲</small><p>製作遊戲美術、介面動效、品牌與宣傳素材，並負責遊戲配樂。</p></div></article></section>
+<section id="resume-map" aria-labelledby="cv-map-head"><h2 tabindex="-1" id="cv-map-head">專業能力地圖</h2>
+<p>點選職涯階段，看看哪些能力會亮起。也可以從能力反查，看看它曾用在哪些工作中。</p>
+<div class="cv-explore"><div class="cv-exhibit"><div class="cv-captions" aria-hidden="true"><span>職涯階段</span><span>專業能力</span></div><div class="cv-circuit"><div class="cv-stages" role="group" aria-label="依職涯階段查看"><button type="button" data-kind="stage" data-key="0" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="cvcase0-kblue7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset=".49" stop-color="#ccdbec"/><stop offset="1" stop-color="#7f9fc3"/></linearGradient><linearGradient id="cvcase0-kgold7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".7" stop-color="#e6d4bd"/><stop offset="1" stop-color="#bda689"/></linearGradient><linearGradient id="cvcase0-kedge7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cddbe7"/><stop offset="1" stop-color="#738a9f"/></linearGradient></defs><ellipse cx="40" cy="69" rx="30" ry="3" fill="#a8adb8" opacity=".18"/><g stroke="#8ba3be" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M6 49l34 -15 34 15-34 16z" fill="url(#cvcase0-kgold7)" stroke="#bda689"/><path d="M6 39l34 -15 34 15-34 16z" fill="url(#cvcase0-kblue7)" stroke="#8ba3be"/><path d="M6 29l34 -15 34 15-34 16z" fill="url(#cvcase0-kblue7)" stroke="#8ba3be"/><path d="M22 29l18-8 18 8-18 8Z" fill="#fff" stroke="#87a4c0"/><circle cx="40" cy="29" r="6" fill="url(#cvcase0-kgold7)" stroke="#bda689"/></g></svg>視覺設計</button><button type="button" data-kind="stage" data-key="1" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="cvcase1-kblue7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset=".49" stop-color="#ccdbec"/><stop offset="1" stop-color="#7f9fc3"/></linearGradient><linearGradient id="cvcase1-kgold7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".7" stop-color="#e6d4bd"/><stop offset="1" stop-color="#bda689"/></linearGradient><linearGradient id="cvcase1-kedge7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cddbe7"/><stop offset="1" stop-color="#738a9f"/></linearGradient></defs><ellipse cx="40" cy="69" rx="30" ry="3" fill="#a8adb8" opacity=".18"/><g stroke="#8ba3be" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M6 52l34 -15 34 15-34 16z" fill="url(#cvcase1-kgold7)" stroke="#bda689"/><path d="M16 24l24-12 24 12v23L40 59 16 47z" fill="url(#cvcase1-kblue7)"/><path d="M16 24l24 12 24-12-24-12Z" fill="#eaf4fe"/><path d="M40 36v23M28 18l24 12v12" stroke="#fff"/><path d="M23 34l-4 3 4 6m9-5 4 6-4 2" stroke="#527499" stroke-width="2"/><circle cx="52" cy="42" r="4" fill="url(#cvcase1-kgold7)" stroke="#bda689"/></g></svg>技術美術</button><button type="button" data-kind="stage" data-key="2" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="cvcase2-kblue7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset=".49" stop-color="#ccdbec"/><stop offset="1" stop-color="#7f9fc3"/></linearGradient><linearGradient id="cvcase2-kgold7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".7" stop-color="#e6d4bd"/><stop offset="1" stop-color="#bda689"/></linearGradient><linearGradient id="cvcase2-kedge7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cddbe7"/><stop offset="1" stop-color="#738a9f"/></linearGradient></defs><ellipse cx="40" cy="69" rx="30" ry="3" fill="#a8adb8" opacity=".18"/><g stroke="#8ba3be" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M6 53l34 -15 34 15-34 16z" fill="url(#cvcase2-kblue7)" stroke="#8ba3be"/><path d="M13 47V29l48-16v20Z" fill="url(#cvcase2-kblue7)"/><path d="M23 51l13-7 10 4 14-8" stroke-width="2.3" stroke="#6486a6"/><path d="M21 33l13-4m3 5 16-5" stroke="#fff" stroke-width="3"/><circle cx="23" cy="51" r="4" fill="url(#cvcase2-kgold7)" stroke="#bda689"/><circle cx="46" cy="48" r="4" fill="url(#cvcase2-kgold7)" stroke="#bda689"/><circle cx="60" cy="40" r="5" fill="url(#cvcase2-kgold7)" stroke="#bda689"/></g></svg>專案管理</button><button type="button" data-kind="stage" data-key="3" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="cvcase3-kblue7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset=".49" stop-color="#ccdbec"/><stop offset="1" stop-color="#7f9fc3"/></linearGradient><linearGradient id="cvcase3-kgold7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".7" stop-color="#e6d4bd"/><stop offset="1" stop-color="#bda689"/></linearGradient><linearGradient id="cvcase3-kedge7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cddbe7"/><stop offset="1" stop-color="#738a9f"/></linearGradient></defs><ellipse cx="40" cy="69" rx="30" ry="3" fill="#a8adb8" opacity=".18"/><g stroke="#8ba3be" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M6 52l34 -15 34 15-34 16z" fill="url(#cvcase3-kblue7)" stroke="#8ba3be"/><path d="M20 46 40 34l20 12-20 10z" stroke="#6d89a8" stroke-width="2"/><path d="M30 34q0-19 20 0q-10 7-20 0z" fill="url(#cvcase3-kgold7)"/><circle cx="40" cy="21" r="7" fill="url(#cvcase3-kgold7)" stroke="#bda689"/><path d="M9 47q0-19 20 0q-10 7-20 0z" fill="url(#cvcase3-kblue7)"/><circle cx="19" cy="34" r="7" fill="url(#cvcase3-kblue7)" stroke="#7994b3"/><path d="M51 47q0-19 20 0q-10 7-20 0z" fill="url(#cvcase3-kblue7)"/><circle cx="61" cy="34" r="7" fill="url(#cvcase3-kblue7)" stroke="#7994b3"/></g></svg>團隊管理</button><button type="button" data-kind="stage" data-key="4" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="cvcase4-kblue7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset=".49" stop-color="#ccdbec"/><stop offset="1" stop-color="#7f9fc3"/></linearGradient><linearGradient id="cvcase4-kgold7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".7" stop-color="#e6d4bd"/><stop offset="1" stop-color="#bda689"/></linearGradient><linearGradient id="cvcase4-kedge7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cddbe7"/><stop offset="1" stop-color="#738a9f"/></linearGradient></defs><ellipse cx="40" cy="69" rx="30" ry="3" fill="#a8adb8" opacity=".18"/><g stroke="#8ba3be" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M6 53l34 -15 34 15-34 16z" fill="url(#cvcase4-kgold7)" stroke="#bda689"/><path d="M6 44l34 -15 34 15-34 16z" fill="url(#cvcase4-kblue7)" stroke="#8ba3be"/><path d="M17 43l23 10 23-10M40 53V40" stroke="#6d89a8" stroke-width="2"/><circle cx="17" cy="43" r="4" fill="url(#cvcase4-kblue7)" stroke="#7994b3"/><circle cx="63" cy="43" r="4" fill="url(#cvcase4-kblue7)" stroke="#7994b3"/><path d="M40 7Q43 25 60 28Q43 31 40 49Q37 31 20 28Q37 25 40 7Z" fill="url(#cvcase4-kgold7)" stroke="#b99b72"/><circle cx="60" cy="14" r="4" fill="url(#cvcase4-kblue7)" stroke="#7994b3"/></g></svg>AI 導入</button></div>
+<svg class="cv-fibers" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="cv-choices" role="group" aria-label="依專業能力查找"><button type="button" data-kind="skill" data-key="0" aria-pressed="false">UI／UX 設計</button><button type="button" data-kind="skill" data-key="1" aria-pressed="true">技術整合</button><button type="button" data-kind="skill" data-key="2" aria-pressed="false">需求與規格分析</button><button type="button" data-kind="skill" data-key="3" aria-pressed="false">專案排程與交付</button><button type="button" data-kind="skill" data-key="4" aria-pressed="false">資源與風險評估</button><button type="button" data-kind="skill" data-key="5" aria-pressed="false">會議主持與引導</button><button type="button" data-kind="skill" data-key="6" aria-pressed="false">利害關係人協調</button><button type="button" data-kind="skill" data-key="7" aria-pressed="false">流程與工具改善</button><button type="button" data-kind="skill" data-key="8" aria-pressed="false">招募與人才培育</button><button type="button" data-kind="skill" data-key="9" aria-pressed="false">AI 應用與驗收</button></div>
+</div></div><span class="cv-announcement" role="status"></span></div></section>
+<aside class="cv-side"><h2>學歷</h2><p>國立中興大學<br>生命科學學士</p><h2>語言與工具</h2><div class="tool-groups languages"><div><b>英文</b><span>能閱讀技術文件與研究文獻，以英文訊息及信件溝通。口說可進行日常對話。</span></div><div><b>日文</b><span>初級，可進行簡單日常對話。</span></div></div><div class="tool-groups"><div><b>專案與協作</b><span>Wrike、Trello、GanttPRO</span></div><div><b>開發與版本管理</b><span>GitLab、GitHub、Git、Unity</span></div><div><b>AI 工具</b><span>ChatGPT、Claude、Gemini</span></div><div><b>設計</b><span>Photoshop</span></div></div></aside></div></div></section><section class="page inner" id="about" hidden><div class="ab-opening">
+<div class="ab-opening-copy"><h1>把履歷裡的經歷，<br>變成看得見的判斷。</h1><p>跨產業發展時，履歷中的職務與經歷，往往難以充分傳達其中可跨域運用的專業能力。我希望透過互動式作品集，串聯能力、思考過程與實際成果，讓不同產業的讀者也能理解並評估我的專業價值。</p></div>
+<div class="folio-layers" aria-hidden="true">
+<div class="folio-page folio-back"><i></i><i></i><i></i></div><div class="folio-page folio-mid"><i></i><i></i><i></i></div>
+<div class="folio-page folio-front"><div class="folio-bar"><i></i><i></i><i></i></div><div class="folio-objects"><img src="./assets/gallery/understand.jpg" alt="" width="1024" height="1024"><img src="./assets/gallery/decide.jpg" alt="" width="1024" height="1024"><img src="./assets/gallery/deliver.jpg" alt="" width="1024" height="1024"></div></div></div></div>
+<section class="about-section journey">
+<div class="build-lead"><p>我把<span>帶領研發團隊的方法</span>，<br>用在與 AI 一起做網站的過程中。</p><p>每一輪，我先決定要驗證什麼，請 AI 做出可操作的版本，再依實際閱讀與操作的結果，決定哪些保留、哪些重做。</p></div>
+<section class="phase phase-pair">
+<div><h2>規劃與原型</h2>
+<p>我選擇互動網頁，讓讀者自己決定要看多深。和 AI 比較實作方案後，我決定用 GitHub Pages 發布。</p>
+<p>我把解決問題的能力連到工作案例，也保留直達簡歷的入口。先請 AI 用暫代內容做出原型，試走這兩條路徑。</p></div>
+<div class="path-study"><div><h3>快速核對經歷</h3><div class="folio-route"><a href="#home">首頁</a><i></i><a href="#resume">個人簡歷</a></div></div><div><h3>深入了解判斷</h3><div class="folio-route"><a href="#home">首頁</a><i></i><a href="#cases">工作案例</a><i></i><a href="#case-2">產能評估案例</a></div></div></div>
+</section>
+<section class="phase"><h2>設計與迭代</h2>
+<p>我請 AI 用同一份內容試做不同版面，先選定主視覺，再逐頁調整圖文和動態。反覆出現的設計問題，則整理成全站共用的規則。</p>
+<div class="design-pair">
+<article><h3>切換內容，保留閱讀位置</h3><p>手機直式先為最長的說明預留空間。切換能力時，標題和按鈕留在原位，讀者不用重新找下一步。</p><figure class="ux-demo"><div class="ux-switch" role="group" aria-label="比較首頁文字區"><button type="button" aria-pressed="true">全景</button><button type="button" aria-pressed="false">多維決策力</button></div><div class="ux-view">
 <div class="ux-frame" aria-hidden="false"><b>在經歷中累積<em>判斷力</em>，<br>在未知中推進<em>關鍵行動</em></b><p>即使沒有既定解法，也能釐清關鍵、衡量取捨，將判斷轉化為具體行動。這套能力在不同工作中持續發展，也讓我能在新的領域做出貢獻。</p><div class="ux-pair"><a href="#cases">探索工作案例 ↗</a><a href="#resume">個人簡歷 ↗</a></div></div>
 <div class="ux-frame" aria-hidden="true" inert><b>看清全局，找到解法</b><p>以目標與限制比較不同方案，衡量品質、資源與時程的影響，把分析結果轉化成可供決策的建議。</p><a href="#case-2">看案例：以產能數據促成里程碑調整</a><div class="ux-pair"><a href="#skill-decision">查看工作方法 ↗</a><button type="button">返回全景 ←</button></div></div>
-</div><figcaption>首頁文字區示意。切換上方選項，比較標題與按鈕的位置。</figcaption></figure></article>
-<article class="ab-narrative-step"><div class="ab-narrative-copy"><h3>設計如何持續迭代</h3><p>最初我用藍字標出能力名稱。下方選單已經標明選取項目，上方重複的藍字反而容易被當成連結。我移除了這行字，讓標題直接接上說明。</p><p>同樣的原則也用在導覽上。我把網站本身的設計選擇放在這裡，讓讀者能直接對照介面與決策。</p></div>
-<div><figure class="ui-insight"><figcaption>能力說明區的版面調整示意</figcaption><div class="compare-strip"><div><small>調整前</small><span style="color:#205bc0">多維決策力</span><b>看清全局，找到解法</b><i></i><span style="color:#205bc0">看案例</span></div><div><small>調整後</small><b>看清全局，找到解法</b><i></i><span style="color:#205bc0;margin-top:auto">看案例</span></div></div><div class="ink-key"><span>正文</span><span>操作</span><span>首頁關鍵詞</span></div></figure><dl class="ux-change"><div><dt>主標</dt><dd>兩個關鍵詞從連結藍改成深香檳金，單獨強調個人主張。</dd></div><div><dt>案例</dt><dd>原本緊跟段落的連結移到說明區底部，三項能力都在同一處提供延伸閱讀。</dd></div><div><dt>操作</dt><dd>全景拿掉重複的工作方法入口。選中能力後，同一位置改為「查看工作方法」，直接連到對應段落。</dd></div></dl></div></article></div></section>
-<section class="about-section"><h2>我與 AI 的協作</h2><div class="review-story"><h3>為什麼刪掉兩段內容，還要再改一次標題？</h3><p>製作「工作方法」時，我分兩輪檢查 AI 協助整理的頁面。第一輪處理內容重複，第二輪才發現，讀者光看標題仍然很難掌握每段的重點。</p></div>
-<ol class="review-path" aria-label="工作方法頁的兩輪修正"><li><strong>察覺落差</strong><p>逐段看都有道理，連起來讀卻太長。讀到跨域學習之前，還要再看一次案例和能力分類。</p></li><li><strong>定位問題</strong><p>我對照各頁的用途。工作案例已經說明實際做法，簡歷也有能力地圖，這兩段讓讀者離開了原本的思考脈絡。</p></li><li><strong>引導修正</strong><p>我請 AI 移除重複段落，保留四項協作能力。第二輪再把「從思考走進工作現場」改為「團隊協作，讓不同專業共同推進」。</p></li><li><strong>驗證成果</strong><p>檢查方式很簡單。跳過內文，只看標題，能否說出每段在談哪項能力、要解決什麼問題？</p></li></ol>
-<details class="review-roles"><summary>查看各階段的協作分工</summary><table class="ownership"><thead><tr><th scope="col">階段</th><th scope="col">我的決定</th><th scope="col">AI 協助</th></tr></thead><tbody><tr><th scope="row">定位</th><td>以求職為目標，優先呈現工作判斷與成果。</td><td>整理經歷，提出不同的敘事方向。</td></tr><tr><th scope="row">架構</th><td>保留直接查找與能力探索兩條路徑。</td><td>整理分類，製作可切換的原型。</td></tr><tr><th scope="row">設計</th><td>移除重複的能力名稱，固定切換時的按鈕位置。</td><td>實作版面、動態和手機直式配置。</td></tr><tr><th scope="row">驗收</th><td>比對各版的閱讀順序、用色和操作，決定保留哪些改動。</td><td>檢查連結與版面，依回饋修正。</td></tr></tbody></table></details></section><section class="about-section about-documents"><h2>產品開發實錄</h2><p class="intro" style="margin-top:10px">依網站實際製作歷程整理，從選擇產品形式、定義功能，到檢查設計調整。展開摘要，或前往 Google 文件閱讀完整內容。</p><div class="doc-list"><details><summary>產品決策提案</summary><p class="keywords">方案比較、投入順序、成效驗證</p><p>為什麼保留履歷，另外投入時間製作互動網站？</p><div class="doc-excerpt" aria-label="產品決策提案摘要"><div><strong>閱讀需求</strong><p>招募者需要核對經歷，主管則需要知道我如何做出建議、誰負責最後決策。</p></div><div><strong>方案取捨</strong><p>比較 PDF、Notion 與互動網站的閱讀路徑、維護成本和介面控制。</p></div><div><strong>決策</strong><p>優先完成簡歷和案例的直接入口，再加入能力探索。以查找時間和判斷正確性檢驗成效。</p></div></div><div class="record-links"><a href="https://docs.google.com/document/d/10owRgmKcoheNeTcH_U15rh7W_2y9Bew3eCA8d0hfuJE/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟產品決策提案">開啟完整 Google 文件 ↗</a></div></details><details><summary>功能需求規格</summary><p class="keywords">狀態切換、操作規則、驗收條件</p><p>以首頁為例，說明讀者如何從三項能力進入對應案例與工作方法。</p><div class="doc-excerpt" aria-label="功能需求規格摘要"><div><strong>狀態</strong><p>全景和三種特寫共用操作列。重按選取項目回到全景，選取其他能力則直接切換。</p></div><div><strong>互動</strong><p>定義滑動方向、手勢門檻、鍵盤與焦點回復，處理滑動後誤觸。</p></div><div><strong>驗收</strong><p>核對六個目的地，檢查不同裝置的換行、垂直捲動與主次按鈕位置。</p></div></div><div class="record-links"><a href="https://docs.google.com/document/d/13CaLw9DFypRucEinF05QnSw2d7kiDIwoYbEFVJEpU0o/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟功能需求規格">開啟完整 Google 文件 ↗</a></div></details><details><summary>設計迭代與驗收紀錄</summary><p class="keywords">介面前後對照、視覺層級、驗收證據</p><p>追溯首頁從資訊重複、切換位移到固定操作位置的過程。</p><div class="doc-excerpt" aria-label="設計迭代與驗收紀錄摘要"><div><strong>發現問題</strong><p>重複的藍色名稱容易被誤認為連結，段落長度也會影響操作位置。</p></div><div><strong>調整</strong><p>移除重複名稱，將案例連結固定在說明區末行，保留選單的選取狀態。</p></div><div><strong>驗證範圍</strong><p>列出對齊版本的桌面量測值，並將後續改動、手機與初次讀者測試分開記錄。</p></div></div><div class="record-links"><a href="https://docs.google.com/document/d/1N_H8JxO1DZWJKJlCQZWflnMzGA-occ7qt6-KFheU070/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟設計迭代與驗收紀錄">開啟完整 Google 文件 ↗</a></div></details></div></section></section></main><footer class="footer" hidden><button class="footer-top" type="button">回到頂部 <span aria-hidden="true">↑</span></button></footer></div><dialog id="contact-dialog" aria-labelledby="contact-title"><form method="dialog"><button class="dialog-close" aria-label="關閉">×</button></form><h2 id="contact-title">聯絡與履歷</h2><div class="contact-options"><div><span>LinkedIn</span><button type="button" disabled>個人頁面（待補）</button></div><div><span>正式履歷</span><button type="button" disabled>下載履歷（待補）</button></div></div></dialog><script>
+</div><figcaption>切換「全景」與「多維決策力」，比較按鈕的位置。</figcaption></figure></article>
+<article><h3>哪些字看起來可以點？</h3><p>藍色的能力名稱容易被誤認為連結。我移除重複的名稱，把藍色留給操作，改用深金色強調首頁主張。</p><figure class="ui-insight"><figcaption>能力說明區的版面調整示意</figcaption><div class="compare-strip"><div><small>調整前</small><span style="color:#205bc0">多維決策力</span><b>看清全局，找到解法</b><i></i><span style="color:#205bc0">看案例</span></div><div><small>調整後</small><b>看清全局，找到解法</b><i></i><span style="color:#205bc0;margin-top:auto">看案例</span></div></div><div class="ink-key"><span>正文</span><span>操作</span><span>首頁關鍵詞</span></div></figure></article>
+</div></section>
+<section class="phase phase-pair"><div><h2>完稿與驗收</h2>
+<p>每完成一區，我就換上正式內容，逐項核對 AI 整理的文字。以產能評估為例，我負責分析與建議，調整里程碑則由主管拍板。</p>
+<p>最後，我會請 AI 協助檢查手機與桌機版面，再以初次造訪者的角度試讀。只看標題，找得到想看的案例嗎？哪些步驟可以省掉？</p></div>
+<svg class="build-diagram" viewBox="0 0 340 164" aria-hidden="true" focusable="false">
+<defs><linearGradient id="journey2" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4edf5"/></linearGradient></defs>
+<g transform="translate(22 22)">
+<rect x="0" y="3" width="218" height="119" rx="8" fill="#a2b1c0" opacity=".45"/>
+<rect width="218" height="119" rx="8" fill="url(#journey2)" stroke="#b4c3ce"/>
+<path d="M1 19H217" stroke="#ced9e2"/><path d="M12 10h22m95 0h13m7 0h13m7 0h13m7 0h15" stroke="#91a1b1" stroke-width="3" stroke-linecap="round"/>
+<path d="M16 48h43m-43 11h52" stroke="#3d4e61" stroke-width="6"/><path d="M61 48h21M70 59h21" stroke="#98733f" stroke-width="6"/>
+<path d="M16 72h72m-72 6h53" stroke="#a9b9c8" stroke-width="2"/>
+<rect x="16" y="89" width="36" height="10" rx="5" fill="#205bc0"/><path d="M60 94h22" stroke="#3d4e61" stroke-width="2"/>
+<clipPath id="journey2clip124_0"><circle cx="124" cy="66" r="17"/></clipPath><image x="107" y="49" width="34" height="34" href="./assets/gallery/understand.jpg" clip-path="url(#journey2clip124_0)" /><clipPath id="journey2clip124_1"><circle cx="155.45" cy="58.86" r="17"/></clipPath><image x="138.45" y="41.86" width="34" height="34" href="./assets/gallery/decide.jpg" clip-path="url(#journey2clip124_1)" /><clipPath id="journey2clip124_2"><circle cx="186.9" cy="66" r="17"/></clipPath><image x="169.9" y="49" width="34" height="34" href="./assets/gallery/deliver.jpg" clip-path="url(#journey2clip124_2)" />
+<path d="M111 96h24m7 0h24m7 0h24" stroke="#a9b9c8" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(229 31)"><rect width="65" height="121" rx="10" stroke="#627485" stroke-width="3" fill="url(#journey2)"/><path d="M25 6h15" stroke="#627485" stroke-width="3" stroke-linecap="round"/><path d="M9 23h40M9 31h46" stroke="#435567" stroke-width="4"/><path d="M9 42h44M9 47h33" stroke="#a9b9c8" stroke-width="2"/><rect x="9" y="54" width="27" height="8" rx="4" fill="#205bc0"/><clipPath id="journey2clip16_0"><circle cx="16" cy="87" r="9"/></clipPath><image x="7" y="78" width="18" height="18" href="./assets/gallery/understand.jpg" clip-path="url(#journey2clip16_0)" /><clipPath id="journey2clip16_1"><circle cx="32.650000000000006" cy="83.22" r="9"/></clipPath><image x="23.650000000000006" y="74.22" width="18" height="18" href="./assets/gallery/decide.jpg" clip-path="url(#journey2clip16_1)" /><clipPath id="journey2clip16_2"><circle cx="49.300000000000004" cy="87" r="9"/></clipPath><image x="40.300000000000004" y="78" width="18" height="18" href="./assets/gallery/deliver.jpg" clip-path="url(#journey2clip16_2)" /><path d="M10 106h45" stroke="#a9b9c8" stroke-width="4"/></g>
+</svg></section></section>
+<section class="about-section about-documents"><h2>產品開發實錄</h2><p class="intro" style="margin-top:10px">展開摘要，或到 Google 文件查看完整的規劃與驗收紀錄。</p><div class="doc-list"><details><summary><span class="doc-title">產品決策提案</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">方案比較、投入順序、成效驗證</p><p>為什麼保留履歷，另外投入時間製作互動網站？</p><div class="doc-excerpt" aria-label="產品決策提案摘要"><div><strong>閱讀需求</strong><p>招募者需要核對經歷，主管則需要知道我如何做出建議、誰負責最後決策。</p></div><div><strong>方案取捨</strong><p>比較 PDF、Notion 與互動網站的閱讀路徑、維護成本和介面控制。</p></div><div><strong>決策</strong><p>優先完成簡歷和案例的直接入口，再加入能力探索。以查找時間和判斷正確性檢驗成效。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/10owRgmKcoheNeTcH_U15rh7W_2y9Bew3eCA8d0hfuJE/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟產品決策提案">開啟完整 Google 文件 ↗</a></div></div></div></details><details><summary><span class="doc-title">功能需求規格</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">狀態切換、操作規則、驗收條件</p><p>以首頁為例，說明讀者如何從三項能力進入對應案例與工作方法。</p><div class="doc-excerpt" aria-label="功能需求規格摘要"><div><strong>狀態</strong><p>全景和三種特寫共用操作列。重按選取項目回到全景，選取其他能力則直接切換。</p></div><div><strong>互動</strong><p>定義滑動方向、手勢門檻、鍵盤與焦點回復，處理滑動後誤觸。</p></div><div><strong>驗收</strong><p>核對六個目的地，檢查不同裝置的換行、垂直捲動與主次按鈕位置。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/13CaLw9DFypRucEinF05QnSw2d7kiDIwoYbEFVJEpU0o/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟功能需求規格">開啟完整 Google 文件 ↗</a></div></div></div></details><details><summary><span class="doc-title">設計迭代與驗收紀錄</span></summary><div class="doc-drawer"><div class="doc-copy"><p class="keywords">介面前後對照、視覺層級、驗收證據</p><p>追溯首頁從資訊重複、切換位移到固定操作位置的過程。</p><div class="doc-excerpt" aria-label="設計迭代與驗收紀錄摘要"><div><strong>發現問題</strong><p>重複的藍色名稱容易被誤認為連結，段落長度也會影響操作位置。</p></div><div><strong>調整</strong><p>移除重複名稱，將案例連結固定在說明區末行，保留選單的選取狀態。</p></div><div><strong>驗證範圍</strong><p>列出對齊版本的桌面量測值，並將後續改動、手機與初次讀者測試分開記錄。</p></div></div><div class="record-links"><a class="inline-link" href="https://docs.google.com/document/d/1N_H8JxO1DZWJKJlCQZWflnMzGA-occ7qt6-KFheU070/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="在 Google 文件開啟設計迭代與驗收紀錄">開啟完整 Google 文件 ↗</a></div></div></div></details></div></section></section></main><footer class="footer" hidden><button class="footer-top" type="button">回到頂部 <span aria-hidden="true">↑</span></button></footer></div><dialog id="contact-dialog" aria-labelledby="contact-title"><form method="dialog"><button class="dialog-close" aria-label="關閉">×</button></form><h2 id="contact-title">聯絡與履歷</h2><div class="contact-options"><div><span>LinkedIn</span><button type="button" disabled>個人頁面（待補）</button></div><div><span>正式履歷</span><button type="button" disabled>下載履歷（待補）</button></div></div></dialog><script>
 
 (()=>{const q=(s,p=document)=>p.querySelector(s),qa=(s,p=document)=>[...p.querySelectorAll(s)],stage=q('#stage'),nodes=qa('.sculpture-node',stage),tabs=qa('.dock-tab'),names=['logic','decision','execution'],caps=['understand','decide','deliver'],reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let active=0,focused=false,current='home',goHomeTop=false;const positions=new Map();
@@ -2710,7 +2899,20 @@ methodChoices.forEach((button,index)=>{
  chooseMethod(dest,'',true);methodChoices[dest].focus({preventScroll:true})
  });
 });
-function route(initial=false){if(!initial)positions.set(current,scrollY);let id=location.hash.slice(1)||'home';if(id==='main'){q('#main').focus();return}let resumeMap=id==='resume-map',methodAnchor=['skill-logic','skill-decision','skill-execution'].includes(id);let page=resumeMap?'resume':methodAnchor?'learning':id;if(!document.getElementById(page)?.classList.contains('page'))page='home';q('footer.footer').hidden=page==='home';qa('.page').forEach(x=>x.hidden=x.id!==page);const fromHome=!initial&&current==='home';current=page;if(methodAnchor)chooseMethod(0,fromHome?id:'');else if(page==="learning")chooseMethod(Math.max(0,methodChoices.findIndex(el=>el.tabIndex===0)));const nav=page.startsWith('case-')?'cases':(page==='agent'||page==='stock-tool')?'lab':page.startsWith('skill-')?'learning':page;qa('nav a').forEach(a=>{if(a.hash==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home'&&goHomeTop){positions.set('home',0);goHomeTop=false}requestAnimationFrame(()=>{if(resumeMap){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial)target.querySelector('h2').focus({preventScroll:true})}else if(methodAnchor){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial){target.tabIndex=-1;target.focus({preventScroll:true})}}else window.scrollTo({top:positions.get(page)||0,behavior:'instant'});if(!initial&&!resumeMap&&!methodAnchor){const heading=q('#'+page+' h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}})}
+function revealPageContent(page){
+ if(!page.matches('#learning,#cases,.case-detail')||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+ for(const block of page.children){
+  if(block.hidden||block.matches('.back,footer'))continue;
+  block.dataset.entry=block.matches('.collection-intro,.cv-heading')?'first':
+    block.matches('.method-picker,.recruit-featured,.cv-tabs')?'second':'last';
+ }
+}
+function finishPageEntry(e){
+ if(e.animationName==='methodReveal'&&e.target.hasAttribute('data-entry'))delete e.target.dataset.entry;
+}
+document.addEventListener('animationend',finishPageEntry);
+document.addEventListener('animationcancel',finishPageEntry);
+function route(initial=false){if(!initial)positions.set(current,scrollY);let id=location.hash.slice(1)||'home';if(id==='main'){q('#main').focus();return}let resumeMap=id==='resume-map',methodAnchor=['skill-logic','skill-decision','skill-execution'].includes(id);let page=resumeMap?'resume':methodAnchor?'learning':id;if(!document.getElementById(page)?.classList.contains('page'))page='home';q('footer.footer').hidden=page==='home';qa('.page').forEach(x=>x.hidden=x.id!==page);const entered=initial||current!==page;const fromHome=!initial&&current==='home';current=page;if(methodAnchor)chooseMethod(0,fromHome?id:'');else if(page==="learning")chooseMethod(Math.max(0,methodChoices.findIndex(el=>el.tabIndex===0)));if(entered)revealPageContent(document.getElementById(page));const nav=page.startsWith('case-')?'cases':(page==='agent'||page==='stock-tool')?'lab':page.startsWith('skill-')?'learning':page;qa('nav a').forEach(a=>{if(a.hash==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home'&&goHomeTop){positions.set('home',0);goHomeTop=false}requestAnimationFrame(()=>{if(resumeMap){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial)target.querySelector('h2').focus({preventScroll:true})}else if(methodAnchor){const target=document.getElementById(id);target.scrollIntoView({block:'start'});if(!initial){target.tabIndex=-1;target.focus({preventScroll:true})}}else window.scrollTo({top:positions.get(page)||0,behavior:'instant'});if(!initial&&!resumeMap&&!methodAnchor){const heading=q('#'+page+' h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}})}
 
 const demoButtons=qa('.ux-switch button'),demoFrames=qa('.ux-frame');
 function demoState(index){
@@ -2770,45 +2972,31 @@ qa('.brand').forEach(link=>link.addEventListener('click',()=>{goHomeTop=true;set
 
 
 (function(){
- const root=document.querySelector('#resume .museum-map');if(!root)return;
- const jobs=[...root.querySelectorAll('[data-job]')],skills=[...root.querySelectorAll('[data-skill]')];
- const status=root.querySelector('#museum-selection'),related=root.querySelector('#museum-related'),evidence=root.querySelector('#museum-evidence');
- const relations=[[0,3],[0,1,2,3],[0,1,2,3],[1,2,3,4],[2,3,4]];
- const jobNotes=[
-  ['從介面設計看資訊層級，先區分使用者當下需要知道什麼、下一步要做什麼。'],
-  ['在企劃、工程與美術之間對齊實作方案，並用工具和流程改善製作方式。'],
-  ['把作品集的閱讀分成兩層：首頁先定位能力，案例頁再展開判斷依據。'],
-  ['重整約 30 人的量產管理，前移跨組風險處理，恢復如期交付並逐步累積產能。'],
-  ['直接管理 2 位 PM，同時統籌版本目標、人力與風險。']
- ];
- const skillNotes=[
-  ['從介面設計到作品集規劃，我都先想讀者要完成什麼，再決定資訊的先後順序。'],
-  ['做技術美術時，讓企劃、工程與美術對齊實作；做 PM 時，釐清平台必要條件，協調替代方案並通過驗收。'],
-  ['大型功能產能不足時，依統一格式向組長取數，比對剩餘工作、產能與品質風險；主管採納調整里程碑的建議。'],
-  ['與不同職能一起把緊急事件的通知與追蹤整理成流程，後續也推廣到其他專案。'],
-  ['規劃獨立開發分支，讓跨月功能與日常版本能並行推進。']
- ];
- const jobLabel=n=>n.querySelector('span:last-child').textContent;
- const skillLabel=n=>n.querySelector('strong').textContent;
- function paint(list,active,source){list.forEach((button,j)=>{const lit=active.includes(j);button.setAttribute('aria-pressed',String(lit));button.classList.toggle('museum-lit',lit);button.classList.toggle('museum-source',j===source);});}
- function show(kind,i){
-  const byJob=kind==='job', activeJobs=byJob?[i]:relations.map((v,j)=>v.includes(i)?j:-1).filter(j=>j>=0),activeSkills=byJob?relations[i]:[i];
-  paint(jobs,activeJobs,byJob?i:-1);paint(skills,activeSkills,byJob?-1:i);
-  status.textContent=(byJob?jobLabel(jobs[i]):skillLabel(skills[i]))+(byJob?' 的相關能力':' 的相關職務');
-  related.textContent=(byJob?'':skills[i].querySelector('small').textContent+' · ')+(byJob?activeSkills.map(j=>skillLabel(skills[j])):activeJobs.map(j=>jobLabel(jobs[j]))).join('、');
-  const [note]=byJob?jobNotes[i]:skillNotes[i];
-  const coreNames=['邏輯統整力','多維決策力','系統化執行力'],corePaths=['logic','decision','execution'];
-  const matches=[[0],[0,1],[1],[0,2],[2]];
-  root.querySelector('#core-links').replaceChildren(...coreNames.flatMap((name,k)=>{
-    if(!activeSkills.some(j=>matches[j].includes(k)))return [];
-    const a=document.createElement('a');a.href='#skill-'+corePaths[k];a.textContent=name+' ↗';return [a];
-  }));
-  evidence.textContent=note;
-  root.dataset.mode=kind;
+ const root=document.getElementById('resume-map');
+ const controls=Array.from(root.querySelectorAll('button[data-kind]'));
+ const facts=[[0,0],[0,1],[1,0],[1,1],[1,7],[2,3],[2,5],[2,4],[2,1],[2,2],[2,6],[2,7],[3,4],[3,5],[3,8],[4,2],[4,6],[4,9]].map(([stage,skill])=>({stage:String(stage),skill:String(skill)}));
+ const wires=root.querySelector(".cv-fibers"),status=root.querySelector(".cv-announcement");
+ function choose(btn) {
+   const kind=btn.dataset.kind;
+   const selected=facts.filter(el=>el[kind]===btn.dataset.key);
+   wires.setAttribute('data-source',kind);
+   wires.textContent='';
+   selected.forEach(f=>{
+     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+     const y=10+20*Number(f.stage),z=5+10*Number(f.skill);
+     path.setAttribute('d','M0 '+y+' C52 '+y+' 48 '+z+' 100 '+z);
+     path.setAttribute('pathLength','1');
+     wires.appendChild(path);
+   });
+   controls.forEach(control=>{
+     control.setAttribute('aria-pressed',String(control===btn));
+     const axis=control.dataset.kind;
+     control.classList.toggle('linked',axis!==kind&&selected.some(f=>f[axis]===control.dataset.key));
+   });
+   status.textContent=btn.textContent+"："+controls.filter(c=>c.classList.contains("linked")).map(c=>c.textContent).join("、");
  }
- jobs.forEach((button,i)=>button.addEventListener('click',()=>show('job',i)));
- skills.forEach((button,i)=>button.addEventListener('click',()=>show('skill',i)));
- show('job',3);
+ controls.forEach(btn=>btn.addEventListener('click',()=>choose(btn)));
+ choose(controls.find(btn=>btn.getAttribute('aria-pressed')==='true'));
 })();
 
 (()=>{
@@ -2820,5 +3008,46 @@ qa('.brand').forEach(link=>link.addEventListener('click',()=>{goHomeTop=true;set
   page.querySelector('[data-case-jump]').addEventListener('click',()=>select(tabs[1],true));
   page.querySelector('[data-case-return]').addEventListener('click',()=>select(tabs[0],true));
  });
+})();
+</script><script>
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('#about .doc-list details').forEach(doc => {
+    const handle = doc.querySelector('summary');
+    const drawer = doc.querySelector('.doc-drawer');
+    const copy = drawer.firstElementChild;
+    let slide, shift;
+    function settle(open) {
+      doc.open = open;
+      doc.classList.remove('doc-closing');
+      if (slide) {
+        slide.onfinish = null;
+        slide.cancel();
+        shift.cancel();
+        slide = shift = null;
+      }
+    }
+    handle.addEventListener('click', event => {
+      if (!drawer.animate || motion.matches) {
+        if (slide) settle(!doc.classList.contains('doc-closing'));
+        return;
+      }
+      event.preventDefault();
+      const opening = !doc.open || doc.classList.contains('doc-closing');
+      const height = doc.open ? drawer.getBoundingClientRect().height : 0;
+      const offset = doc.open ? getComputedStyle(copy).transform : 'translateY(-16px)';
+      settle(true);
+      doc.classList.toggle('doc-closing', !opening);
+      const timing = { duration: 360, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' };
+      slide = drawer.animate([
+        {height: height + 'px'},
+        {height: (opening ? copy.getBoundingClientRect().height : 0) + 'px'}
+      ], timing);
+      shift = copy.animate([
+        {transform:offset}, {transform:opening ? 'translateY(0)' : 'translateY(-16px)'}
+      ], timing);
+      slide.onfinish = () => settle(opening);
+    });
+  });
 })();
 </script></body></html>
