@@ -2889,22 +2889,4 @@ if(box.classList.contains('constellation')){
 }
 });
 })();
-</script><script>
-if(location.search.includes('layoutcheck=practice')&&window===top){
-const shell=document.createElement('div'),frame=document.createElement('iframe'),report=document.createElement('div');
-shell.style='position:fixed;inset:0;overflow:auto;background:#ddd;color:black;z-index:999999;font:14px sans-serif';shell.append(report,frame);document.body.append(shell);frame.style='display:block;border:none;height:840px';
-frame.onload=async()=>{
-const w=frame.contentWindow,d=frame.contentDocument,q=s=>d.querySelector(s),go=async id=>{w.location.hash=id;await new Promise(r=>setTimeout(r,110))},log=[];
-await d.fonts.ready;
-for(let width of [320,360,390,430,768,1024,1440]){
-frame.width=width;await go('home');let a=q('#hero-story'),b=q('#hero-resume'),r=x=>x.getBoundingClientRect();
-const test=()=>{if(d.documentElement.scrollWidth>w.innerWidth)log.push(width+' overflow '+w.location.hash)};
-test();if(r(b).right>w.innerWidth||Math.abs(r(b).top-r(a).top)>12||r(a).right>r(b).left)log.push(width+' cta');
-let y=q('.hero-actions').offsetTop;for(let button of d.querySelectorAll('.dock-tab')){button.click();test();if(q('.hero-actions').offsetTop!==y)log.push(width+' shift')};q('#back-panorama').click();
-await go('about');test();if(r(q('.ux-pair a:nth-child(2)')).top-r(q('.ux-pair a')).top>20)log.push(width+' demo');await go('lab');test();
-if(q('#about').hidden||r(q('#lab')).top<0)log.push(width+' lab');
-for(let id of ['agent','stock-tool']){await go(id);test();q('#'+id+' .back').click();await new Promise(r=>setTimeout(r,110));if(q('#about').hidden||r(q('#lab a[href="#'+id+'"]')).top>w.innerHeight)log.push(width+' '+id)}
-}
-frame.width=390;await go('home');report.textContent='DONE '+JSON.stringify(log);
-};frame.src='./?practice-test=24#home';}
 </script></body></html>
