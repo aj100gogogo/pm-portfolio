@@ -2131,9 +2131,9 @@ header.top .brand{gap:8px}
 #about .phase h3{font-size:17px;font-weight:500;color:var(--ink);line-height:1.5;margin:0 0 7px}
 #about .phase-pair p+p{margin-top:12px}
 #about .phase>p{max-width:48em}
-#about .path-study{background:linear-gradient(#e8eff5,transparent);padding:24px 6% 10px;border-radius:18px}
-#about .path-study>div+div{margin-top:21px}
-#about .path-study .folio-route{padding-top:0;margin:0}
+
+
+
 #about .design-pair{align-items:start;margin-top:26px}
 #about .design-pair article{min-width:0;display:grid;grid-template-rows:auto 1fr auto}
 #about .design-pair article>p{margin-bottom:16px}
@@ -2150,8 +2150,8 @@ header.top .brand{gap:8px}
 #about .build-lead{gap:10px}
 #about .build-lead p:first-child{font-size:clamp(17px,5vw,21px)}
 #about .design-pair{gap:30px;margin-top:22px}
-#about .path-study{padding:18px 14px 0}
-#about .path-study>div+div{margin-top:14px}
+
+
 #about .build-diagram{max-width:315px}
 }
 #about .doc-list .doc-drawer{overflow:hidden}
@@ -2175,18 +2175,18 @@ header.top .brand{gap:8px}
 #about .about-section{border:0;margin-top:clamp(54px,6.5vw,88px);padding:0}
 #about .about-section h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;line-height:1.3;margin:0}
 #about .folio-map h3,#about .ab-narrative-copy h3{font-size:clamp(19px,1.8vw,22px);font-weight:500;color:#354f66;margin:0 0 8px;line-height:1.45}
-#about .folio-route a,#about .review-roles summary,#about .ux-frame a{font-weight:400}
+#about .review-roles summary,#about .ux-frame a{font-weight:400}
 #about .doc-list details[open] .doc-copy>.keywords{font-weight:400;color:var(--muted)}
 #about .doc-excerpt strong{font-weight:500;color:#486581}
 #about .doc-list details[open]:not(.doc-closing) summary .doc-title{color:#304d69}
 #about .about-section .ab-narrative-step+.ab-narrative-step{margin-top:clamp(42px,5vw,66px)}
 #about .folio-map p,#about .ab-narrative-copy p,#about .review-path p,#about .ab-story-heading p{font-size:15px;line-height:1.8;color:var(--ink-2);margin:0}
-#about .folio-route{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px}
-#about .path-study h3,#about .design-pair article>h3,#about .folio-route a{font-weight:700}
-#about .folio-route a{color:var(--action);font-size:14px;text-decoration:none}
-#about .folio-route a:hover{text-decoration:underline}
-#about .folio-route i{height:1px;background:#9aabba;flex:1;max-width:90px;position:relative}
-#about .folio-route i:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border:solid #8195a6;border-width:1px 1px 0 0;transform:rotate(45deg)}
+
+#about .design-pair article>h3{font-weight:700}
+
+
+
+
 #about .ux-demo,#about .ui-insight{background:linear-gradient(#e7eef4,#f3f6f9 80%,transparent);border-radius:18px;margin:0;padding:16px clamp(14px,2vw,26px);min-width:0}
 #about .ux-view{background:none;padding:18px 0 0}
 #about .ux-frame .ux-pair{grid-row:4}
@@ -2200,8 +2200,8 @@ header.top .brand{gap:8px}
 #about .ab-opening h1{font-size:clamp(26px,8vw,42px)}
 #about .ab-opening p{font-size:15px;margin-top:12px}
 #about .folio-layers{max-width:400px;margin:auto}
-#about .folio-route{gap:8px;padding-top:10px}
-#about .folio-route a{font-size:13px;padding:6px 0}
+
+
 #about .compare-strip{gap:6px}
 #about .compare-strip>div{padding:9px;font-size:12px}
 }
@@ -2441,6 +2441,26 @@ header.top .brand{gap:8px}
 @media(max-width:760px){
   #lab .lab-title-slot{font-size:clamp(29px,7.8vw,42px);--title-offset:11px}
 }
+</style><style id="practice-entry-map">
+#about .entry-map{display:grid;grid-template-columns:34% 13% 53%;grid-template-rows:1fr 1fr;position:relative;isolation:isolate;max-width:570px;width:100%;margin:auto;container-type:inline-size;align-items:stretch;background:radial-gradient(ellipse at 43% 50%,#d8e5ef 0%,#e5edf5aa 42%,transparent 72%)}
+#about .entry-map a{display:flex;align-items:center;color:var(--ink);text-decoration:none;min-width:0;border-radius:10px}
+#about .entry-map strong{display:block;font-size:clamp(14px,4.1cqw,18px);line-height:1.4;font-weight:700;white-space:nowrap}
+#about .entry-map small{display:block;color:var(--muted);font-size:clamp(12px,3.5cqw,14px);line-height:1.5;margin-top:3px;white-space:nowrap}
+#about .entry-home{grid-area:1/1/3/2;flex-direction:column;justify-content:center;gap:10px}
+#about .entry-screen{display:block;position:relative;width:100%;border-radius:9px;overflow:hidden;background:linear-gradient(150deg,#fff 35%,#e8f0f7);box-shadow:0 9px 18px #354e6a24,0 1px 3px #354e6a29;outline:1px solid #fff}
+#about .entry-screen svg{width:100%;height:auto;display:block}
+#about .entry-orbit{display:flex;align-items:center;position:absolute;inset:46% 2% 3%;mix-blend-mode:multiply}
+#about .entry-orbit img{width:31%;height:auto;mix-blend-mode:multiply}
+#about .entry-orbit img:nth-child(2){width:38%;transform:translateY(-12%)}
+#about .entry-lines{grid-area:1/2/3/3;width:100%;height:100%;position:absolute;inset:0}
+#about .entry-target{grid-column:3;gap:3%;padding:3% 0 3% 4%}
+#about .entry-stack,#about .entry-target>svg{width:40%;height:auto;flex:none;position:relative;aspect-ratio:84/92;filter:drop-shadow(0 5px 5px #39516921)}
+#about .entry-stack i{position:absolute;width:73%;height:73%;left:17%;top:10%;background:linear-gradient(140deg,#f2dfbf,#b6935c);border-radius:7%;transform:rotate(10deg)}
+#about .entry-stack i:nth-child(2){top:16%;left:11%;transform:rotate(1deg);background:#c4d5e3;border:1px solid #f8fafc}
+#about .entry-stack i:last-child{top:21%;left:6%;transform:rotate(-9deg);background:white;border:1px solid #becdd8;overflow:hidden}
+#about .entry-stack img{display:block;width:100%;height:100%;object-fit:contain}
+#about .entry-map a:is(:hover,:focus-visible) strong{color:var(--action);text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){#about .entry-map a>:first-child{transition:transform .2s ease}#about .entry-map a:is(:hover,:focus-visible)>:first-child{transform:translateY(-3px)}}
 </style></head><body><noscript><p style="margin:6rem 5% 1rem">請啟用 JavaScript 以使用作品集導覽。</p></noscript><div class="shell"><header class="top"><a href="#home" class="brand" aria-label="Hanna’s Portfolio，回首頁"><svg class="hanna-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6v5h5m2 2v6h4" fill="none" stroke="#8392a2" stroke-width="1.6" stroke-linejoin="round"/><g fill="#29323d"><rect x="1" y="2" width="12" height="5" rx="1.4"/><rect x="8" y="9" width="14.5" height="5" rx="1.4"/><rect x="15" y="16.5" width="8" height="5" rx="1.4"/></g><path fill="#65778a" d="M2.4 2H11L5 7H2.4A1.4 1.4 0 0 1 1 5.6V3.4A1.4 1.4 0 0 1 2.4 2ZM9.4 9H19l-6 5H9.4A1.4 1.4 0 0 1 8 12.6v-2.2A1.4 1.4 0 0 1 9.4 9Z"/></svg>Hanna’s Portfolio</a><nav aria-label="主要導覽"><a href="#about">產品實踐</a><a href="#cases">工作案例</a><a href="#learning">工作方法</a><a href="#resume">個人簡歷</a></nav><button type="button" class="contact-open header-contact" data-contact>聯絡與履歷 ↗</button></header><a class="skip" href="#main">跳至主要內容</a><main id="main" tabindex="-1"><section class="page world-home" id="home" data-capability="all"><section class="hero"><div class="hero-atmosphere" aria-hidden="true"></div>
   <div class="hero-top">
     <div class="hero-copy-block"><p class="hero-identity"><strong>薛仲堯</strong><span>軟體產品・專案管理</span></p>
@@ -2631,7 +2651,33 @@ header.top .brand{gap:8px}
 <div><h2>首頁為什麼有兩個入口？</h2>
 <p>有人想先核對資歷，有人想知道我怎麼做決定。首頁讓兩種讀者各自選擇起點。</p>
 <p>年資和團隊規模移進簡歷，多了一次點擊，卻讓首頁有空間回答「換了產業，我能帶走什麼？」</p></div>
-<div class="path-study"><div><h3>理解設計背後的判斷</h3><div class="folio-route"><a href="#home">首頁</a><i></i><a href="#about">產品實踐</a></div></div><div><h3>快速核對經歷</h3><div class="folio-route"><a href="#home">首頁</a><i></i><a href="#resume">個人簡歷</a></div></div></div>
+<div class="entry-map" role="group" aria-label="首頁的兩條閱讀路徑">
+<a class="entry-home" href="#home" aria-label="回到首頁">
+<span class="entry-screen" aria-hidden="true">
+<svg viewBox="0 0 160 134" fill="none" aria-hidden="true">
+<path d="M0 17H160" stroke="#d7e2eb"/>
+<circle cx="12" cy="9" r="2.5" fill="#b78c4f"/><circle cx="21" cy="9" r="2.5" fill="#9fb2c5"/><circle cx="30" cy="9" r="2.5" fill="#c7d5df"/>
+<path d="M109 9h12m6 0h8m6 0h9" stroke="#a6b6c4" stroke-width="3" stroke-linecap="round"/>
+<g stroke-width="5" stroke-linecap="round"><path d="M14 34H57M14 45H63" stroke="#314e68"/><path d="M66 34H86M72 45H102" stroke="#ac8448"/></g>
+<path d="M13 56H78" stroke="#adbfcc" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="80" cy="99" rx="70" ry="23" stroke="#b7c9d7" stroke-dasharray="2 4"/>
+</svg>
+<span class="entry-orbit"><img src="../../assets/gallery/understand.jpg" alt="" width="1024" height="1024"><img src="../../assets/gallery/decide.jpg" alt="" width="1024" height="1024"><img src="../../assets/gallery/deliver.jpg" alt="" width="1024" height="1024"></span>
+</span><strong>首頁</strong></a>
+<svg class="entry-lines" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="1.6">
+<path d="M0 100H10C39 100 15 48 46 48H59M50 42L58 48L50 54" stroke="#ac8448" vector-effect="non-scaling-stroke"/>
+<path d="M0 100H10C39 100 15 152 46 152H59M50 146L58 152L50 158" stroke="#6486a6" vector-effect="non-scaling-stroke"/>
+</svg>
+<a class="entry-target" href="#about"><span class="entry-stack" aria-hidden="true"><i></i><i></i><i><img src="../../assets/gallery/decide.jpg" alt="" width="1024" height="1024"></i></span><span><strong>產品實踐</strong><small>看設計取捨</small></span></a>
+<a class="entry-target" href="#resume"><svg aria-hidden="true" viewBox="0 0 84 92" fill="none">
+<g transform="rotate(6 42 46)"><rect x="14" y="9" width="59" height="77" rx="5" fill="#a8becf"/></g>
+<rect x="9" y="5" width="60" height="78" rx="5" fill="#fff" stroke="#bacbd8"/>
+<rect x="17" y="14" width="26" height="5" rx="2" fill="#365873"/>
+<path d="M17 26H57" stroke="#aebfce" stroke-width="3" stroke-linecap="round"/>
+<path d="M20 38V69" stroke="#aac1d4" stroke-width="1.6"/>
+<circle cx="20" cy="38" r="3.1" fill="#bb9052"/><path d="M29 38h24" stroke="#63819c" stroke-width="3.6" stroke-linecap="round"/><path d="M29 44H58" stroke="#cfdae4" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="53" r="3.1" fill="#6086a6"/><path d="M29 53h29" stroke="#63819c" stroke-width="3.6" stroke-linecap="round"/><path d="M29 59H58" stroke="#cfdae4" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="68" r="3.1" fill="#6086a6"/><path d="M29 68h21" stroke="#63819c" stroke-width="3.6" stroke-linecap="round"/><path d="M29 74H58" stroke="#cfdae4" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span><strong>個人簡歷</strong><small>核對工作經歷</small></span></a>
+</div>
 </section>
 <section class="phase"><h2>一行成果，能看出我做了哪些判斷嗎？</h2>
 <div class="design-pair">
