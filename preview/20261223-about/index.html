@@ -1401,9 +1401,9 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 
 .case-detail .cv-heading h1,#lab #more-work{font-size:clamp(31px,4.4vw,56px);letter-spacing:-.045em;line-height:1.24;margin:0}
 .case-detail .cv-context{margin:0 0 3px;font-size:15px;color:var(--ink-2);line-height:1.8;max-width:29em}
-.case-detail .cv-tabs{display:flex;gap:clamp(19px,4vw,51px);margin:0 0 clamp(16px,3vw,30px)}
+.case-detail .cv-tabs{display:flex;--slide-gap:clamp(19px,4vw,51px);gap:var(--slide-gap);margin:0 0 clamp(16px,3vw,30px)}
 .case-detail .cv-tabs button{padding:11px 3px;min-height:44px;color:var(--ink-2);font:inherit;font-weight:650;font-size:clamp(14px,1.7vw,17px);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
-.case-detail .cv-tabs button[aria-selected=true]{color:var(--action);border-bottom-color:var(--action)}
+.case-detail .cv-tabs button[aria-selected=true]{color:var(--action)}
 .case-detail .cv-panel[hidden]{display:none!important}
 .case-detail .cv-result{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:start;gap:clamp(17px,4vw,50px);margin-bottom:clamp(20px,3.5vw,34px)}
 
@@ -1481,7 +1481,7 @@ main p{font-size:15px;line-height:1.85;letter-spacing:.005em}
 #home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo{background:linear-gradient(155deg,#e1ebf3,#d1dfeb);-webkit-mask-image:radial-gradient(closest-side,#000 91%,transparent 100%);mask-image:radial-gradient(closest-side,#000 91%,transparent 100%)}
 #home .hero .stage:not([data-focus="all"]) .sculpture-node.is-focused .sculpture-halo:after{content:none}
 #cases .index-trigger[aria-expanded=true] .row-plus{background:var(--action);color:#fff}
-.case-detail .cv-tabs button[aria-selected=true]{color:var(--action);border-color:var(--action)}
+
 @media(max-width:760px){
  #resume .resume-identity .resume-position strong,#resume .resume-identity .resume-position span{font-size:13px;line-height:1.55}
 
@@ -2398,16 +2398,34 @@ header.top .brand{gap:8px}
 }
 </style><style>
 #about .linked-sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5%;background:linear-gradient(120deg,#e7edf3,#f1f4f7);border-radius:22px;padding:clamp(16px,2.3vw,32px);margin-top:6px}
-#about .decision-demo [role=group]{display:flex;align-items:stretch;gap:6px}
+#about .decision-demo [role=group]{display:flex;align-items:stretch;--slide-gap:6px;gap:var(--slide-gap)}
 #about .decision-demo button{font:inherit;font-size:14px;font-weight:600;min-height:44px;color:var(--action);border:none;background:transparent;cursor:pointer;padding:0 4px}
-#about .objects-demo button{flex:1;min-width:0;border-radius:16px;padding:6px 1px 5px}
+#about .objects-demo button{flex:1;min-width:0;border-radius:16px;padding:6px 1px 14px}
 #about .objects-demo button[aria-pressed=true]{color:var(--ink)}
-#about .objects-demo button::after{content:"";display:block;width:2em;height:2px;margin:7px auto 0;border-radius:2px;background:transparent}
-#about .objects-demo button[aria-pressed=true]::after{background:var(--action)}
+
+
 @media(prefers-reduced-motion:reduce){#cases .summary-slide,#cases .summary-clip,#cases .row-plus svg,.lights span:after{transition:none}}
 #about .objects-demo img{display:block;width:min(90%,116px);height:auto;margin:3px auto 5px;mix-blend-mode:multiply;border-radius:12px}
-#about .story-demo [role=group]{gap:18px;border-bottom:1px solid #ccd5df}
-#about .story-demo button[aria-pressed=true]{border-bottom:2px solid var(--ink);color:var(--ink)}
+#about .story-demo [role=group]{--slide-gap:18px;border-bottom:1px solid #ccd5df}
+#about .story-demo button{border-bottom:2px solid transparent}
+#about .story-demo button[aria-pressed=true]{color:var(--ink)}
+/* One sliding indicator per group. The first button sets the unit width. */
+.case-detail .cv-tabs button:first-child,#about .decision-demo button:first-child{
+ position:relative;overflow:visible
+}
+.case-detail .cv-tabs button:first-child::after,#about .decision-demo button:first-child::after{
+ content:"";position:absolute;left:0;bottom:-3px;width:100%;height:3px;
+ background:var(--action);pointer-events:none;z-index:1;
+ transform:translateX(calc(var(--slide-index,0) * (100% + var(--slide-gap))));
+ transition:transform .32s cubic-bezier(.22,.75,.25,1)
+}
+#about .story-demo button:first-child::after{bottom:-2px;height:2px;background:var(--ink)}
+#about .objects-demo button:first-child::after{
+ bottom:5px;height:2px;background:linear-gradient(var(--action),var(--action)) center/2em 2px no-repeat
+}
+@media(prefers-reduced-motion:reduce){
+ .case-detail .cv-tabs button:first-child::after,#about .decision-demo button:first-child::after{transition:none}
+}
 #about .evidence-copy{min-height:9.5em;padding-top:14px}
 #about .evidence-copy strong{font-size:17px;line-height:1.5;display:block;margin-bottom:6px}
 #about .evidence-copy p{font-size:15px;margin:0;line-height:1.7}
@@ -2902,12 +2920,36 @@ const studies=[
 ['約 30 人的量產排程','我在兩週內啟用新排程制度。美術與編劇的工作逐步恢復如期交付。','各組都有排程，為什麼還會延誤？','各組只看自己的進度，很難發現上游延誤會卡住誰。我把前後相依的任務排在一起，設下完成回報和異常預警。']
 ];
 let studyIndex=1,depth=0;
-function showStudy(){
+const studyCopy=q('.evidence-copy'),studyGroups=qa('.decision-demo');
+let copyMotion=null;
+function writeStudy(){
  const row=studies[studyIndex];
- q('.evidence-copy strong').textContent=row[depth*2];q('.evidence-copy p').textContent=row[depth*2+1];
- qa('.decision-demo').forEach((box,k)=>qa('button',box).forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===(k?depth:studyIndex)))));
+ q('strong',studyCopy).textContent=row[depth*2];
+ q('p',studyCopy).textContent=row[depth*2+1];
 }
-qa('.decision-demo').forEach((box,k)=>qa('button',box).forEach((btn,n)=>btn.addEventListener('click',()=>{if(k)depth=n;else studyIndex=n;showStudy()})));
+function showStudy(animate=false){
+ studyGroups.forEach((box,k)=>{
+   const selected=k?depth:studyIndex;
+   box.style.setProperty('--slide-index',selected);
+   qa('button',box).forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===selected)));
+ });
+ const opacity=getComputedStyle(studyCopy).opacity;
+ if(copyMotion){copyMotion.onfinish=null;copyMotion.cancel();copyMotion=null}
+ if(!animate||reduced.matches||!studyCopy.animate){writeStudy();return}
+ const outgoing=studyCopy.animate([{opacity},{opacity:0}],{duration:120,easing:'ease-in',fill:'forwards'});
+ copyMotion=outgoing;
+ outgoing.onfinish=()=>{
+   if(copyMotion!==outgoing)return;
+   writeStudy();
+   outgoing.cancel();
+   copyMotion=studyCopy.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
+ };
+}
+studyGroups.forEach((box,k)=>qa('button',box).forEach((btn,n)=>btn.addEventListener('click',()=>{
+ if((k?depth:studyIndex)===n)return;
+ if(k)depth=n;else studyIndex=n;
+ showStudy(true);
+})));
 showStudy();
 setFocus(0,false);route(true);window.addEventListener('hashchange',()=>route());q('.footer-top').addEventListener('click',()=>{
   const heading=q('#'+current+' h1') || q('#main');
@@ -2991,7 +3033,7 @@ qa('.brand').forEach(link=>link.addEventListener('click',()=>{goHomeTop=true;set
 (()=>{
  document.querySelectorAll('.case-detail .cv-tabs').forEach(list=>{
   const tabs=[...list.querySelectorAll('[data-case-view]')], page=list.closest('.case-detail');
-  function select(tab,focus=false){tabs.forEach(b=>{const active=b===tab;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!active;});if(focus)tab.focus();}
+  function select(tab,focus=false){list.style.setProperty('--slide-index',tabs.indexOf(tab));tabs.forEach(b=>{const active=b===tab;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!active;});if(focus)tab.focus();}
   tabs.forEach(tab=>tab.addEventListener('click',()=>select(tab)));
   list.addEventListener('keydown',event=>{const at=tabs.indexOf(event.target);if(at<0)return;const pos={ArrowRight:(at+1)%tabs.length,ArrowLeft:(at+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[event.key];if(pos===undefined)return;event.preventDefault();select(tabs[pos],true);});
   page.querySelector('[data-case-jump]').addEventListener('click',()=>select(tabs[1],true));
