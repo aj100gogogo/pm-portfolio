@@ -2399,16 +2399,16 @@ header.top .brand{gap:8px}
 </style><style>
 #about .linked-sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5%;background:linear-gradient(120deg,#e7edf3,#f1f4f7);border-radius:22px;padding:clamp(16px,2.3vw,32px);margin-top:6px}
 #about .decision-demo [role=group]{display:flex;align-items:stretch;--slide-gap:6px;gap:var(--slide-gap)}
-#about .decision-demo button{font:inherit;font-size:14px;font-weight:600;min-height:44px;color:var(--action);border:none;background:transparent;cursor:pointer;padding:0 4px}
+#about .decision-demo button{font:inherit;font-size:14px;font-weight:600;min-height:44px;color:var(--ink);border:none;background:transparent;cursor:pointer;padding:0 4px}
 #about .objects-demo button{flex:1;min-width:0;border-radius:16px;padding:6px 1px 14px}
-#about .objects-demo button[aria-pressed=true]{color:var(--ink)}
+#about .decision-demo button[aria-pressed=true]{color:var(--action)}
 
 
 @media(prefers-reduced-motion:reduce){#cases .summary-slide,#cases .summary-clip,#cases .row-plus svg,.lights span:after{transition:none}}
 #about .objects-demo img{display:block;width:min(90%,116px);height:auto;margin:3px auto 5px;mix-blend-mode:multiply;border-radius:12px}
 #about .story-demo [role=group]{--slide-gap:18px;border-bottom:1px solid #ccd5df}
 #about .story-demo button{border-bottom:2px solid transparent}
-#about .story-demo button[aria-pressed=true]{color:var(--ink)}
+
 /* One sliding indicator per group. The first button sets the unit width. */
 .case-detail .cv-tabs button:first-child,#about .decision-demo button:first-child{
  position:relative;overflow:visible
@@ -2419,7 +2419,7 @@ header.top .brand{gap:8px}
  transform:translateX(calc(var(--slide-index,0) * (100% + var(--slide-gap))));
  transition:transform .32s cubic-bezier(.22,.75,.25,1)
 }
-#about .story-demo button:first-child::after{bottom:-2px;height:2px;background:var(--ink)}
+#about .story-demo button:first-child::after{bottom:-2px;height:2px}
 #about .objects-demo button:first-child::after{
  bottom:5px;height:2px;background:linear-gradient(var(--action),var(--action)) center/2em 2px no-repeat
 }
@@ -2816,7 +2816,7 @@ header.top .brand{gap:8px}
 </div><div class="decision-demo story-demo"><div role="group" aria-label="比較同一案例的兩種閱讀深度"><button type="button" aria-pressed="true">案例成果</button><button type="button" aria-pressed="false">判斷思路</button></div>
 <div class="evidence-copy" aria-live="polite" aria-atomic="true"><strong></strong><p></p></div></div>
 </div></section>
-<section class="phase phase-pair"><div><h2>換了職稱，能力就得重新累積嗎？</h2><p>時間軸能說明何時轉職，卻容易讓人以為技術整合只用在技術美術時期。</p><p>我讓能力地圖可以雙向查找，沿著同一項能力，就能看見它跨過哪些職務。</p><a class="domain-entry" href="#resume-map">探索完整能力地圖</a></div><div class="trial constellation" data-trial><strong>試著切換能力</strong><div class="trial-options" role="group" aria-label="比較能力與經歷"><button type="button" aria-pressed="true">技術整合</button><button type="button" aria-pressed="false">會議引導</button><button type="button" aria-pressed="false">人才培育</button></div><div class="lights" aria-hidden="true"><span>視覺設計</span><span>技術美術</span><span>專案管理</span><span>團隊管理</span><span>AI 導入</span></div><small aria-live="polite" class="trial-result"></small></div></section><section class="phase phase-pair"><div><h2>從原型到交付</h2>
+<section class="phase phase-pair"><div><h2>換了職稱，能力就得重新累積嗎？</h2><p>時間軸能說明何時轉職，卻容易讓人以為技術整合只用在技術美術時期。</p><p>我讓能力地圖可以雙向查找，沿著同一項能力，就能看見它跨過哪些職務。</p></div><div class="trial constellation" data-trial><strong>試著切換能力</strong><div class="trial-options" role="group" aria-label="比較能力與經歷"><button type="button" aria-pressed="true">技術整合</button><button type="button" aria-pressed="false">會議引導</button><button type="button" aria-pressed="false">人才培育</button></div><div class="lights" aria-hidden="true"><span>視覺設計</span><span>技術美術</span><span>專案管理</span><span>團隊管理</span><span>AI 導入</span></div><small aria-live="polite" class="trial-result"></small></div></section><section class="phase phase-pair"><div><h2>從原型到交付</h2>
 <p>我用同一個任務測試不同原型。想知道我在哪些工作主持過會議，點一下「會議引導」就找得到嗎？如果還要逐份翻經歷，就得再改。</p>
 <p>每次發布前，我也會在預覽版確認，第一次來的人能否直達簡歷、讀完案例能否回到原先篩選的位置。</p></div>
 <svg class="build-diagram" viewBox="0 0 340 164" aria-hidden="true" focusable="false">
@@ -3157,12 +3157,6 @@ document.querySelectorAll('[data-trial]').forEach(box=>{
  }
  }
  buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));choose(0);
-if(box.classList.contains('constellation')){
- box.parentElement.querySelector('a[href="#resume-map"]').addEventListener('click',()=>{
- const key=[1,5,8][buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')];
- document.querySelector('#resume-map .cv-choices button[data-key="'+key+'"]').click();
- });
-}
 });
 })();
 </script><script>
