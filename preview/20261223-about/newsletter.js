@@ -38,20 +38,31 @@ root.innerHTML=`<style>
 *{box-sizing:border-box}
 h3{margin:0;font-size:1.08rem}
 p{margin:6px 0 18px;font-size:.92rem;line-height:1.75;color:#596d7c}
-button{background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+button,button *{-webkit-tap-highlight-color:transparent}
+button{appearance:none;background:transparent;border:none;padding:0;cursor:pointer;color:inherit;font:inherit;touch-action:manipulation;user-select:none}
+button:active{background:transparent;box-shadow:none}
+button:focus:not(:focus-visible),.read:focus:not(:focus-visible){outline:none}
+button:focus-visible,.read:focus-visible{outline:2px solid #125fa2;outline-offset:-2px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,28px)}
 .preview{overflow:hidden;aspect-ratio:1.22;position:relative;border-radius:12px;background:#edf2f7}
 .preview:after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(transparent,#edf2f7)}
 .caption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:clamp(13px,2vw,16px);font-weight:600;gap:2px}
 .caption svg{width:1.2em;flex:none}
-.grid button:hover{color:#215f98}
+@media(hover:hover) and (pointer:fine){.grid button:hover{color:#215f98}}
 dialog{border:0;padding:0;background:#edf2f7;color:inherit;width:min(100%,740px);max-width:100%;max-height:94dvh;border-radius:16px;overflow:hidden}
 dialog::backdrop{background:#10243bb5}
-nav{display:flex;align-items:center;padding:0 14px;background:white;gap:14px;height:54px}
-nav button{height:100%;min-width:42px;font-size:15px}
-nav button[aria-pressed=true]{color:#125fa2;box-shadow:inset 0 -2px;font-weight:700}
-nav button:last-child{margin-left:auto;font-size:28px}
-.read{max-height:calc(94dvh - 54px);overflow:auto;overscroll-behavior:contain}
+nav{--tab:3.3em;--gap:14px;display:flex;position:relative;align-items:center;padding:0 14px;background:white;gap:var(--gap);height:54px;font-size:15px}
+nav button{height:100%;width:var(--tab);transition:color .24s}
+nav button[aria-pressed]{font-weight:600}
+nav button[aria-pressed=true]{color:#125fa2}
+nav button:last-child{margin-left:auto;font-size:28px;width:44px}
+nav::after{content:"";position:absolute;bottom:0;left:14px;width:var(--tab);height:2px;background:#125fa2;pointer-events:none;transition:transform .36s cubic-bezier(.22,.68,.25,1)}
+nav[data-issue="1"]::after{transform:translateX(calc(100% + var(--gap)))}
+.pages{display:grid;isolation:isolate}
+.read{grid-area:1/1;min-width:0;max-height:calc(94dvh - 54px);overflow:auto;overscroll-behavior:contain;background:#edf2f7;opacity:1}
+.read[inert]{visibility:hidden;opacity:0;pointer-events:none;transition:visibility 0s .27s,opacity 0s .27s}
+.read:not([inert]){z-index:1;transition:opacity .26s ease}
+@media(prefers-reduced-motion:reduce){nav::after,nav button,.pages .read[inert],.pages .read:not([inert]){transition:none}}
 .sheet{container-type:inline-size;display:block}
 article{--blue:#173f87;--ink:#101e31;--muted:#526174;background:#edf2f7;text-align:center;padding:5cqw 4.7cqw;color:var(--blue);font:2.45cqw/1.65 Arial,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
 .brand{font:bold 4cqw/1.2 Arial;margin-bottom:4cqw}
@@ -133,13 +144,15 @@ dialog{border-radius:0;max-height:100dvh}
 <h3>兩期電子報設計</h3>
 <p>沿用兩期電子報的版型與閱讀順序，以虛構的製藥研發情境重製。產品名稱、圖片與研究資料均為示意。</p>
 <div class="grid">${['對話引導','情境對照'].map((title,i)=>`<button type="button" aria-haspopup="dialog" aria-label="放大閱讀第${i+1}期電子報，${title}"><div class="preview" aria-hidden="true">${mail(i)}</div><div class="caption">第 ${i+1} 期 · ${title}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></div></button>`).join('')}</div>
-<dialog aria-label="電子報設計示意"><nav><button type="button">第 1 期</button><button type="button">第 2 期</button><button type="button" aria-label="關閉電子報">×</button></nav><div class="read" tabindex="0"></div></dialog>`;
-const d=root.querySelector('dialog'),read=root.querySelector('.read'),buttons=d.querySelectorAll('button');
+<dialog aria-label="電子報設計示意"><nav><button type="button">第 1 期</button><button type="button">第 2 期</button><button type="button" aria-label="關閉電子報">×</button></nav><div class="pages">${issues.map((_,i)=>`<div class="read" tabindex="0" inert>${mail(i)}</div>`).join('')}</div></dialog>`;
+const d=root.querySelector('dialog'),pages=d.querySelectorAll('.read'),nav=d.querySelector('nav'),buttons=d.querySelectorAll('button');
 function show(i){
- read.innerHTML=mail(i);
+ if(d.open && nav.dataset.issue===String(i))return;
+ nav.dataset.issue=String(i);
+ pages.forEach((page,j)=>{page.inert=j!==i});
  buttons.forEach((b,j)=>{if(j<2)b.setAttribute('aria-pressed',String(j===i))});
  if(!d.open){d.showModal();buttons[i].focus()}
- read.scrollTop=0;
+ pages[i].scrollTop=0;
 }
 root.querySelectorAll('.grid button').forEach((b,i)=>b.onclick=()=>show(i));
 buttons.forEach((b,i)=>b.onclick=()=>i===2?d.close():show(i));
