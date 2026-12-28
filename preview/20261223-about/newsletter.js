@@ -3,36 +3,36 @@ const host=document.querySelector('#mail-examples');
 if(!host)return;
 const root=host.attachShadow({mode:'open'});
 const questions=[
-['哪些薄膜通過耐刮測試？幫我列出來。','初步篩選','各批次報告分開存放，逐份翻找容易漏看。','比對相同負重下的紀錄，A、C 兩款都通過。'],
-['這兩款反覆彎折後，表面還完好嗎？','交叉比對','彎折半徑和次數不同，結果很難直接比較。','篩出條件相同的測試，A 出現細裂紋，C 仍然完好。'],
-['下輪長期測試，建議先送哪一款？','確認選樣依據','開會時得說明選樣理由，還要找出對應紀錄。','建議優先送測 C，附上耐刮與彎折報告供團隊確認。']];
+['哪些候選化合物符合初篩條件？','初步篩選','研究報告分散在各組，化合物代號也不一致。','核對代號後，A 和 C 都符合團隊訂的初篩條件。'],
+['A 和 C 的研究資料都齊了嗎？','交叉比對','同一份報告有多個版本，很容易漏看更新。','最新版已補齊 C 的資料，A 還缺一份複核紀錄。'],
+['明天的評估會議，先討論哪一個？','準備會議','團隊需要知道篩選依據，也要能回查原始報告。','可先討論 C。我已附上報告頁碼，另列 A 的待補項目。']];
 const issues=[
 `<div class="brand">Product AI</div>
-<div class="hero"><strong>測試都做了，<br>哪款薄膜值得再測？</strong>
-耐刮、彎折、透光率，報告分散在不同批次。<br>要選出下一輪樣品，得先確認測試條件一致。<br>
-<span class="pill">▶ 60 秒，看它怎麼比對樣品</span></div>
+<div class="hero"><strong>研究報告這麼多，<br>先看哪個候選化合物？</strong>
+明天就要開評估會議，手上卻有好幾版報告。<br>哪些符合初篩條件？還缺哪些資料？<br>
+<span class="pill">▶ 60 秒，看它怎麼比對報告</span></div>
 <div class="label">— Product AI 怎麼做 —</div>
 ${questions.map(([q,t,p,a])=>`<div class="q">「${q}」</div><div class="a"><b>${t}</b><div><em>痛點</em> ${p}</div><div><em>Product AI</em> ${a}</div></div>`).join('')}
-<div class="tags"><b>條件一致</b><b>來源可追溯</b><b>選樣有依據</b></div>
-<div class="cta"><strong>下一輪，先測哪一款？</strong>從一個問題開始，<br>找出同時通過耐刮與彎折測試的樣品。<br><span class="pill">預約線上 Demo</span></div>`,
+<div class="tags"><b>代號對得上</b><b>缺漏看得見</b><b>來源可追溯</b></div>
+<div class="cta"><strong>下次評估會議，先談哪一案？</strong>從一個問題開始，<br>把散落的研究報告整理成有依據的候選清單。<br><span class="pill">預約線上 Demo</span></div>`,
 `<div class="brand">Product AI</div>
-<div class="sub">Product AI ・ MATERIALS RESEARCH AGENT</div>
-<b>「哪款薄膜值得送去試產？」</b>
-<strong>測試紀錄散在各批報告<br>選樣依據一次看清</strong>
+<div class="sub">Product AI ・ DRUG DEVELOPMENT</div>
+<b>「同一個適應症，還有誰在做？」</b>
+<strong>新藥研發進度有變，<br>哪些競品值得追蹤？</strong>
 <span class="pill">▶ 60 秒，看完整過程</span>
-<div class="query">哪款薄膜同時通過耐刮與彎折測試？<span class="cursor"></span>
+<div class="query">這個適應症，本季有哪些競品進入新階段？<span class="cursor"></span>
 <div class="tools"><span>附加</span><span>知識庫</span><b>Product AI ▾</b> ─ 試試看<i>▶</i></div></div>
 <div class="fork"></div>
-<div class="split"><div class="manual"><b>自己翻</b><div>逐份翻找、手動比對，<br>仍怕漏掉關鍵紀錄。</div></div>
-<div class="auto"><b>問 Product AI</b><div>✓ 比對完成・樣品 C 符合條件</div>選樣依據
-<ol><li>耐刮測試無刮痕<em>通過</em></li><li>彎折後無裂紋<em>通過</em></li><li>兩份報告批號一致<em>已核對</em></li></ol>
-<div class="refs"><em>耐刮報告</em><em>彎折報告</em>查看來源</div></div></div>
-<div class="next"><b>NEXT ・ 選樣會議</b>
-<div class="meet"><img src="meeting.webp" alt="研發團隊一起檢視透明薄膜樣品"><div><strong>帶著測試依據<br>確認試產樣品</strong>團隊當場選定 C 款，排入試產。</div></div>
-<div class="out"><div><small>SELECTION</small><strong>選定 C 款</strong>兼顧耐刮與耐折</div><div><small>PILOT RUN</small><strong>進入試產</strong>會中確認試產排程</div></div></div>
-<div class="note">本例為虛構情境，測試結果僅供示意。</div>
-<div class="cta"><strong>同一個問題，換一種方式回答</strong>從比對測試報告，到確認試產樣品，<br>看看 Product AI 如何協助研發團隊選樣。<br><span class="pill">預約 Product AI Demo</span></div>`];
-const mail=i=>`<div class="sheet"><article class="m${i}">${issues[i]}<footer><b>Product AI ・ Materials Intelligence</b><br>AI for Materials Research<br>虛構研發案例 ｜ 作品集示意設計</footer></article></div>`;
+<div class="split"><div class="manual"><b>自己翻</b><div>逐筆查公告，<br>還得核對新舊代號。</div></div>
+<div class="auto"><b>問 Product AI</b><div>✓ 只有甲案進入新階段</div>本季競品動態
+<ol><li>甲案進入第三期<em>新進展</em></li><li>乙案仍在第二期<em>未變動</em></li><li>丙案僅更換代號<em>已核對</em></li></ol>
+<div class="refs"><em>試驗登錄</em><em>公司公告</em>查看來源</div></div></div>
+<div class="next"><b>NEXT ・ 研發策略會議</b>
+<div class="meet"><img src="pharma-meeting.webp" alt="製藥研發團隊討論競品進度表"><div><strong>釐清進度變化，<br>決定優先追蹤誰</strong>團隊將甲案列為下季追蹤重點。</div></div>
+<div class="out"><div><small>PRIORITY</small><strong>鎖定甲案</strong>優先追蹤第三期試驗</div><div><small>FOLLOW-UP</small><strong>排定複查</strong>下季首週核對招募進度</div></div></div>
+<div class="note">競品代號、試驗進度與會議結論均為虛構。</div>
+<div class="cta"><strong>同一個問題，換一種方式回答</strong>從核對試驗登錄到排定追蹤計畫，<br>看看 Product AI 如何幫團隊掌握競品動態。<br><span class="pill">預約 Product AI Demo</span></div>`];
+const mail=i=>`<div class="sheet"><article class="m${i}">${issues[i]}<footer><b>Product AI ・ Pharma Research</b><br>AI for Drug Development<br>虛構研發案例 ｜ 作品集示意設計</footer></article></div>`;
 root.innerHTML=`<style>
 :host{display:block;grid-column:1/-1;min-width:0;margin:16px 0;color:#233d56;font:inherit}
 *{box-sizing:border-box}
@@ -131,7 +131,7 @@ dialog{border-radius:0;max-height:100dvh}
 }
 </style>
 <h3>兩期電子報設計</h3>
-<p>保留原版的版面與閱讀順序，改用虛構的薄膜研發情境重製。產品名稱、圖片與測試結果皆為示意。</p>
+<p>沿用兩期電子報的版型與閱讀順序，以虛構的製藥研發情境重製。產品名稱、圖片與研究資料均為示意。</p>
 <div class="grid">${['對話引導','情境對照'].map((title,i)=>`<button type="button" aria-haspopup="dialog" aria-label="放大閱讀第${i+1}期電子報，${title}"><div class="preview" aria-hidden="true">${mail(i)}</div><div class="caption">第 ${i+1} 期 · ${title}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></div></button>`).join('')}</div>
 <dialog aria-label="電子報設計示意"><nav><button type="button">第 1 期</button><button type="button">第 2 期</button><button type="button" aria-label="關閉電子報">×</button></nav><div class="read" tabindex="0"></div></dialog>`;
 const d=root.querySelector('dialog'),read=root.querySelector('.read'),buttons=d.querySelectorAll('button');
